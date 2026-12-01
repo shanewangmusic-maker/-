@@ -70,6 +70,11 @@
         body .fixed.inset-0:not(#loadingOverlay):not(#toast) { z-index: 10050 !important; }
         #loadingOverlay { z-index: 10080 !important; }
         #zlk_modal { z-index: 10050 !important; }
+        /* 手機專用節點。桌面 display:none，不佔版面。#periodBody 在桌面不產生盒子，子元素仍是期間卡的直接排列。 */
+        .m-only { display: none; }
+        #periodBody { display: contents; }
+        #atAddModal.at-note-mode #atAddFields,
+        #atAddModal.at-note-mode #atAddSaveBtn { display: none !important; }
         @media (max-width: 1023px) {
             .desk-table { display: none !important; }
             .m-cards { display: flex; flex-direction: column; gap: 10px; }
@@ -87,13 +92,131 @@
             .lead-row button, .lead-row a.fintrack-open, .lead-row select.lead-stage-sel { min-height: 36px; }
             .lead-row .lead-ops button, .lead-row button[onclick*="quickSetLeadDate"], .lead-row .lead-next { min-width: 36px; min-height: 36px; }
             #filterBar { position: static !important; top: auto !important; }
-            .hdr-row { flex-wrap: wrap; }
-            .header-tools { flex-wrap: wrap !important; overflow: visible !important; width: 100% !important; max-width: 100%; }
-            .main-tabs { flex-wrap: wrap !important; overflow: visible !important; row-gap: 0; }
+            .hdr-row { flex-wrap: nowrap; align-items: center; padding: 8px 12px !important; gap: 8px !important; }
+            #hdrBrand { display: none !important; }
+            .header-tools { flex-wrap: nowrap !important; overflow: visible !important; width: 100% !important; max-width: 100%; padding-bottom: 0 !important; gap: 8px; }
+            .m-hdr-hide { display: none !important; }
+            #mHdrAgentSlot { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; }
+            #agentFilterBox { flex: 1; min-width: 0; border-right: 0 !important; padding-right: 0 !important; max-width: 100%; gap: 4px; }
+            #agentFilterLabel { display: inline-flex !important; align-items: center; gap: 0; color: #e2e8f0; white-space: nowrap; font-size: 11px; flex-shrink: 0; }
+            #agentFilterLabel i { display: none; }
+            #filterAgent { min-width: 0; max-width: none; width: auto; flex: 1 1 auto; font-size: 12px !important; padding-left: 4px !important; padding-right: 2px !important; }
+            #addCustomerBtn { font-size: 0; padding: 8px 10px; white-space: nowrap; }
+            #addCustomerBtn i { font-size: 14px; }
+            #addCustomerBtn::after { content: "記一筆"; font-size: 14px; line-height: 1.2; }
+            #logoutBtn { padding: 8px 10px; }
+            .main-tabs {
+                position: fixed !important; left: 0; right: 0; bottom: 0; z-index: 10040;
+                margin: 0 !important; gap: 0 !important; background: #fff;
+                border-top: 1px solid #e2e8f0 !important; border-bottom: 0 !important;
+                display: flex; flex-wrap: nowrap !important; justify-content: space-around;
+                overflow: visible !important; row-gap: 0;
+                padding: 4px 2px calc(6px + env(safe-area-inset-bottom)) !important;
+                box-shadow: 0 -4px 16px rgba(30, 46, 61, 0.06);
+            }
+            .main-tabs > button,
+            #moreTabWrap > button {
+                flex: 1 1 0; flex-direction: column; justify-content: center; align-items: center;
+                gap: 3px; width: 100%; border: 0 !important; border-radius: 10px;
+                padding: 6px 2px 4px !important; font-size: 11px; line-height: 1.2; min-height: 48px;
+            }
+            #moreTabWrap { flex: 1 1 0; display: flex; }
+            .main-tabs button i { font-size: 16px; }
+            .main-tabs button.text-\[\#1E2E3D\] { background: #F8F9FA; box-shadow: inset 0 -2px 0 #D4AF37; }
+            #moreMenu { top: auto !important; bottom: calc(100% + 6px); left: auto !important; right: 0; max-height: 70vh; overflow-y: auto; }
+            #moreMobileTools { display: block; }
             #memberAdminList label { min-height: 36px; min-width: 36px; box-sizing: border-box; padding-top: 6px; padding-bottom: 6px; }
             #memberAdminList label > input[type="checkbox"]:not(.hidden) { width: 36px; height: 36px; min-width: 36px; min-height: 36px; }
-            #app { padding-bottom: 88px; }
-            #zlk_fab { padding: 8px 12px !important; font-size: 13px !important; right: 12px !important; bottom: 12px !important; }
+            #app { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+            #toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+            #zlk_fab { padding: 8px 12px !important; font-size: 13px !important; right: 12px !important; bottom: calc(74px + env(safe-area-inset-bottom)) !important; }
+            #periodCompactBar {
+                display: flex; align-items: center; justify-content: space-between; gap: 8px;
+                width: 100%; background: transparent; border: 0; padding: 2px 4px; text-align: left;
+                color: #1E2E3D; font-weight: 700; font-size: 16px;
+            }
+            #periodCompactBar i.fa-calendar-check { color: #1E2E3D; }
+            #periodCompactChevron { color: #64748b; font-size: 12px; }
+            #periodCard:not(.m-period-open) #periodBody { display: none; }
+            #periodCard.m-period-open #periodBody { display: flex; flex-direction: column; gap: 0.75rem; }
+            #periodCard { margin-bottom: 12px; padding: 10px 12px; }
+            #dashboardSection { margin-bottom: 12px; }
+            #dashboardSection .mb-4 { margin-bottom: 8px; }
+            #mKpiStrip { display: none; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 4px 4px; }
+            #dashboardSection.m-dash-closed #mKpiStrip { display: grid; }
+            .m-kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px 10px; text-align: left; }
+            .m-kpi span { display: block; font-size: 11px; font-weight: 700; color: #64748b; }
+            .m-kpi strong { display: block; font-size: 22px; line-height: 1.2; color: #1E2E3D; }
+            body.m-pipe #mFilterToggle {
+                display: flex; align-items: center; justify-content: flex-start; gap: 8px;
+                width: 100%; min-height: 40px; padding: 8px 12px; border-radius: 10px;
+                border: 1px solid #e2e8f0; background: #fff; color: #1E2E3D; font-size: 14px; font-weight: 700;
+            }
+            body.m-pipe #filterBar:not(.m-filters-open) .m-filter-extra { display: none !important; }
+            #filterBar { margin-bottom: 12px; }
+            main { padding-top: 12px !important; padding-bottom: 12px !important; }
+            /* 歷程／聯絡紀錄：單欄、少留白、既有按鈕固定在底部。桌面不套用。 */
+            #followUpModal, #leadContactsModal { padding: 0 !important; align-items: stretch !important; }
+            #followUpShell, #leadContactsShell {
+                width: 100% !important; max-width: none !important; height: 100% !important;
+                max-height: none !important; border-radius: 0 !important;
+            }
+            #followUpScroll, #lcScroll { padding: 12px !important; }
+            #followUpScroll { gap: 12px; }
+            #addHistoryForm .grid, #lcFormBox .grid, #historyKeyVisitFields .grid { grid-template-columns: 1fr !important; }
+            #addHistoryForm .grid > *, #lcFormBox .grid > *, #historyKeyVisitFields .grid > * { grid-column: 1 / -1 !important; }
+            #followUpModal:not(.fu-more-open) .fu-more,
+            #followUpModal:not(.fu-more-open) #fuMoreBody,
+            #leadContactsModal:not(.lc-more-open) #lcMoreBody { display: none !important; }
+            #fuMobileFlow, #fuMoreBody, #lcMobileFlow, #lcMoreBody {
+                display: flex !important; flex-direction: column; gap: 10px;
+            }
+            #followUpModal.m-fields-parked #fuGridDates,
+            #followUpModal.m-fields-parked #fuGridTimes,
+            #leadContactsModal.m-fields-parked #lcFieldGrid,
+            #leadContactsModal.m-fields-parked #lcFormTitle { display: none !important; }
+            #historyContent, #lcContent { min-height: 9.5rem; }
+            #followUpCustomerName, #lcName { font-size: 16px !important; color: #fff !important; }
+            #followUpShell h3 { font-size: 0 !important; }
+            #followUpShell h3 i { font-size: 1.05rem; }
+            #followUpShell h3::after { content: "記一筆"; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em; }
+            #fuAddHeading { display: none !important; }
+            #leadContactsShell h3 .lc-desk-title { font-size: 0 !important; }
+            #leadContactsShell h3 .lc-desk-title::after { content: "記一筆"; font-size: 1.15rem; font-weight: 700; }
+            #leadContactsModal.lc-editing h3 .lc-desk-title::after { content: "編輯紀錄"; }
+            .m-opt-note { display: none !important; }
+            #fuMobileFlow > .m-rec-chips, #lcMobileFlow > .m-rec-chips { display: flex !important; flex-direction: column; gap: 6px; }
+            .m-chip-lab { font-size: 11px; font-weight: 700; color: #64748b; }
+            .m-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+            .m-chip { border: 1px solid #e2e8f0; background: #fff; color: #1E2E3D; border-radius: 999px; padding: 6px 10px; font-size: 13px; font-weight: 700; min-height: 34px; }
+            .m-chip.on { background: #1E2E3D; color: #fff; border-color: #1E2E3D; }
+            .m-chip.res.on { background: #8a6d0a; border-color: #D4AF37; color: #fff; }
+            #lcMoreBody #lcNextHelp { display: block; font-size: 12px; line-height: 1.45; color: #64748b; }
+            #fuHistToggle, #lcHistToggle { display: flex !important; }
+            #followUpModal:not(.fu-hist-open) #fuHistBlock,
+            #leadContactsModal:not(.lc-hist-open) #lcListBlock { display: none !important; }
+            #fuMoreToggle, #lcMoreToggle, #fuHistToggle, #lcHistToggle {
+                display: flex !important; align-items: center; justify-content: space-between;
+                width: 100%; min-height: 40px; margin: 0; padding: 8px 12px;
+                border: 1px solid #e2e8f0; border-radius: 10px; background: #fff;
+                color: #1E2E3D; font-size: 14px; font-weight: 700;
+            }
+            #followUpActionSlot {
+                display: flex; flex-shrink: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+                background: #fff; border-top: 1px solid #e2e8f0;
+            }
+            #followUpActionSlot #historySubmitHome { width: 100%; padding-top: 0 !important; }
+            #followUpActionSlot #historySubmitBtn { width: 100%; min-height: 44px; }
+            #lcFooter {
+                gap: 8px; align-items: center; justify-content: stretch;
+                padding: 10px 12px calc(10px + env(safe-area-inset-bottom)) !important;
+            }
+            #lcFooter > button { order: 1; flex: 0 0 auto; min-height: 44px; background: #fff; color: #334155; border: 1px solid #e2e8f0; }
+            #lcFooter #lcSaveRow { order: 2; flex: 1; display: flex; justify-content: flex-end; gap: 8px; margin: 0; }
+            #lcFooter #lcSaveBtn { flex: 1; min-height: 44px; }
+            #lcSaveBtn.lc-save-new { font-size: 0; }
+            #lcSaveBtn.lc-save-new i { display: none; }
+            #lcSaveBtn.lc-save-new::after { content: "送出紀錄"; font-size: 14px; font-weight: 700; }
         }
         /* 歷程／聯絡內容：保留 Enter 換行。文字先經 esc() 跳脫，這裡不再把內容當 HTML。 */
         .hist-text { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -133,7 +256,7 @@
         <!-- 頂部導航 -->
         <header class="bg-[#1E2E3D] text-white shadow-md relative z-10 border-b border-white/10">
             <div class="hdr-row max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
-                <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
+                <div id="hdrBrand" class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
                     <div class="flex items-center gap-3">
                         <div id="workspaceMark" class="bg-white/10 text-white p-2.5 rounded-xl border border-white/20 relative">
                             <i class="fa-solid fa-users-rectangle text-2xl relative z-10"></i>
@@ -146,21 +269,22 @@
                     </div>
                 </div>
                 <div class="header-tools flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
-                    <button id="undoBtn" onclick="undo()" class="bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white p-2.5 rounded-lg transition duration-200 disabled:opacity-30 disabled:cursor-not-allowed border border-white/10 flex-shrink-0" title="返回上一步 (Undo)">
+                    <div id="mHdrAgentSlot" class="m-only"></div>
+                    <button id="undoBtn" onclick="undo()" class="m-hdr-hide bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white p-2.5 rounded-lg transition duration-200 disabled:opacity-30 disabled:cursor-not-allowed border border-white/10 flex-shrink-0" title="返回上一步 (Undo)">
                         <i class="fa-solid fa-rotate-left"></i>
                     </button>
-                    <button id="redoBtn" onclick="redo()" class="bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white p-2.5 rounded-lg transition duration-200 disabled:opacity-30 disabled:cursor-not-allowed mr-2 border border-white/10 flex-shrink-0" title="重做下一步 (Redo)">
+                    <button id="redoBtn" onclick="redo()" class="m-hdr-hide bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white p-2.5 rounded-lg transition duration-200 disabled:opacity-30 disabled:cursor-not-allowed mr-2 border border-white/10 flex-shrink-0" title="重做下一步 (Redo)">
                         <i class="fa-solid fa-rotate-right"></i>
                     </button>
 
-                    <button onclick="openAddCustomerModal()" class="bg-[#D4AF37] hover:bg-[#C59B27] text-[#1E2E3D] px-4 py-2 rounded-lg font-bold transition duration-200 flex items-center gap-2 shadow-sm flex-shrink-0">
+                    <button id="addCustomerBtn" type="button" onclick="headerPrimaryAction()" class="bg-[#D4AF37] hover:bg-[#C59B27] text-[#1E2E3D] px-4 py-2 rounded-lg font-bold transition duration-200 flex items-center gap-2 shadow-sm flex-shrink-0">
                         <i class="fa-solid fa-user-plus"></i> 新增
                     </button>
                     <input type="file" id="importFile" accept=".json" class="hidden" onchange="importData(event)">
-                    <button onclick="exportData()" class="bg-white/5 hover:bg-white/10 text-slate-300 p-2.5 rounded-lg transition duration-200 border border-white/10 flex-shrink-0" title="匯出資料備份">
+                    <button onclick="exportData()" class="m-hdr-hide bg-white/5 hover:bg-white/10 text-slate-300 p-2.5 rounded-lg transition duration-200 border border-white/10 flex-shrink-0" title="匯出資料備份">
                         <i class="fa-solid fa-file-export"></i>
                     </button>
-                    <button id="memberAdminBtn" onclick="openMemberAdmin()" style="display:none" class="bg-white/5 hover:bg-white/10 text-slate-300 p-2.5 rounded-lg transition duration-200 border border-white/10 flex-shrink-0" title="成員權限設定（分配各業務員可用的分頁）">
+                    <button id="memberAdminBtn" onclick="openMemberAdmin()" style="display:none" class="m-hdr-hide bg-white/5 hover:bg-white/10 text-slate-300 p-2.5 rounded-lg transition duration-200 border border-white/10 flex-shrink-0" title="成員權限設定（分配各業務員可用的分頁）">
                         <i class="fa-solid fa-users-gear"></i>
                     </button>
                     <!-- 唯一登出入口：電腦與手機都用這一顆 -->
@@ -190,6 +314,24 @@
                         <i class="fa-solid fa-ellipsis"></i> 更多
                     </button>
                     <div id="moreMenu" class="hidden absolute left-0 top-full mt-1 z-50 w-60 bg-white border border-slate-200 rounded-xl shadow-lg py-1 premium-shadow">
+                        <div id="moreMobileTools" class="m-only">
+                            <button type="button" id="moreItem-ADD" onclick="closeMoreMenu(); openAddCustomerModal()" class="w-full text-left px-3 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50 flex items-center gap-2">
+                                <i class="fa-solid fa-user-plus"></i> 新增
+                            </button>
+                            <button type="button" id="moreItem-UNDO" onclick="closeMoreMenu(); undo()" class="w-full text-left px-3 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50 flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-left"></i> 復原
+                            </button>
+                            <button type="button" id="moreItem-REDO" onclick="closeMoreMenu(); redo()" class="w-full text-left px-3 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50 flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-right"></i> 重做
+                            </button>
+                            <button type="button" id="moreItem-EXPORT" onclick="closeMoreMenu(); exportData()" class="w-full text-left px-3 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50 flex items-center gap-2">
+                                <i class="fa-solid fa-file-export"></i> 匯出備份
+                            </button>
+                            <button type="button" id="moreItem-MEMBERS" onclick="closeMoreMenu(); openMemberAdmin()" style="display:none" class="w-full text-left px-3 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50 flex items-center gap-2">
+                                <i class="fa-solid fa-users-gear"></i> 成員權限
+                            </button>
+                            <div class="border-t border-slate-100 my-1"></div>
+                        </div>
                         <button type="button" id="moreItem-RECRUIT" onclick="openFoldedTab('RECRUIT')" class="w-full text-left px-3 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50 flex items-center gap-2">
                             <i class="fa-solid fa-user-tie"></i> 引薦招募庫
                         </button>
@@ -213,6 +355,11 @@
             <!-- 年度/月份 統整切換區 (全域共用) -->
             <div id="periodCard" class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-200 mb-6 flex flex-col gap-3 premium-shadow relative overflow-hidden">
                 <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#1E2E3D]"></div>
+                <button type="button" id="periodCompactBar" class="m-only" onclick="togglePeriodCompact()" aria-expanded="false">
+                    <span class="flex items-center gap-2 min-w-0"><i class="fa-regular fa-calendar-check"></i><span id="periodCompactLabel">—</span></span>
+                    <i id="periodCompactChevron" class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div id="periodBody">
                 <div class="flex items-center justify-between gap-3 pl-2">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="bg-slate-100 text-[#1E2E3D] p-2.5 rounded-xl flex-shrink-0">
@@ -240,6 +387,7 @@
                     <div id="periodMonthGrid" class="grid grid-cols-6 sm:grid-cols-12 gap-1.5"></div>
                 </div>
                 <select id="globalPeriodFilter" onchange="renderApp()" class="hidden" aria-hidden="true" tabindex="-1"></select>
+                </div>
             </div>
 
             <!-- 儀表板可折疊化 (僅在正式看板顯示) -->
@@ -253,6 +401,7 @@
                         <i id="dashToggleIcon" class="fa-solid fa-chevron-up"></i>
                     </div>
                 </div>
+                <div id="mKpiStrip" class="m-only"></div>
                 
                 <div id="dashboardContent" class="dash-expanded space-y-6">
                     <!-- 行動指揮中心提醒面板 -->
@@ -277,7 +426,10 @@
                             <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
                             <input type="search" id="searchInput" name="crm-search-main" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" autocapitalize="off" spellcheck="false" oninput="renderApp()" placeholder="搜尋姓名、電話、商品、保單、備註..." class="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1E2E3D] font-medium text-sm transition">
                         </div>
-                        <div class="flex gap-2 w-full sm:w-auto" id="filterCategoryContainer">
+                        <button type="button" id="mFilterToggle" class="m-only" onclick="toggleMobileFilters()" aria-expanded="false">
+                            <span id="mFilterToggleText">篩選 ▾</span>
+                        </button>
+                        <div class="m-filter-extra flex gap-2 w-full sm:w-auto" id="filterCategoryContainer">
                             <select id="filterCategory" onchange="renderApp()" class="w-1/2 sm:w-40 px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1E2E3D] text-sm font-bold text-slate-700 bg-white cursor-pointer transition">
                                 <option value="ALL">所有客戶 (全部)</option>
                                 <option value="NEW">👤 跟進中新客戶</option>
@@ -292,7 +444,7 @@
                         </div>
                     </div>
                     
-                    <div class="w-full lg:w-auto flex justify-between sm:justify-end items-center gap-4">
+                    <div class="m-filter-extra w-full lg:w-auto flex justify-between sm:justify-end items-center gap-4">
                         <!-- 檢視模式切換按鈕 -->
                         <div class="flex bg-slate-100 p-1 rounded-lg border border-slate-200" id="viewModeToggleContainer">
                             <button onclick="toggleViewMode('grid')" id="viewBtnGrid" class="px-3 py-1 rounded text-sm font-bold text-slate-500 hover:text-slate-700 transition"><i class="fa-solid fa-border-all"></i> 卡片</button>
@@ -310,13 +462,13 @@
                 </div>
                 
                 <!-- 標籤自訂與狀態快速篩選列 -->
-                <div class="border-t border-slate-100 pt-2 md:pt-3">
+                <div id="filterExtraRow" class="m-filter-extra border-t border-slate-100 pt-2 md:pt-3">
                     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 w-full">
                         <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto min-w-0">
                             
                             <!-- 團隊業務員篩選器 (主管帶人視角) -->
-                            <div class="flex items-center gap-1.5 flex-shrink-0 pr-1 sm:pr-2 border-r border-slate-200">
-                                <span class="text-xs font-bold text-slate-500 hidden sm:inline-block"><i class="fa-solid fa-user-tie text-indigo-400"></i> 負責業務：</span>
+                            <div id="agentFilterBox" class="flex items-center gap-1.5 flex-shrink-0 pr-1 sm:pr-2 border-r border-slate-200">
+                                <span id="agentFilterLabel" class="text-xs font-bold text-slate-500 hidden sm:inline-block"><i class="fa-solid fa-user-tie text-indigo-400"></i> 負責業務：</span>
                                 <select id="filterAgent" onchange="onFilterAgentChange()" class="px-2 py-1.5 md:py-2 border border-slate-200 rounded-lg text-xs font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#1E2E3D] bg-indigo-50/50 cursor-pointer h-[34px] md:h-[38px]">
                                     <!-- 透過 JS 動態生成 (全局總覽/個人/團隊) -->
                                 </select>
@@ -770,7 +922,7 @@
 
 
         <div id="followUpModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-            <div class="bg-white rounded-2xl w-full max-w-2xl shadow-2xl flex flex-col h-[90vh] max-h-[800px] animate-in fade-in zoom-in duration-200 overflow-hidden">
+            <div id="followUpShell" class="bg-white rounded-2xl w-full max-w-2xl shadow-2xl flex flex-col h-[90vh] max-h-[800px] animate-in fade-in zoom-in duration-200 overflow-hidden">
                 <div class="bg-[#1E2E3D] text-white px-6 py-4 flex justify-between items-center flex-shrink-0">
                     <div>
                         <h3 class="font-bold font-editorial text-lg flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left"></i> 追蹤與進展歷程</h3>
@@ -779,9 +931,10 @@
                     <button onclick="closeModal('followUpModal')" class="text-white/80 hover:text-white transition"><i class="fa-solid fa-xmark text-xl"></i></button>
                 </div>
                 
-                <div class="p-6 overflow-y-auto flex-1 space-y-6">
-                    <div class="mb-2 relative" id="timelineStepper"></div>
-                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+                <div id="followUpScroll" class="p-6 overflow-y-auto flex-1 space-y-6">
+                    <button type="button" id="fuMoreToggle" class="m-only" hidden onclick="toggleFuMore()" aria-expanded="false"><span id="fuMoreToggleText">其他 ▾</span></button>
+                    <div class="mb-2 relative fu-more" id="timelineStepper"></div>
+                    <div id="historyTagsBox" class="fu-more bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
                         <label class="block text-xs font-bold text-slate-600 flex items-center gap-1">
                             <i class="fa-solid fa-tags text-[#1E2E3D]"></i> 客戶標籤快速調整
                         </label>
@@ -789,40 +942,43 @@
                     </div>
 
                     <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
-                        <h4 class="text-sm font-bold font-editorial text-slate-700 mb-3 flex items-center gap-1"><i class="fa-solid fa-pen-nib text-[#1E2E3D]"></i> 新增跟進備註</h4>
+                        <h4 id="fuAddHeading" class="text-sm font-bold font-editorial text-slate-700 mb-3 flex items-center gap-1"><i class="fa-solid fa-pen-nib text-[#1E2E3D]"></i> 新增跟進備註</h4>
                         <form id="addHistoryForm" onsubmit="handleAddHistory(event)" class="space-y-3">
                             <input type="hidden" id="historyCustomerId">
-                            <div class="grid grid-cols-3 gap-3">
-                                <div class="col-span-3 sm:col-span-1">
+                            <div id="fuMobileFlow" class="m-only" hidden></div>
+                            <div id="fuChips" class="m-only m-rec-chips" hidden></div>
+                            <div id="fuMoreBody" class="m-only" hidden></div>
+                            <div id="fuGridDates" class="grid grid-cols-3 gap-3">
+                                <div id="fuDateField" class="col-span-3 sm:col-span-1">
                                     <label class="block text-xs font-bold text-slate-500 mb-1">今日日期</label>
                                     <input type="date" id="historyDate" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none">
                                 </div>
-                                <div class="col-span-3 sm:col-span-1" id="historyProgressWrapper">
+                                <div class="col-span-3 sm:col-span-1 fu-more" id="historyProgressWrapper">
                                     <label class="block text-xs font-bold text-slate-500 mb-1">同步變更狀態</label>
                                     <select id="historyProgress" onchange="syncCategoryAndFields('history')" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none font-bold text-[#1E2E3D]">
                                         <!-- JS 動態生成選項 -->
                                     </select>
                                 </div>
-                                <div class="col-span-3 sm:col-span-1">
+                                <div id="fuNextField" class="col-span-3 sm:col-span-1">
                                     <label class="block text-xs font-bold text-slate-500 mb-1"><i class="fa-solid fa-bell text-[#D4AF37]"></i> 下次跟進日</label>
                                     <input type="date" id="historyNextContact" class="w-full px-3 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none">
                                 </div>
                             </div>
                             
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-500 mb-1"><i class="fa-regular fa-clock text-[#D4AF37]"></i> 開始時間 <span class="font-normal text-slate-400">(選填)</span></label>
+                            <div id="fuGridTimes" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div id="fuStartField">
+                                    <label class="block text-xs font-bold text-slate-500 mb-1"><i class="fa-regular fa-clock text-[#D4AF37]"></i> 開始時間 <span class="m-opt-note font-normal text-slate-400">(選填)</span></label>
                                     <input type="time" id="historyTime" class="w-full px-3 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none">
                                 </div>
-                                <div>
+                                <div id="fuEndTimeField" class="fu-more">
                                     <label class="block text-xs font-bold text-slate-500 mb-1">結束時間 <span class="font-normal text-slate-400">(選填)</span></label>
                                     <input type="time" id="historyEndTime" class="w-full px-3 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none">
                                 </div>
-                                <div>
+                                <div id="fuMethodField">
                                     <label class="block text-xs font-bold text-slate-500 mb-1"><i class="fa-solid fa-comments text-[#D4AF37]"></i> 聯絡方式</label>
                                     <select id="historyMethod" class="w-full px-3 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none font-bold text-[#1E2E3D]"><option value="Line" selected>Line</option><option value="電話">電話</option><option value="面談">面談</option><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option><option value="其他">其他</option></select>
                                 </div>
-                                <div class="col-span-2 sm:col-span-1">
+                                <div id="fuEndDateField" class="col-span-2 sm:col-span-1 fu-more">
                                     <label class="block text-xs font-bold text-slate-500 mb-1"><i class="fa-regular fa-calendar-plus text-[#D4AF37]"></i> 結束日期 <span class="font-normal text-slate-400">(選填，跨多日才填)</span></label>
                                     <input type="date" id="historyEndDate" class="w-full px-3 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none">
                                 </div>
@@ -845,17 +1001,19 @@
                                 </div>
                             </div>
                             
-                            <div><textarea autocomplete="off" id="historyContent" required rows="4" placeholder="紀錄內容…（按 Enter 換行）" onkeydown="if(event.key==='Enter')event.stopPropagation();" class="hist-text w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none bg-white"></textarea></div>
+                            <div id="fuContentField"><textarea autocomplete="off" id="historyContent" required rows="4" placeholder="紀錄內容…（按 Enter 換行）" onkeydown="if(event.key==='Enter')event.stopPropagation();" class="hist-text w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none bg-white"></textarea></div>
                             
-                            <div class="flex justify-end pt-4"><button type="submit" class="px-5 py-2 bg-[#1E2E3D] hover:bg-[#2C3E50] text-white rounded-lg text-sm font-bold shadow-sm">送出紀錄</button></div>
+                            <div id="historySubmitHome" class="flex justify-end pt-4"><button type="submit" id="historySubmitBtn" form="addHistoryForm" class="px-5 py-2 bg-[#1E2E3D] hover:bg-[#2C3E50] text-white rounded-lg text-sm font-bold shadow-sm">送出紀錄</button></div>
                         </form>
                     </div>
                     
-                    <div class="border-t border-slate-100 pt-4">
+                    <button type="button" id="fuHistToggle" class="m-only" hidden onclick="toggleFuHist()" aria-expanded="false"><span id="fuHistToggleText">過去紀錄 ▾</span></button>
+                    <div id="fuHistBlock" class="border-t border-slate-100 pt-4">
                         <h4 class="text-sm font-bold font-editorial text-slate-700 mb-4"><i class="fa-solid fa-list-ul"></i> 歷史與時間軸</h4>
                         <div id="timelineContainer" class="relative border-l-2 border-slate-200 ml-4 pl-6 space-y-6 pb-6"></div>
                     </div>
                 </div>
+                <div id="followUpActionSlot" class="m-only"></div>
             </div>
         </div>
 
@@ -926,15 +1084,15 @@
 
         <!-- v8：開發名單「聯絡紀錄」Modal（新增 / 編輯 / 刪除紀錄、設定下次聯絡日） -->
         <div id="leadContactsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[56] p-3 sm:p-4" onclick="if(event.target===this)lcClose()">
-            <div class="bg-white rounded-2xl w-full max-w-xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+            <div id="leadContactsShell" class="bg-white rounded-2xl w-full max-w-xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
                 <div class="bg-[#1E2E3D] text-white px-5 py-3.5 flex justify-between items-center flex-shrink-0">
-                    <h3 class="font-bold font-editorial text-lg flex items-center gap-2 min-w-0"><i class="fa-regular fa-comments text-[#D4AF37]"></i> <span class="flex-shrink-0">聯絡紀錄</span><span id="lcName" class="text-sm font-normal text-white/80 truncate"></span></h3>
+                    <h3 class="font-bold font-editorial text-lg flex items-center gap-2 min-w-0"><i class="fa-regular fa-comments text-[#D4AF37]"></i> <span class="lc-desk-title flex-shrink-0">聯絡紀錄</span><span id="lcName" class="text-sm font-normal text-white/80 truncate"></span></h3>
                     <button type="button" onclick="lcClose()" class="text-white/80 hover:text-white transition"><i class="fa-solid fa-xmark text-xl"></i></button>
                 </div>
-                <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
+                <div id="lcScroll" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
                     <input type="hidden" id="lcLeadId"><input type="hidden" id="lcEditIdx" value="">
-                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3">
-                        <label class="block text-xs font-bold text-rose-700 mb-1"><i class="fa-regular fa-bell"></i> 下次聯絡日 <span class="font-normal text-slate-400">(留白＝不排；會以「下次聯絡」標籤顯示在週行程)</span></label>
+                    <div id="lcNextBox" class="bg-rose-50/60 border border-rose-200 rounded-xl p-3">
+                        <label class="block text-xs font-bold text-rose-700 mb-1"><i class="fa-regular fa-bell"></i> 下次聯絡日 <span id="lcNextHelp" class="font-normal text-slate-400">(留白＝不排；會以「下次聯絡」標籤顯示在週行程)</span></label>
                         <div class="flex flex-wrap items-center gap-1.5">
                             <input type="date" id="lcNext" onchange="lcSetNext(this.value)" class="px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D] bg-white">
                             <button type="button" onclick="lcQuickNext(1)" class="text-[11px] font-bold bg-white text-slate-600 hover:bg-slate-100 px-2 py-1.5 rounded border border-slate-200">明天</button>
@@ -944,27 +1102,32 @@
                         </div>
                     </div>
                     <div class="border border-slate-200 rounded-xl p-3 space-y-2.5" id="lcFormBox">
+                        <div id="lcMobileFlow" class="m-only" hidden></div>
+                        <div id="lcChips" class="m-only m-rec-chips" hidden></div>
+                        <button type="button" id="lcMoreToggle" class="m-only" hidden onclick="toggleLcMore()" aria-expanded="false"><span id="lcMoreToggleText">其他 ▾</span></button>
+                        <div id="lcMoreBody" class="m-only" hidden></div>
                         <p class="text-xs font-bold text-slate-600" id="lcFormTitle">新增聯絡紀錄</p>
                         <div id="lcDealRow" class="hidden flex items-center gap-2 bg-emerald-50/60 border border-emerald-200 rounded-lg px-2.5 py-1.5"><label for="lcDeal" class="text-[11px] font-bold text-emerald-700 flex-shrink-0"><i class="fa-solid fa-link"></i> 記到哪一單</label><select id="lcDeal" class="flex-1 min-w-0 px-2 py-1 border border-slate-200 bg-white rounded-lg text-xs font-bold text-[#1E2E3D] outline-none"></select></div>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                            <div><label class="block text-[11px] font-bold text-slate-500 mb-1">日期 <span class="text-rose-500">*</span></label><input type="date" id="lcDate" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
-                            <div><label class="block text-[11px] font-bold text-slate-500 mb-1">聯絡方式</label><select id="lcMethod" class="w-full px-2.5 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none font-bold text-[#1E2E3D]"><option value="Line" selected>Line</option><option value="電話">電話</option><option value="面談">面談</option><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option><option value="其他">其他</option></select></div>
-                            <div><label class="block text-[11px] font-bold text-slate-500 mb-1">開始時間 <span class="font-normal text-slate-400">(選填)</span></label><input type="time" id="lcTime" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
-                            <div><label class="block text-[11px] font-bold text-slate-500 mb-1">結束時間 <span class="font-normal text-slate-400">(選填)</span></label><input type="time" id="lcEndTime" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
-                            <div class="col-span-2 sm:col-span-1"><label class="block text-[11px] font-bold text-slate-500 mb-1">結束日期 <span class="font-normal text-slate-400">(跨日才填)</span></label><input type="date" id="lcEndDate" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
+                        <div id="lcFieldGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <div id="lcDateField"><label class="block text-[11px] font-bold text-slate-500 mb-1">日期 <span class="text-rose-500">*</span></label><input type="date" id="lcDate" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
+                            <div id="lcMethodField"><label class="block text-[11px] font-bold text-slate-500 mb-1">聯絡方式</label><select id="lcMethod" class="w-full px-2.5 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none font-bold text-[#1E2E3D]"><option value="Line" selected>Line</option><option value="電話">電話</option><option value="面談">面談</option><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option><option value="其他">其他</option></select></div>
+                            <div id="lcStartField"><label class="block text-[11px] font-bold text-slate-500 mb-1">開始時間 <span class="m-opt-note font-normal text-slate-400">(選填)</span></label><input type="time" id="lcTime" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
+                            <div id="lcEndTimeField"><label class="block text-[11px] font-bold text-slate-500 mb-1">結束時間 <span class="font-normal text-slate-400">(選填)</span></label><input type="time" id="lcEndTime" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
+                            <div id="lcEndDateField" class="col-span-2 sm:col-span-1"><label class="block text-[11px] font-bold text-slate-500 mb-1">結束日期 <span class="font-normal text-slate-400">(跨日才填)</span></label><input type="date" id="lcEndDate" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
                         </div>
                         <textarea autocomplete="off" id="lcContent" rows="4" placeholder="聯絡內容…（按 Enter 換行）" onkeydown="if(event.key==='Enter')event.stopPropagation();" class="hist-text w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></textarea>
-                        <div class="flex justify-end gap-2">
+                        <div id="lcSaveRow" class="flex justify-end gap-2">
                             <button type="button" id="lcCancelEdit" onclick="lcResetForm()" class="hidden px-3 py-1.5 bg-white border border-slate-200 text-slate-600 rounded-lg text-sm font-bold">取消編輯</button>
                             <button type="button" id="lcSaveBtn" onclick="lcSave()" class="px-4 py-1.5 bg-[#1E2E3D] hover:bg-[#2C3E50] text-white rounded-lg text-sm font-bold"><i class="fa-solid fa-plus"></i> 新增紀錄</button>
                         </div>
                     </div>
-                    <div>
+                    <button type="button" id="lcHistToggle" class="m-only" hidden onclick="toggleLcHist()" aria-expanded="false"><span id="lcHistToggleText">過去紀錄 ▾</span></button>
+                    <div id="lcListBlock">
                         <p class="text-xs font-bold text-slate-600 mb-1.5">紀錄列表 <span id="lcCount" class="font-normal text-slate-400"></span></p>
                         <div id="lcList" class="space-y-1.5"></div>
                     </div>
                 </div>
-                <div class="px-4 sm:px-5 py-3 border-t bg-slate-50 flex justify-end flex-shrink-0">
+                <div id="lcFooter" class="px-4 sm:px-5 py-3 border-t bg-slate-50 flex justify-end flex-shrink-0">
                     <button type="button" onclick="lcClose()" class="px-5 py-2 bg-[#1E2E3D] hover:bg-[#2C3E50] text-white rounded-lg text-sm font-bold">完成</button>
                 </div>
             </div>
@@ -1020,7 +1183,7 @@
                 <div class="p-4 sm:p-5 overflow-y-auto space-y-3 text-sm">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-500 mb-1">客戶 / 一畝田 <span class="text-rose-500">*</span> <span class="font-normal text-slate-400">(輸入姓名、公司、電話或業務員搜尋)</span></label>
-                        <input type="search" id="atAddSearch" name="crm-search-schedule-add" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" autocapitalize="off" spellcheck="false" placeholder="搜尋…" oninput="atAddRender()" onkeydown="if(event.key==='Enter'){event.preventDefault();atAddPickFirst()}" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]">
+                        <input type="search" id="atAddSearch" name="crm-search-schedule-add" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" autocapitalize="off" spellcheck="false" placeholder="搜尋…" oninput="atAddRender()" onkeydown="if(event.isComposing||event.keyCode===229)return;if(event.key==='Enter'){event.preventDefault();atAddPickFirst()}" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]">
                         <div id="atAddList" role="listbox" class="mt-1 border border-slate-200 rounded-lg max-h-40 overflow-y-auto bg-white"></div>
                         <p id="atAddPicked" class="text-xs mt-1"></p>
                     </div>
@@ -1032,7 +1195,7 @@
                         <label for="atAddAgent" class="block text-[11px] font-bold text-slate-500 mb-1">負責業務</label>
                         <select id="atAddAgent" class="w-full px-2.5 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none font-bold text-[#1E2E3D]"></select>
                     </div>
-                    <div class="grid grid-cols-2 gap-2.5">
+                    <div id="atAddFields" class="grid grid-cols-2 gap-2.5">
                         <div><label class="block text-[11px] font-bold text-slate-500 mb-1">日期 <span class="text-rose-500">*</span></label><input type="date" id="atAddDate" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D] bg-white"></div>
                         <div><label class="block text-[11px] font-bold text-slate-500 mb-1">時間 <span class="font-normal text-slate-400">(選填)</span></label><input type="time" id="atAddTime" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D] bg-white"></div>
                         <div class="col-start-2"><label class="block text-[11px] font-bold text-slate-500 mb-1">結束時間 <span class="font-normal text-slate-400">(選填)</span></label><input type="time" id="atAddEndTime" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D] bg-white"></div>
@@ -1514,6 +1677,11 @@
             var wrap = document.getElementById('moreTabWrap');
             var m = document.getElementById('moreMenu');
             if (!wrap || !m) return;
+            if (window.matchMedia('(max-width: 1023px)').matches) {
+                m.style.left = 'auto';
+                m.style.right = '0px';
+                return;
+            }
             m.style.right = 'auto';
             m.style.left = '0px';
             var edge = 8;
@@ -1576,6 +1744,7 @@
 
         function switchMainTab(tab) {
             currentMainTab = tab;
+            document.body.classList.toggle('m-pipe', tab === 'PIPELINE');
 
             const crmBody = document.getElementById('crmBody');
             // 已移除的分頁 (PNL / SCHED / ACT) 若被呼叫，一律退回核心業績看板
@@ -1725,6 +1894,8 @@
                 });
                 var adminBtn = document.getElementById('memberAdminBtn');
                 if (adminBtn) adminBtn.style.display = isAdmin() ? '' : 'none';
+                var moreMem = document.getElementById('moreItem-MEMBERS');
+                if (moreMem) moreMem.style.display = isAdmin() ? '' : 'none';
                 syncMoreMenuAccess(allowed);
                 if (allowed.length && allowed.indexOf(currentMainTab) < 0) switchMainTab(allowed[0]);
             } finally { _applyingPerms = false; }
@@ -2505,6 +2676,7 @@
                 icon.classList.replace('fa-chevron-up', 'fa-chevron-down');
                 txt.innerText = "展開";
             }
+            syncDashMobileClass();
         }
 
         function syncViewModeButtons() {
@@ -2715,6 +2887,7 @@
 
         function renderApp() {
             if (boardLoadDefaultsPending) pipelineView = 'list';
+            applyMobileDashDefault();
             applyTabViewMode();
             var steps = [
                 ['業務員篩選', renderAgentFilter],
@@ -2731,7 +2904,233 @@
             });
             if (failed.length) showRenderError(failed); else hideRenderError();
             boardLoadDefaultsPending = false;
+            syncMobileChrome();
+            syncMobileFilterHint();
         }
+
+        // 手機版面：只搬現有節點，不新增第二個負責業務選單。桌面寬度把節點放回原位。
+        let agentFilterHomeParent = null;
+        let agentFilterHomeNext = null;
+        let mobileDashDefaultDone = false;
+        function isMobileLayout() { return window.matchMedia('(max-width: 1023px)').matches; }
+        function applyMobileDashDefault() {
+            if (mobileDashDefaultDone) return;
+            mobileDashDefaultDone = true;
+            if (!isMobileLayout() || !isDashboardOpen) { syncDashMobileClass(); return; }
+            isDashboardOpen = false;
+            const content = document.getElementById('dashboardContent');
+            const icon = document.getElementById('dashToggleIcon');
+            const txt = document.getElementById('dashToggleText');
+            if (content) { content.classList.remove('dash-expanded'); content.classList.add('dash-collapsed'); }
+            if (icon) { icon.classList.remove('fa-chevron-up'); icon.classList.add('fa-chevron-down'); }
+            if (txt) txt.innerText = '展開';
+            syncDashMobileClass();
+        }
+        function syncDashMobileClass() {
+            const dash = document.getElementById('dashboardSection');
+            if (dash) dash.classList.toggle('m-dash-closed', isMobileLayout() && !isDashboardOpen);
+        }
+        function syncMobileChrome() {
+            const box = document.getElementById('agentFilterBox');
+            const slot = document.getElementById('mHdrAgentSlot');
+            if (!box || !slot) return;
+            if (!agentFilterHomeParent) {
+                agentFilterHomeParent = box.parentElement;
+                agentFilterHomeNext = box.nextSibling;
+            }
+            if (isMobileLayout()) {
+                if (box.parentElement !== slot) slot.appendChild(box);
+            } else if (box.parentElement !== agentFilterHomeParent) {
+                agentFilterHomeParent.insertBefore(box, agentFilterHomeNext);
+            }
+            syncDashMobileClass();
+            document.body.classList.toggle('m-pipe', currentMainTab === 'PIPELINE');
+            const mobile = isMobileLayout();
+            placeBar('historySubmitHome', 'followUpActionSlot', mobile, false);
+            placeBar('lcSaveRow', 'lcFooter', mobile, true);
+            layoutRecordForms();
+        }
+        function bindFieldAnchor(el) {
+            if (!el || el._fieldAnchor) return;
+            const anchor = document.createComment('keep-' + (el.id || 'field'));
+            if (el.parentNode) el.parentNode.insertBefore(anchor, el.nextSibling);
+            el._fieldAnchor = anchor;
+        }
+        function parkField(id, slot, mobile) {
+            const el = document.getElementById(id);
+            if (!el || !slot) return;
+            bindFieldAnchor(el);
+            if (mobile) {
+                if (el.parentElement !== slot) slot.appendChild(el);
+            } else if (el._fieldAnchor && el.nextSibling !== el._fieldAnchor && el._fieldAnchor.parentNode) {
+                el._fieldAnchor.parentNode.insertBefore(el, el._fieldAnchor);
+            }
+        }
+        function orderFields(slotId, ids, mobile) {
+            const slot = document.getElementById(slotId);
+            if (!slot) return;
+            ids.forEach(function (id) { parkField(id, slot, mobile); });
+            if (!mobile) return;
+            ids.forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el) slot.appendChild(el);
+            });
+        }
+        function layoutRecordForms() {
+            const mobile = isMobileLayout();
+            orderFields('fuMobileFlow', ['fuDateField', 'fuStartField', 'fuMethodField', 'fuChips', 'fuNextField', 'fuContentField', 'fuMoreToggle'], mobile);
+            orderFields('fuMoreBody', ['fuEndTimeField', 'fuEndDateField', 'timelineStepper', 'historyTagsBox', 'historyProgressWrapper'], mobile);
+            orderFields('lcMobileFlow', ['lcDateField', 'lcStartField', 'lcMethodField', 'lcChips', 'lcNextBox', 'lcContent'], mobile);
+            orderFields('lcMoreBody', ['lcNextHelp', 'lcEndTimeField', 'lcEndDateField', 'lcDealRow'], mobile);
+            ensureNoteChips();
+            const fu = document.getElementById('followUpModal');
+            const lc = document.getElementById('leadContactsModal');
+            if (fu) fu.classList.toggle('m-fields-parked', mobile);
+            if (lc) lc.classList.toggle('m-fields-parked', mobile);
+        }
+        var NOTE_PURPOSES = ['自我介紹', '保單健診', '需求了解', '商品說明', '售後服務'];
+        var NOTE_RESULTS = ['已約下次', '再想想', '需要資料', '暫緩', '無意願'];
+        var fuChipOn = {};
+        var lcChipOn = {};
+        function noteChipLine(group, label) { return (group === '目的' ? '約訪目的：' : '約訪結果：') + label; }
+        function paintNoteChips(hostId, textareaId, state) {
+            const host = document.getElementById(hostId);
+            if (!host || host.getAttribute('data-ready') === '1') return;
+            host.setAttribute('data-ready', '1');
+            function row(title, labels, group, res) {
+                return '<div class="m-chip-lab">' + title + '</div><div class="m-chip-row">' + labels.map(function (label) {
+                    return '<button type="button" class="m-chip' + (res ? ' res' : '') + '" data-group="' + group + '" data-label="' + label + '">' + label + '</button>';
+                }).join('') + '</div>';
+            }
+            host.innerHTML = row('約訪目的', NOTE_PURPOSES, '目的', false) + row('約訪結果', NOTE_RESULTS, '結果', true);
+            host.addEventListener('click', function (ev) {
+                const btn = ev.target.closest ? ev.target.closest('button.m-chip') : null;
+                if (!btn || !host.contains(btn)) return;
+                toggleNoteChip(textareaId, state, btn.getAttribute('data-group'), btn.getAttribute('data-label'), btn);
+            });
+        }
+        function ensureNoteChips() {
+            paintNoteChips('fuChips', 'historyContent', fuChipOn);
+            paintNoteChips('lcChips', 'lcContent', lcChipOn);
+        }
+        function clearNoteChips(hostId, state) {
+            Object.keys(state).forEach(function (k) { delete state[k]; });
+            const host = document.getElementById(hostId);
+            if (host) host.querySelectorAll('button.m-chip').forEach(function (b) { b.classList.remove('on'); });
+        }
+        function toggleNoteChip(textareaId, state, group, label, btn) {
+            const ta = document.getElementById(textareaId);
+            if (!ta || !group || !label) return;
+            const line = noteChipLine(group, label);
+            const key = group + '|' + label;
+            if (state[key]) {
+                const parts = String(ta.value).split('\n');
+                const at = parts.indexOf(line);
+                if (at >= 0) { parts.splice(at, 1); ta.value = parts.join('\n'); }
+                delete state[key];
+                if (btn) btn.classList.remove('on');
+            } else {
+                const cur = String(ta.value);
+                ta.value = cur === '' ? line : (cur.replace(/\n$/, '') + '\n' + line);
+                state[key] = true;
+                if (btn) btn.classList.add('on');
+            }
+        }
+        function toggleHistPanel(modalId, className, textId) {
+            const m = document.getElementById(modalId);
+            if (!m) return;
+            m.classList.toggle(className);
+            const open = m.classList.contains(className);
+            const text = document.getElementById(textId);
+            if (text) text.textContent = open ? '過去紀錄 ▴' : '過去紀錄 ▾';
+        }
+        function toggleFuHist() { toggleHistPanel('followUpModal', 'fu-hist-open', 'fuHistToggleText'); }
+        function toggleLcHist() { toggleHistPanel('leadContactsModal', 'lc-hist-open', 'lcHistToggleText'); }
+        function toggleLcMore() {
+            const m = document.getElementById('leadContactsModal');
+            if (!m) return;
+            m.classList.toggle('lc-more-open');
+            const open = m.classList.contains('lc-more-open');
+            const text = document.getElementById('lcMoreToggleText');
+            const btn = document.getElementById('lcMoreToggle');
+            if (text) text.textContent = open ? '其他 ▴' : '其他 ▾';
+            if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        const barHomes = {};
+        function placeBar(elId, slotId, mobile, prepend) {
+            const el = document.getElementById(elId);
+            const slot = document.getElementById(slotId);
+            if (!el || !slot) return;
+            if (!barHomes[elId]) barHomes[elId] = { parent: el.parentElement, next: el.nextSibling };
+            const home = barHomes[elId];
+            if (mobile) {
+                if (el.parentElement !== slot) {
+                    if (prepend && slot.firstChild) slot.insertBefore(el, slot.firstChild);
+                    else slot.appendChild(el);
+                }
+            } else if (el.parentElement !== home.parent) {
+                home.parent.insertBefore(el, home.next);
+            }
+        }
+        function nowHm() {
+            const d = new Date();
+            return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        }
+        function toggleFuMore() {
+            const m = document.getElementById('followUpModal');
+            if (!m) return;
+            m.classList.toggle('fu-more-open');
+            const open = m.classList.contains('fu-more-open');
+            const text = document.getElementById('fuMoreToggleText');
+            const btn = document.getElementById('fuMoreToggle');
+            if (text) text.textContent = open ? '其他 ▴' : '其他 ▾';
+            if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        function togglePeriodCompact() {
+            const card = document.getElementById('periodCard');
+            if (!card) return;
+            card.classList.toggle('m-period-open');
+            const open = card.classList.contains('m-period-open');
+            const icon = document.getElementById('periodCompactChevron');
+            const bar = document.getElementById('periodCompactBar');
+            if (icon) icon.className = 'fa-solid ' + (open ? 'fa-chevron-up' : 'fa-chevron-down');
+            if (bar) bar.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        function toggleMobileFilters() {
+            const bar = document.getElementById('filterBar');
+            if (!bar) return;
+            bar.classList.toggle('m-filters-open');
+            syncMobileFilterHint();
+        }
+        function syncMobileFilterHint() {
+            const bar = document.getElementById('filterBar');
+            const text = document.getElementById('mFilterToggleText');
+            const btn = document.getElementById('mFilterToggle');
+            if (!bar || !text || !btn) return;
+            const open = bar.classList.contains('m-filters-open');
+            text.textContent = open ? '篩選 ▴' : '篩選 ▾';
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        // 手機表頭「記一筆」：沿用週行程的客戶搜尋，點人名後開啟既有歷程／聯絡紀錄。不另做視窗。
+        function headerPrimaryAction() {
+            if (isMobileLayout()) openMobileNote();
+            else openAddCustomerModal();
+        }
+        function openMobileNote() {
+            atOpenAdd(typeof atToday === 'function' ? atToday() : '', '', null, 'note');
+        }
+        function openExistingNote(id) {
+            const c = customers.find(function (x) { return x && x.id === id; });
+            if (!c) return;
+            if (c.progress === 'LEAD') {
+                const deals = leadDeals(c);
+                if (deals.length === 1) { openFollowUpModal(deals[0].id); return; }
+                openLeadContacts(c.id);
+                return;
+            }
+            openFollowUpModal(c.id);
+        }
+        window.addEventListener('resize', function () { syncMobileChrome(); });
 
         // ===== 核心新增：動態生成與渲染業務員過濾器 =====
         function renderAgentFilter() {
@@ -2908,6 +3307,8 @@
                 html += `<button type="button" data-period="${key}" data-has-data="${has ? 1 : 0}" data-count="${cnt || 0}" data-current="${isCur ? 1 : 0}" onclick="selectPeriodMonth('${key}')" class="${cls}">${i}月${badge}</button>`;
             }
             document.getElementById('periodMonthGrid').innerHTML = html;
+            const compact = document.getElementById('periodCompactLabel');
+            if (compact) compact.textContent = isYear ? (selYear + '年 全年') : (selYear + '年' + parseInt(selMonth, 10) + '月');
         }
 
         function setPeriodValue(v) {
@@ -3182,6 +3583,12 @@
                     </div>
                 </div>
             `;
+            const strip = document.getElementById('mKpiStrip');
+            if (strip) {
+                strip.innerHTML =
+                    '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'WON\'; document.getElementById(\'filterProgress\').value=\'ALL\'; renderApp();"><span>已成交</span><strong>' + wonCount + '</strong></button>' +
+                    '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'NEW\'; document.getElementById(\'filterProgress\').value=\'ALL\'; renderApp();"><span>跟進中</span><strong>' + newCount + '</strong></button>';
+            }
         }
 
         function renderGoalPanel() {
@@ -4013,9 +4420,16 @@
             document.getElementById('lcMethod').value = 'Line';
             document.getElementById('lcEndDate').value = ''; document.getElementById('lcTime').value = '';
             { const ee = document.getElementById('lcEndTime'); if (ee) ee.value = ''; }
+            { const tm = document.getElementById('lcTime'); if (tm && !tm.value && isMobileLayout()) tm.value = nowHm(); }
             document.getElementById('lcContent').value = '';
             document.getElementById('lcFormTitle').textContent = '新增聯絡紀錄';
             document.getElementById('lcSaveBtn').innerHTML = '<i class="fa-solid fa-plus"></i> 新增紀錄';
+            document.getElementById('lcSaveBtn').classList.add('lc-save-new');
+            const lcModal = document.getElementById('leadContactsModal');
+            if (lcModal) { lcModal.classList.remove('lc-more-open'); lcModal.classList.remove('lc-editing'); lcModal.classList.remove('lc-hist-open'); }
+            clearNoteChips('lcChips', lcChipOn);
+            const lcMoreText = document.getElementById('lcMoreToggleText');
+            if (lcMoreText) lcMoreText.textContent = '其他 ▾';
             document.getElementById('lcCancelEdit').classList.add('hidden');
             { const ds = document.getElementById('lcDeal'); if (ds) ds.disabled = false; }
         }
@@ -4154,6 +4568,13 @@
             { const ds = document.getElementById('lcDeal'); if (ds && o.deal && !document.getElementById('lcDealRow').classList.contains('hidden')) { ds.value = o.deal.id; ds.disabled = true; } }
             document.getElementById('lcFormTitle').textContent = '編輯聯絡紀錄';
             document.getElementById('lcSaveBtn').innerHTML = '<i class="fa-solid fa-check"></i> 儲存修改';
+            document.getElementById('lcSaveBtn').classList.remove('lc-save-new');
+            clearNoteChips('lcChips', lcChipOn);
+            const lcOpenMore = !!((document.getElementById('lcEndTime') || {}).value || (document.getElementById('lcEndDate') || {}).value);
+            const lcModal = document.getElementById('leadContactsModal');
+            if (lcModal) { lcModal.classList.toggle('lc-more-open', lcOpenMore); lcModal.classList.add('lc-editing'); }
+            const lcMoreText = document.getElementById('lcMoreToggleText');
+            if (lcMoreText) lcMoreText.textContent = lcOpenMore ? '其他 ▴' : '其他 ▾';
             document.getElementById('lcCancelEdit').classList.remove('hidden');
         }
         function lcDelete(i) {
@@ -5418,12 +5839,24 @@
                     (c.agentName ? '<span class="text-[10px] text-indigo-600 flex-shrink-0">' + esc(c.agentName) + '</span>' : '') +
                     (c.company ? '<span class="text-[10px] text-slate-400 truncate">' + esc(c.company) + '</span>' : '') + '</button>';
             }).join('') + (total > 40 ? '<p class="text-[11px] text-slate-400 px-2.5 py-1">還有 ' + (total - 40) + ' 位，請輸入更多關鍵字</p>' : '') : '<p class="text-xs text-slate-400 px-2.5 py-3">找不到符合的客戶／名單</p>';
-            document.getElementById('atAddList').insertAdjacentHTML('afterbegin', '<button type="button" role="option" class="at-add-evt w-full text-left px-2.5 py-1.5 flex items-center gap-1.5 hover:bg-blue-50 border-b border-slate-100 text-sm' + (atAddPick === '__evt__' ? ' bg-blue-50' : '') + '" data-id="__evt__" onclick="atAddPickPerson(this.dataset.id)"><span class="font-bold text-[#1E2E3D]">＋ 個人行程</span><span class="text-[10px] text-slate-400">（不綁客戶，例如公事、夥伴聚會、個人時間）</span></button>');
+            if (atAddIntent !== 'note') document.getElementById('atAddList').insertAdjacentHTML('afterbegin', '<button type="button" role="option" class="at-add-evt w-full text-left px-2.5 py-1.5 flex items-center gap-1.5 hover:bg-blue-50 border-b border-slate-100 text-sm' + (atAddPick === '__evt__' ? ' bg-blue-50' : '') + '" data-id="__evt__" onclick="atAddPickPerson(this.dataset.id)"><span class="font-bold text-[#1E2E3D]">＋ 個人行程</span><span class="text-[10px] text-slate-400">（不綁客戶，例如公事、夥伴聚會、個人時間）</span></button>');
             atAddSyncEvt();
             const pc = atAddPick === '__evt__' ? { name: '個人行程', progress: 'EVT' } : customers.find(function (x) { return x.id === atAddPick; });
-            document.getElementById('atAddPicked').innerHTML = pc ? '已選擇：<b class="text-[#1E2E3D]">' + esc(pc.name) + '</b> ' + (pc.progress === 'EVT' ? '<span class="text-blue-700 font-bold">（個人行程 → 存成獨立行程）</span>' : '<span class="text-slate-500 font-bold">（存成聯絡／跟進紀錄）</span>') : '<span class="text-slate-400">尚未選擇（請在上方搜尋並點選）</span>';
+            document.getElementById('atAddPicked').innerHTML = atAddIntent === 'note'
+                ? '<span class="text-slate-400">點一位客戶或名單，開啟現有的歷程／聯絡紀錄</span>'
+                : (pc ? '已選擇：<b class="text-[#1E2E3D]">' + esc(pc.name) + '</b> ' + (pc.progress === 'EVT' ? '<span class="text-blue-700 font-bold">（個人行程 → 存成獨立行程）</span>' : '<span class="text-slate-500 font-bold">（存成聯絡／跟進紀錄）</span>') : '<span class="text-slate-400">尚未選擇（請在上方搜尋並點選）</span>');
         }
-        function atAddPickPerson(id) { atAddPick = id; atAddRender(); }
+        function atAddPickPerson(id) {
+            if (atAddIntent === 'note') {
+                if (!id || id === '__evt__') return;
+                atAddIntent = 'schedule';
+                syncAtAddChrome();
+                closeModal('atAddModal');
+                openExistingNote(id);
+                return;
+            }
+            atAddPick = id; atAddRender();
+        }
         function atAddSyncEvt() {
             const evt = atAddPick === '__evt__';
             const w = document.getElementById('atAddTitleWrap'); if (w) w.classList.toggle('hidden', !evt);
@@ -5439,8 +5872,19 @@
             if (ta) { ta.rows = evt ? 7 : 4; ta.placeholder = evt ? '備注…（按 Enter 換行）' : '內容…（按 Enter 換行）'; }
         }
         function atAddPickFirst() { const b = document.querySelector('#atAddList .at-add-opt'); if (b) atAddPickPerson(b.dataset.id); }
-        function atOpenAdd(date, time, presetId) {
+        let atAddIntent = 'schedule';
+        function syncAtAddChrome() {
+            const modal = document.getElementById('atAddModal');
+            if (modal) modal.classList.toggle('at-note-mode', atAddIntent === 'note');
+            const title = modal ? modal.querySelector('h3') : null;
+            if (title) title.innerHTML = atAddIntent === 'note'
+                ? '<i class="fa-solid fa-pen-nib text-[#D4AF37]"></i> 記一筆'
+                : '<i class="fa-solid fa-plus text-[#D4AF37]"></i> 新增紀錄';
+        }
+        function atOpenAdd(date, time, presetId, intent) {
             const $ = function (n) { return document.getElementById(n); };
+            atAddIntent = intent === 'note' ? 'note' : 'schedule';
+            syncAtAddChrome();
             atAddPick = presetId || null;
             $('atAddSearch').value = '';
             $('atAddDate').value = leadValidDate(date) || atToday();
@@ -5461,6 +5905,7 @@
             return atEndAfter(start, (document.getElementById('atAddEndTime') || {}).value);
         }
         function atAddSave() {
+            if (atAddIntent === 'note') return;
             const $ = function (n) { return document.getElementById(n); };
             if (atAddPick === '__evt__') {
                 const edate = $('atAddDate').value; if (!atParse(edate)) return showToast('請選擇日期', 'error');
@@ -6198,6 +6643,12 @@
             const c = customers.find(x => x.id === id); if (!c) return;
             document.getElementById('historyCustomerId').value = c.id; document.getElementById('followUpCustomerName').innerHTML = `<span class="text-white font-bold font-editorial">${esc(c.name)}</span>`;
             document.getElementById('addHistoryForm').reset(); document.getElementById('historyDate').valueAsDate = new Date();
+            { const ht = document.getElementById('historyTime'); if (ht && !ht.value && isMobileLayout()) ht.value = nowHm(); }
+            document.getElementById('followUpModal').classList.remove('fu-more-open');
+            document.getElementById('followUpModal').classList.remove('fu-hist-open');
+            clearNoteChips('fuChips', fuChipOn);
+            { const tx = document.getElementById('fuMoreToggleText'); if (tx) tx.textContent = '其他 ▾'; }
+            { const hx = document.getElementById('fuHistToggleText'); if (hx) hx.textContent = '過去紀錄 ▾'; }
             document.getElementById('historyNextContact').value = c.nextContactDate || ''; 
             
             // 處理歷史狀態選單的動態顯示
