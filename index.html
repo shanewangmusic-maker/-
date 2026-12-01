@@ -76,9 +76,12 @@
         #atAddModal.at-note-mode #atAddFields,
         #atAddModal.at-note-mode #atAddSaveBtn { display: none !important; }
         @media (max-width: 1023px) {
+            body { background-color: #F3EFE6 !important; }
+            .bg-white { background-color: #FBF8F2 !important; }
+            #memberAdminModal .bg-white { background-color: #ffffff !important; }
             .desk-table { display: none !important; }
             .m-cards { display: flex; flex-direction: column; gap: 10px; }
-            .m-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+            .m-card { background: #FBF8F2; border: 1px solid #e6dfd2; border-radius: 12px; padding: 12px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
             .m-card .m-meta { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #475569; }
             .m-card .m-meta p, .m-card .m-name { overflow-wrap: anywhere; }
             .m-card .m-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
@@ -107,7 +110,7 @@
             #logoutBtn { padding: 8px 10px; }
             .main-tabs {
                 position: fixed !important; left: 0; right: 0; bottom: 0; z-index: 10040;
-                margin: 0 !important; gap: 0 !important; background: #fff;
+                margin: 0 !important; gap: 0 !important; background: #FBF8F2;
                 border-top: 1px solid #e2e8f0 !important; border-bottom: 0 !important;
                 display: flex; flex-wrap: nowrap !important; justify-content: space-around;
                 overflow: visible !important; row-gap: 0;
@@ -144,7 +147,7 @@
             #dashboardSection .mb-4 { margin-bottom: 8px; }
             #mKpiStrip { display: none; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 4px 4px; }
             #dashboardSection.m-dash-closed #mKpiStrip { display: grid; }
-            .m-kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px 10px; text-align: left; }
+            .m-kpi { background: #FBF8F2; border: 1px solid #e6dfd2; border-radius: 12px; padding: 8px 10px; text-align: left; }
             .m-kpi span { display: block; font-size: 11px; font-weight: 700; color: #64748b; }
             .m-kpi strong { display: block; font-size: 22px; line-height: 1.2; color: #1E2E3D; }
             body.m-pipe #mFilterToggle {
@@ -185,12 +188,27 @@
             #leadContactsShell h3 .lc-desk-title::after { content: "記一筆"; font-size: 1.15rem; font-weight: 700; }
             #leadContactsModal.lc-editing h3 .lc-desk-title::after { content: "編輯紀錄"; }
             .m-opt-note { display: none !important; }
-            #fuMobileFlow > .m-rec-chips, #lcMobileFlow > .m-rec-chips { display: flex !important; flex-direction: column; gap: 6px; }
-            .m-chip-lab { font-size: 11px; font-weight: 700; color: #64748b; }
-            .m-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
-            .m-chip { border: 1px solid #e2e8f0; background: #fff; color: #1E2E3D; border-radius: 999px; padding: 6px 10px; font-size: 13px; font-weight: 700; min-height: 34px; }
-            .m-chip.on { background: #1E2E3D; color: #fff; border-color: #1E2E3D; }
-            .m-chip.res.on { background: #8a6d0a; border-color: #D4AF37; color: #fff; }
+            #fuMobileFlow > .m-rec-chips, #lcMobileFlow > .m-rec-chips { display: flex !important; flex-direction: column; gap: 8px; }
+            #fuWho, #fuWhenLine, #fuTalentRow, #fuGoodsRow, #fuPlanRow, #fuSoldRow,
+            #lcWho, #lcWhenLine, #lcTalentRow, #lcGoodsRow, #lcPlanRow, #lcSoldRow { display: block !important; }
+            .m-chip-lab { font-size: 12px; font-weight: 700; color: #64748b; }
+            .m-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; border: 1px solid #e7e0d4; border-radius: 12px; padding: 8px 10px; background: #fffdf8; }
+            .m-check { display: flex; align-items: center; gap: 6px; min-height: 32px; font-size: 13px; color: #334155; }
+            .m-check input { width: 16px; height: 16px; flex: 0 0 auto; }
+            .m-who { display: flex; flex-direction: column; gap: 6px; }
+            .m-who-lab { font-size: 12px; font-weight: 700; color: #64748b; }
+            .m-who-val { border: 1px solid #e7e0d4; border-radius: 10px; background: #fffdf8; padding: 8px 10px; font-size: 15px; color: #1E2E3D; }
+            .m-when { background: #efeae0; border: 1px solid #e7e0d4; border-radius: 10px; padding: 10px 12px; text-align: center; font-weight: 700; color: #1E2E3D; }
+            .m-linefield label { display: block; font-size: 12px; font-weight: 700; color: #64748b; margin-bottom: 4px; }
+            .m-linefield input { width: 100%; border: 1px solid #e7e0d4; border-radius: 10px; background: #fffdf8; padding: 8px 10px; font-size: 14px; outline: none; }
+            #fuNextField { display: grid !important; grid-template-columns: 1fr auto; align-items: end; column-gap: 8px; }
+            #fuNextField > label { grid-column: 1 / -1; }
+            #fuNextClear { display: inline-flex !important; align-items: center; justify-content: center; min-height: 38px; padding: 0 12px; border: 1px solid #e7e0d4; border-radius: 10px; background: #fffdf8; font-size: 13px; font-weight: 700; color: #334155; }
+            #fuDateField > label, #lcDateField > label, #fuMethodField > label, #lcMethodField > label, #fuNextField > label, #lcNextBox > label { font-size: 0 !important; }
+            #fuDateField > label::after, #lcDateField > label::after { content: "約訪日期"; font-size: 12px; font-weight: 700; color: #64748b; }
+            #fuMethodField > label::after, #lcMethodField > label::after { content: "約訪方式"; font-size: 12px; font-weight: 700; color: #64748b; }
+            #fuNextField > label::after, #lcNextBox > label::after { content: "下次追蹤日期"; font-size: 12px; font-weight: 700; color: #64748b; }
+            #followUpScroll, #lcScroll, #followUpShell, #leadContactsShell { background: #F3EFE6 !important; }
             #lcMoreBody #lcNextHelp { display: block; font-size: 12px; line-height: 1.45; color: #64748b; }
             #fuHistToggle, #lcHistToggle { display: flex !important; }
             #followUpModal:not(.fu-hist-open) #fuHistBlock,
@@ -737,6 +755,8 @@
                                     <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-violet-700 mb-0.5">配息頻率</label><select id="addDividendFrequency" class="w-full px-3 py-1.5 border border-violet-200 rounded-lg text-sm font-bold text-violet-800 outline-none"><option value="">（無）</option><option value="每月">每月</option><option value="每季">每季</option><option value="半年">半年</option><option value="每年">每年</option></select></div>
                                     <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-700 mb-0.5">成交日期 *</label><input type="date" id="addDealDate" class="w-full px-3 py-1.5 border border-emerald-200 rounded-lg text-sm outline-none"></div>
                                     <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-700 mb-0.5">送件日期 *</label><input type="date" id="addSubmitDate" class="w-full px-3 py-1.5 border border-emerald-200 rounded-lg text-sm outline-none"></div>
+                                    <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-700 mb-0.5">核實階段</label><select id="addVerifyStatus" class="w-full px-3 py-1.5 border border-emerald-200 rounded-lg text-sm outline-none bg-white"><option value="">已成交（沿用現況）</option><option value="pending">核實中</option><option value="verified">已核實</option></select></div>
+                                    <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-700 mb-0.5">核實日</label><input type="date" id="addVerifiedDate" class="w-full px-3 py-1.5 border border-emerald-200 rounded-lg text-sm outline-none bg-white"></div>
                                     <div class="col-span-2 bg-white p-2 rounded-lg border border-emerald-200 flex justify-between items-center mt-1">
                                         <span class="text-xs font-bold text-emerald-800">實領佣金 (元)</span>
                                         <input autocomplete="off" type="text" id="addCommission" readonly class="w-32 px-2 py-1 text-right bg-transparent text-lg font-black text-emerald-800 outline-none" placeholder="0">
@@ -885,6 +905,8 @@
                                     <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-violet-600 mb-0.5">配息頻率</label><select id="editDividendFrequency" class="w-full px-3 py-1 border border-violet-200 rounded-lg text-xs outline-none bg-white font-bold text-violet-800"><option value="">（無）</option><option value="每月">每月</option><option value="每季">每季</option><option value="半年">半年</option><option value="每年">每年</option></select></div>
                                     <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-600 mb-0.5">成交日期 *</label><input type="date" id="editDealDate" class="w-full px-3 py-1 border border-emerald-200 rounded-lg text-xs outline-none bg-white"></div>
                                     <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-600 mb-0.5">送件日期 *</label><input type="date" id="editSubmitDate" class="w-full px-3 py-1 border border-emerald-200 rounded-lg text-xs outline-none bg-white"></div>
+                                    <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-600 mb-0.5">核實階段</label><select id="editVerifyStatus" class="w-full px-3 py-1 border border-emerald-200 rounded-lg text-xs outline-none bg-white"><option value="">已成交（沿用現況）</option><option value="pending">核實中</option><option value="verified">已核實</option></select></div>
+                                    <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-600 mb-0.5">核實日</label><input type="date" id="editVerifiedDate" class="w-full px-3 py-1 border border-emerald-200 rounded-lg text-xs outline-none bg-white"></div>
                                     <div class="col-span-2 bg-white p-2 rounded-lg border border-emerald-200 flex justify-between items-center mt-1"><span class="text-xs font-bold text-emerald-800">佣金(元)</span><input autocomplete="off" type="text" id="editCommission" readonly class="w-32 px-2 py-1 text-right bg-transparent text-lg font-black text-emerald-800 outline-none"></div>
                                 </div>
                             </div>
@@ -947,6 +969,12 @@
                             <input type="hidden" id="historyCustomerId">
                             <div id="fuMobileFlow" class="m-only" hidden></div>
                             <div id="fuChips" class="m-only m-rec-chips" hidden></div>
+                            <div id="fuWho" class="m-only m-who" hidden></div>
+                            <div id="fuWhenLine" class="m-only m-when" hidden></div>
+                            <div id="fuTalentRow" class="m-only m-linefield" hidden><label>人才類別</label><input id="fuTalent" type="text" autocomplete="off" placeholder="選填"></div>
+                            <div id="fuGoodsRow" class="m-only m-linefield" hidden><label>商品類別</label><input id="fuGoods" type="text" autocomplete="off" placeholder="選填"></div>
+                            <div id="fuPlanRow" class="m-only m-linefield" hidden><label>預計成交商品</label><input id="fuPlan" type="text" autocomplete="off" placeholder="例如：某某商品／年期／保費"></div>
+                            <div id="fuSoldRow" class="m-only m-linefield" hidden><label>實際成交商品</label><input id="fuSold" type="text" autocomplete="off" placeholder="例如：某某商品／年期／保費"></div>
                             <div id="fuMoreBody" class="m-only" hidden></div>
                             <div id="fuGridDates" class="grid grid-cols-3 gap-3">
                                 <div id="fuDateField" class="col-span-3 sm:col-span-1">
@@ -962,6 +990,7 @@
                                 <div id="fuNextField" class="col-span-3 sm:col-span-1">
                                     <label class="block text-xs font-bold text-slate-500 mb-1"><i class="fa-solid fa-bell text-[#D4AF37]"></i> 下次跟進日</label>
                                     <input type="date" id="historyNextContact" class="w-full px-3 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none">
+                                    <button type="button" id="fuNextClear" class="m-only" hidden onclick="var n=document.getElementById('historyNextContact'); if(n) n.value='';">清除</button>
                                 </div>
                             </div>
                             
@@ -1104,6 +1133,12 @@
                     <div class="border border-slate-200 rounded-xl p-3 space-y-2.5" id="lcFormBox">
                         <div id="lcMobileFlow" class="m-only" hidden></div>
                         <div id="lcChips" class="m-only m-rec-chips" hidden></div>
+                        <div id="lcWho" class="m-only m-who" hidden></div>
+                        <div id="lcWhenLine" class="m-only m-when" hidden></div>
+                        <div id="lcTalentRow" class="m-only m-linefield" hidden><label>人才類別</label><input id="lcTalent" type="text" autocomplete="off" placeholder="選填"></div>
+                        <div id="lcGoodsRow" class="m-only m-linefield" hidden><label>商品類別</label><input id="lcGoods" type="text" autocomplete="off" placeholder="選填"></div>
+                        <div id="lcPlanRow" class="m-only m-linefield" hidden><label>預計成交商品</label><input id="lcPlan" type="text" autocomplete="off" placeholder="例如：某某商品／年期／保費"></div>
+                        <div id="lcSoldRow" class="m-only m-linefield" hidden><label>實際成交商品</label><input id="lcSold" type="text" autocomplete="off" placeholder="例如：某某商品／年期／保費"></div>
                         <button type="button" id="lcMoreToggle" class="m-only" hidden onclick="toggleLcMore()" aria-expanded="false"><span id="lcMoreToggleText">其他 ▾</span></button>
                         <div id="lcMoreBody" class="m-only" hidden></div>
                         <p class="text-xs font-bold text-slate-600" id="lcFormTitle">新增聯絡紀錄</p>
@@ -1255,6 +1290,8 @@
                             <div class="col-span-2 sm:col-span-1"><select id="quickWonRankRate" onchange="calcComm('quickWon')" required class="w-full px-3 py-2 border rounded-lg text-sm font-bold text-emerald-800 outline-none"><option value="" disabled selected>職階 *</option><option value="78">副總</option><option value="58">襄理</option><option value="40">代表</option></select></div>
                             <div class="col-span-2 sm:col-span-1"><input type="date" id="quickWonDealDate" required class="w-full px-3 py-2 border rounded-lg text-sm outline-none"></div>
                             <div class="col-span-2 sm:col-span-1"><input type="date" id="quickWonSubmitDate" required class="w-full px-3 py-2 border rounded-lg text-sm outline-none"></div>
+                            <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-700 mb-0.5">核實階段</label><select id="quickWonVerifyStatus" class="w-full px-3 py-2 border rounded-lg text-sm outline-none bg-white"><option value="">已成交（沿用現況）</option><option value="pending">核實中</option><option value="verified">已核實</option></select></div>
+                            <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-700 mb-0.5">核實日</label><input type="date" id="quickWonVerifiedDate" class="w-full px-3 py-2 border rounded-lg text-sm outline-none"></div>
                             <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-700 mb-0.5">扣款日</label><input type="date" id="quickWonDeductionDate" class="w-full px-3 py-2 border rounded-lg text-sm outline-none"></div>
                             <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-700 mb-0.5">扣款頻率</label><select id="quickWonDeductionFrequency" class="w-full px-3 py-2 border rounded-lg text-sm outline-none font-bold text-emerald-800"><option value="每月">每月</option><option value="每季">每季</option><option value="半年">半年</option><option value="每年" selected>每年</option><option value="一次性">一次性</option></select></div>
                             <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-violet-700 mb-0.5">配息日</label><input type="date" id="quickWonDividendDate" class="w-full px-3 py-2 border rounded-lg text-sm outline-none"></div>
@@ -2793,7 +2830,7 @@
             var period = (document.getElementById('globalPeriodFilter') || {}).value || 'ALL';
             var num = function (v) { return Number(String(v == null ? 0 : v).replace(/,/g, '')) || 0; };
             var rows = (customers || []).filter(function (c) {
-                if (!c || c.category !== 'WON') return false;
+                if (!countsAsWonCustomer(c)) return false;
                 var p = getPeriod(c);
                 if (period === 'ALL') return true;
                 if (period.indexOf('YEAR_') === 0) return p.indexOf(period.replace('YEAR_', '')) === 0;
@@ -2869,10 +2906,54 @@
         function openModal(id) { document.getElementById(id).classList.replace('hidden','flex'); document.body.classList.add('overflow-hidden'); }
         function closeModal(id) { document.getElementById(id).classList.replace('flex','hidden'); document.body.classList.remove('overflow-hidden'); }
 
+        function isVerifyingCustomer(c) {
+            if (window.CrmLink && typeof window.CrmLink.isVerifying === 'function') return window.CrmLink.isVerifying(c);
+            return !!(c && c.verifyStatus === 'pending');
+        }
+        function countsAsWonCustomer(c) {
+            if (window.CrmLink && typeof window.CrmLink.countsAsWon === 'function') return window.CrmLink.countsAsWon(c);
+            if (!c || c.category !== 'WON') return false;
+            if (c.progress === 'LEAD' || c.progress === 'HOLD' || c.progress === 'LOST' || c.category === 'RECRUIT') return false;
+            if (c.verifyStatus === 'pending') return false;
+            return true;
+        }
         function getPeriod(c) {
             if (window.CrmLink && typeof window.CrmLink.periodOf === 'function') return window.CrmLink.periodOf(c);
-            if (c && c.category === 'WON') { const wh = c.history ? [...c.history].reverse().find(h => h.progress === 'WON') : null; if (wh && wh.date) return String(wh.date).substring(0, 7); }
+            if (c && c.category === 'WON') {
+                if (countsAsWonCustomer(c) && c.verifiedDate && /^\d{4}-\d{2}/.test(String(c.verifiedDate))) return String(c.verifiedDate).substring(0, 7);
+                const sub = c.submitDate && /^\d{4}-\d{2}/.test(String(c.submitDate)) ? String(c.submitDate).substring(0, 7) : '';
+                if (sub) return sub;
+                const deal = c.dealDate && /^\d{4}-\d{2}/.test(String(c.dealDate)) ? String(c.dealDate).substring(0, 7) : '';
+                if (deal) return deal;
+                const wh = c.history ? [...c.history].reverse().find(h => h.progress === 'WON') : null;
+                if (wh && wh.date) return String(wh.date).substring(0, 7);
+            }
             return c && c.createdAt ? String(c.createdAt).substring(0, 7) : 'Unknown';
+        }
+        function applyVerifyChoice(c, status, date) {
+            if (!c) return '';
+            if (status === 'pending') {
+                c.verifyStatus = 'pending';
+                if (date) c.verifiedDate = date; else delete c.verifiedDate;
+                return '';
+            }
+            if (status === 'verified') {
+                if (!date) return '請填核實日';
+                c.verifyStatus = 'verified';
+                c.verifiedDate = date;
+                return '';
+            }
+            delete c.verifyStatus;
+            delete c.verifiedDate;
+            return '';
+        }
+        function fillVerifyChoice(prefix, c) {
+            const sel = document.getElementById(prefix + 'VerifyStatus');
+            const dateEl = document.getElementById(prefix + 'VerifiedDate');
+            if (!sel) return;
+            const st = c && c.verifyStatus === 'pending' ? 'pending' : (c && c.verifyStatus === 'verified' ? 'verified' : '');
+            sel.value = st;
+            if (dateEl) dateEl.value = (c && c.verifiedDate) || '';
         }
 
         function calcComm(prefix) {
@@ -2978,63 +3059,139 @@
         }
         function layoutRecordForms() {
             const mobile = isMobileLayout();
-            orderFields('fuMobileFlow', ['fuDateField', 'fuStartField', 'fuMethodField', 'fuChips', 'fuNextField', 'fuContentField', 'fuMoreToggle'], mobile);
+            orderFields('fuMobileFlow', ['fuWho', 'fuDateField', 'fuStartField', 'fuWhenLine', 'fuMethodField', 'fuChips', 'fuTalentRow', 'fuGoodsRow', 'fuPlanRow', 'fuSoldRow', 'fuNextField', 'fuContentField', 'fuMoreToggle'], mobile);
             orderFields('fuMoreBody', ['fuEndTimeField', 'fuEndDateField', 'timelineStepper', 'historyTagsBox', 'historyProgressWrapper'], mobile);
-            orderFields('lcMobileFlow', ['lcDateField', 'lcStartField', 'lcMethodField', 'lcChips', 'lcNextBox', 'lcContent'], mobile);
+            orderFields('lcMobileFlow', ['lcWho', 'lcDateField', 'lcStartField', 'lcWhenLine', 'lcMethodField', 'lcChips', 'lcTalentRow', 'lcGoodsRow', 'lcPlanRow', 'lcSoldRow', 'lcNextBox', 'lcContent'], mobile);
             orderFields('lcMoreBody', ['lcNextHelp', 'lcEndTimeField', 'lcEndDateField', 'lcDealRow'], mobile);
             ensureNoteChips();
+            bindVisitExtras();
             const fu = document.getElementById('followUpModal');
             const lc = document.getElementById('leadContactsModal');
             if (fu) fu.classList.toggle('m-fields-parked', mobile);
             if (lc) lc.classList.toggle('m-fields-parked', mobile);
         }
-        var NOTE_PURPOSES = ['自我介紹', '保單健診', '需求了解', '商品說明', '售後服務'];
-        var NOTE_RESULTS = ['已約下次', '再想想', '需要資料', '暫緩', '無意願'];
+        var NOTE_PURPOSES = ['開發', '保單健檢', '續保提醒', '理賠', '保服', '新契約照會', '建議書', '送禮', '招募', '關係經營', '財富問卷', '資產總表', '簽約', '要轉介紹'];
+        var NOTE_RESULTS = ['簽約', '已提案(方案考慮中)', '議題分享', '撲空/改約', '婉拒', '招募', '拿到轉介紹名單', '報聘', '登錄', '關係增溫', '找到需求', '其他'];
         var fuChipOn = {};
         var lcChipOn = {};
         function noteChipLine(group, label) { return (group === '目的' ? '約訪目的：' : '約訪結果：') + label; }
-        function paintNoteChips(hostId, textareaId, state) {
+        function paintNoteChips(hostId, textareaId) {
             const host = document.getElementById(hostId);
             if (!host || host.getAttribute('data-ready') === '1') return;
             host.setAttribute('data-ready', '1');
-            function row(title, labels, group, res) {
-                return '<div class="m-chip-lab">' + title + '</div><div class="m-chip-row">' + labels.map(function (label) {
-                    return '<button type="button" class="m-chip' + (res ? ' res' : '') + '" data-group="' + group + '" data-label="' + label + '">' + label + '</button>';
+            function row(title, labels, group) {
+                return '<div class="m-chip-lab">' + title + '（可複選' + (group === '結果' ? '，選填' : '') + '）</div><div class="m-check-grid">' + labels.map(function (label) {
+                    return '<label class="m-check"><input type="checkbox" data-group="' + group + '" data-label="' + label + '"> ' + label + '</label>';
                 }).join('') + '</div>';
             }
-            host.innerHTML = row('約訪目的', NOTE_PURPOSES, '目的', false) + row('約訪結果', NOTE_RESULTS, '結果', true);
-            host.addEventListener('click', function (ev) {
-                const btn = ev.target.closest ? ev.target.closest('button.m-chip') : null;
-                if (!btn || !host.contains(btn)) return;
-                toggleNoteChip(textareaId, state, btn.getAttribute('data-group'), btn.getAttribute('data-label'), btn);
+            host.innerHTML = row('約訪目的', NOTE_PURPOSES, '目的') + row('約訪結果', NOTE_RESULTS, '結果');
+            host.addEventListener('change', function (ev) {
+                const inp = ev.target;
+                if (!inp || inp.type !== 'checkbox' || !host.contains(inp)) return;
+                if (ev.isComposing || inp.isComposing) return;
+                setNoteLine(textareaId, inp.getAttribute('data-group'), inp.getAttribute('data-label'), inp.checked);
             });
         }
         function ensureNoteChips() {
-            paintNoteChips('fuChips', 'historyContent', fuChipOn);
-            paintNoteChips('lcChips', 'lcContent', lcChipOn);
+            paintNoteChips('fuChips', 'historyContent');
+            paintNoteChips('lcChips', 'lcContent');
         }
-        function clearNoteChips(hostId, state) {
-            Object.keys(state).forEach(function (k) { delete state[k]; });
+        function clearNoteChips(hostId) {
             const host = document.getElementById(hostId);
-            if (host) host.querySelectorAll('button.m-chip').forEach(function (b) { b.classList.remove('on'); });
+            if (host) host.querySelectorAll('input[type="checkbox"]').forEach(function (b) { b.checked = false; });
         }
-        function toggleNoteChip(textareaId, state, group, label, btn) {
+        function setNoteLine(textareaId, group, label, on) {
             const ta = document.getElementById(textareaId);
             if (!ta || !group || !label) return;
             const line = noteChipLine(group, label);
-            const key = group + '|' + label;
-            if (state[key]) {
-                const parts = String(ta.value).split('\n');
-                const at = parts.indexOf(line);
-                if (at >= 0) { parts.splice(at, 1); ta.value = parts.join('\n'); }
-                delete state[key];
-                if (btn) btn.classList.remove('on');
-            } else {
+            const parts = String(ta.value).split('\n');
+            const at = parts.indexOf(line);
+            if (on) {
+                if (at >= 0) return;
                 const cur = String(ta.value);
                 ta.value = cur === '' ? line : (cur.replace(/\n$/, '') + '\n' + line);
-                state[key] = true;
-                if (btn) btn.classList.add('on');
+            } else if (at >= 0) {
+                parts.splice(at, 1);
+                ta.value = parts.join('\n');
             }
+        }
+        function formatVisitWhen(date, time) {
+            if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(String(date))) return '';
+            const p = String(date).split('-');
+            let text = Number(p[0]) + '年' + Number(p[1]) + '月' + Number(p[2]) + '日';
+            if (time && /^\d{2}:\d{2}/.test(String(time))) {
+                const hh = Number(String(time).slice(0, 2));
+                const mm = String(time).slice(3, 5);
+                const bucket = hh < 6 ? '凌晨' : hh < 12 ? '上午' : hh < 18 ? '下午' : '晚上';
+                text += ' ' + bucket + (hh % 12 || 12) + ':' + mm;
+            }
+            return text;
+        }
+        function paintVisitWho(id, c) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const agent = (c && String(c.agentName || '').trim()) ? String(c.agentName).trim() : '我的個人業績';
+            el.innerHTML = '<div class="m-who-lab">業務員姓名</div><div class="m-who-val">' + esc(agent) + '</div><div class="m-who-lab">客戶姓名</div><div class="m-who-val">' + esc((c && c.name) || '') + '</div>';
+        }
+        function refreshVisitWhen(dateId, timeId, lineId) {
+            const line = document.getElementById(lineId);
+            const dateEl = document.getElementById(dateId);
+            const timeEl = document.getElementById(timeId);
+            if (!line || !dateEl || !timeEl) return;
+            line.textContent = formatVisitWhen(dateEl.value, timeEl.value) || '請選約訪日期';
+        }
+        function clearVisitExtras(ids) {
+            ids.forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+        }
+        function bindTitledLine(inputId, textareaId, title) {
+            const inp = document.getElementById(inputId);
+            if (!inp || inp.getAttribute('data-titled') === '1') return;
+            inp.setAttribute('data-titled', '1');
+            let composing = false;
+            function sync() {
+                if (composing || inp.isComposing) return;
+                const ta = document.getElementById(textareaId);
+                if (!ta) return;
+                const prefix = title + '：';
+                const parts = String(ta.value).split('\n');
+                const at = parts.findIndex(function (p) { return p.indexOf(prefix) === 0; });
+                const val = String(inp.value || '').trim();
+                if (!val) { if (at >= 0) parts.splice(at, 1); }
+                else if (at >= 0) parts[at] = prefix + val;
+                else if (parts.length === 1 && parts[0] === '') parts[0] = prefix + val;
+                else parts.push(prefix + val);
+                ta.value = parts.join('\n');
+            }
+            inp.addEventListener('compositionstart', function () { composing = true; });
+            inp.addEventListener('compositionend', function () { composing = false; sync(); });
+            inp.addEventListener('input', function (ev) {
+                if (composing || ev.isComposing || ev.keyCode === 229) return;
+                sync();
+            });
+            inp.addEventListener('change', function () { if (!composing) sync(); });
+        }
+        function bindVisitExtras() {
+            [['historyDate', 'historyTime', 'fuWhenLine'], ['lcDate', 'lcTime', 'lcWhenLine']].forEach(function (row) {
+                const dateEl = document.getElementById(row[0]);
+                const timeEl = document.getElementById(row[1]);
+                [dateEl, timeEl].forEach(function (el) {
+                    if (!el || el.getAttribute('data-when') === '1') return;
+                    el.setAttribute('data-when', '1');
+                    el.addEventListener('input', function () { refreshVisitWhen(row[0], row[1], row[2]); });
+                    el.addEventListener('change', function () { refreshVisitWhen(row[0], row[1], row[2]); });
+                });
+            });
+            bindTitledLine('fuTalent', 'historyContent', '人才類別');
+            bindTitledLine('fuGoods', 'historyContent', '商品類別');
+            bindTitledLine('fuPlan', 'historyContent', '預計成交商品');
+            bindTitledLine('fuSold', 'historyContent', '實際成交商品');
+            bindTitledLine('lcTalent', 'lcContent', '人才類別');
+            bindTitledLine('lcGoods', 'lcContent', '商品類別');
+            bindTitledLine('lcPlan', 'lcContent', '預計成交商品');
+            bindTitledLine('lcSold', 'lcContent', '實際成交商品');
         }
         function toggleHistPanel(modalId, className, textId) {
             const m = document.getElementById(modalId);
@@ -3434,7 +3591,7 @@
                 }
 
                 // 扣款提醒：成交保單依「下期扣款日 + 扣款頻率」自動推算下一次扣款日
-                if (c.category === 'WON' && c.deductionDate && c.deductionFrequency && c.deductionFrequency !== '一次性') {
+                if (countsAsWonCustomer(c) && c.deductionDate && c.deductionFrequency && c.deductionFrequency !== '一次性') {
                     const freqMonths = { '每月':1, '每季':3, '半年':6, '每年':12 }[c.deductionFrequency];
                     if (freqMonths) {
                         const today0 = new Date(todayStr + 'T00:00:00');
@@ -3464,7 +3621,7 @@
             }
 
             customers.forEach(function (c) {
-                if (c.category !== 'WON' || !c.dividendDate || !c.dividendFrequency || c.dividendFrequency === '一次性') return;
+                if (!countsAsWonCustomer(c) || !c.dividendDate || !c.dividendFrequency || c.dividendFrequency === '一次性') return;
                 const dFreq = { '每月':1, '每季':3, '半年':6, '每年':12 }[c.dividendFrequency];
                 if (!dFreq) return;
                 const t0 = new Date(todayStr + 'T00:00:00');
@@ -3493,16 +3650,17 @@
             const period = document.getElementById('globalPeriodFilter').value;
             const fAgent = document.getElementById('filterAgent')?.value || 'ALL';
             
-            let total = 0, newCount = 0, wonCount = 0, prem = 0, fyc = 0, comm = 0, potFyc = 0, potComm = 0;
+            let total = 0, newCount = 0, wonCount = 0, prem = 0, fyc = 0, comm = 0, potFyc = 0, potComm = 0, verifyingCount = 0;
             let cntNurture = 0, cntFirst = 0, cntKey = 0;
             
             customers.forEach(c => {
-                // 套用全域業務員過濾
+                // 套用全域業務員過濾（我的個人業績＝負責業務空白，不是拿顯示名稱去對）
                 if (!matchAgentFilter(c, fAgent)) return;
                 
-                if (c.progress === 'LEAD' || c.progress === 'HOLD' || c.progress === 'LOST' || c.category === 'RECRUIT') return; 
+                if (c.progress === 'LEAD' || c.progress === 'HOLD' || c.progress === 'LOST' || c.category === 'RECRUIT') return;
 
                 const p = getPeriod(c); if (period.startsWith('YEAR_') ? !p.startsWith(period.replace('YEAR_','')) : period !== 'ALL' && p !== period) return;
+                if (isVerifyingCustomer(c)) { verifyingCount++; return; }
                 total++;
                 if (c.category === 'NEW') { 
                     newCount++; 
@@ -3513,7 +3671,7 @@
                         potFyc += parseFloat(c.plannedFyc||0); potComm += parseFloat(c.plannedCommission||0); 
                     }
                 }
-                if (c.category === 'WON') { wonCount++; prem += parseFloat(c.premium||0); fyc += parseFloat(c.fyc||0); comm += parseFloat(c.commission||0); }
+                if (countsAsWonCustomer(c)) { wonCount++; prem += parseFloat(c.premium||0); fyc += parseFloat(c.fyc||0); comm += parseFloat(c.commission||0); }
             });
             const fmt = v => Math.round(v).toLocaleString();
             const fmtWan = v => (v / 10000) % 1 === 0 ? (v / 10000) : (v / 10000).toFixed(2);
@@ -3587,7 +3745,11 @@
             if (strip) {
                 strip.innerHTML =
                     '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'WON\'; document.getElementById(\'filterProgress\').value=\'ALL\'; renderApp();"><span>已成交</span><strong>' + wonCount + '</strong></button>' +
-                    '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'NEW\'; document.getElementById(\'filterProgress\').value=\'ALL\'; renderApp();"><span>跟進中</span><strong>' + newCount + '</strong></button>';
+                    '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'NEW\'; document.getElementById(\'filterProgress\').value=\'ALL\'; renderApp();"><span>跟進中</span><strong>' + newCount + '</strong></button>' +
+                    '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'NEW\'; document.getElementById(\'filterProgress\').value=\'NURTURE\'; renderApp();"><span>經營</span><strong>' + cntNurture + '</strong></button>' +
+                    '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'NEW\'; document.getElementById(\'filterProgress\').value=\'FIRST_VISIT\'; renderApp();"><span>初訪</span><strong>' + cntFirst + '</strong></button>' +
+                    '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'NEW\'; document.getElementById(\'filterProgress\').value=\'KEY_VISIT\'; renderApp();"><span>關鍵</span><strong>' + cntKey + '</strong></button>' +
+                    '<button type="button" class="m-kpi"><span>核實中</span><strong>' + verifyingCount + '</strong></button>';
             }
         }
 
@@ -3604,7 +3766,7 @@
                 if (!matchAgentFilter(c, fAgent)) return;
                 if (c.progress === 'LEAD' || c.progress === 'HOLD' || c.progress === 'LOST' || c.category === 'RECRUIT') return; 
                 
-                if (c.category === 'WON' && getPeriod(c).startsWith(year)) { 
+                if (countsAsWonCustomer(c) && getPeriod(c).startsWith(year)) { 
                     yFyc += parseFloat(c.fyc||0); yComm += parseFloat(c.commission||0); 
                 }
                 if (c.category === 'NEW' && c.progress === 'KEY_VISIT') {
@@ -4427,7 +4589,10 @@
             document.getElementById('lcSaveBtn').classList.add('lc-save-new');
             const lcModal = document.getElementById('leadContactsModal');
             if (lcModal) { lcModal.classList.remove('lc-more-open'); lcModal.classList.remove('lc-editing'); lcModal.classList.remove('lc-hist-open'); }
-            clearNoteChips('lcChips', lcChipOn);
+            clearNoteChips('lcChips');
+            clearVisitExtras(['lcTalent', 'lcGoods', 'lcPlan', 'lcSold']);
+            paintVisitWho('lcWho', lcLead());
+            refreshVisitWhen('lcDate', 'lcTime', 'lcWhenLine');
             const lcMoreText = document.getElementById('lcMoreToggleText');
             if (lcMoreText) lcMoreText.textContent = '其他 ▾';
             document.getElementById('lcCancelEdit').classList.add('hidden');
@@ -4569,7 +4734,10 @@
             document.getElementById('lcFormTitle').textContent = '編輯聯絡紀錄';
             document.getElementById('lcSaveBtn').innerHTML = '<i class="fa-solid fa-check"></i> 儲存修改';
             document.getElementById('lcSaveBtn').classList.remove('lc-save-new');
-            clearNoteChips('lcChips', lcChipOn);
+            clearNoteChips('lcChips');
+            clearVisitExtras(['lcTalent', 'lcGoods', 'lcPlan', 'lcSold']);
+            paintVisitWho('lcWho', c);
+            refreshVisitWhen('lcDate', 'lcTime', 'lcWhenLine');
             const lcOpenMore = !!((document.getElementById('lcEndTime') || {}).value || (document.getElementById('lcEndDate') || {}).value);
             const lcModal = document.getElementById('leadContactsModal');
             if (lcModal) { lcModal.classList.toggle('lc-more-open', lcOpenMore); lcModal.classList.add('lc-editing'); }
@@ -4714,9 +4882,11 @@
             const pipelineMobileCard = (c) => {
                 const fycWan = (() => { const v = Number(c.category==='WON'?c.fyc:c.plannedFyc||0)/10000; return v%1===0 ? v : v.toFixed(2); })();
                 const comm = Number(c.category==='WON'?c.commission:c.plannedCommission||0).toLocaleString();
-                const stage = c.category==='WON'
+                const stage = isVerifyingCustomer(c)
+                    ? `<span class="bg-amber-50 text-amber-800 px-2 py-1 rounded text-xs font-bold border border-amber-200 w-max">核實中</span>`
+                    : (c.category==='WON'
                     ? `<span class="bg-emerald-50 text-emerald-700 px-2 py-1 rounded text-xs font-bold border border-emerald-200 w-max">已成交</span>`
-                    : `<span class="bg-slate-100 px-2 py-1 rounded text-xs font-bold border border-slate-200 text-slate-600 w-max">${stageConfig[c.progress]?.label || ''}</span>`;
+                    : `<span class="bg-slate-100 px-2 py-1 rounded text-xs font-bold border border-slate-200 text-slate-600 w-max">${stageConfig[c.progress]?.label || ''}</span>`);
                 const product = c.category==='WON'
                     ? `<span class="font-bold text-slate-700">${esc(c.policyName)}</span><span class="text-slate-400">${esc(c.productType || '')}</span>`
                     : `<span>${esc(c.plannedPolicyName || c.notes || '-')}</span>`;
@@ -4922,7 +5092,7 @@
                                             <span onclick="copyToClipboard('${c.phone}', '電話')" class="text-xs font-medium text-slate-500 hover:text-blue-600 cursor-pointer flex items-center gap-1 w-max" title="點擊複製電話"><i class="fa-solid fa-copy text-[10px] text-slate-300"></i> ${esc(c.phone || '-')}</span>
                                         </td>
                                         <td class="p-3">
-                                            ${c.category==='WON' ? `<span class="bg-emerald-50 text-emerald-700 px-2 py-1 rounded text-xs font-bold border border-emerald-200">已成交</span>` : `<span class="bg-slate-100 px-2 py-1 rounded text-xs font-bold border border-slate-200 text-slate-600">${stageConfig[c.progress]?.label || ''}</span>`}
+                                            ${isVerifyingCustomer(c) ? `<span class="bg-amber-50 text-amber-800 px-2 py-1 rounded text-xs font-bold border border-amber-200">核實中</span>` : (c.category==='WON' ? `<span class="bg-emerald-50 text-emerald-700 px-2 py-1 rounded text-xs font-bold border border-emerald-200">已成交</span>` : `<span class="bg-slate-100 px-2 py-1 rounded text-xs font-bold border border-slate-200 text-slate-600">${stageConfig[c.progress]?.label || ''}</span>`)}
                                         </td>
                                         <td class="p-3 text-xs">
                                             ${c.category==='WON' ? `<p class="font-bold text-slate-700">${esc(c.policyName)}</p><p class="text-slate-400">${c.productType}</p>` : `<p class="text-slate-500 max-w-[150px] truncate">${esc(c.plannedPolicyName || c.notes || '-')}</p>`}
@@ -5125,6 +5295,7 @@
                 nc.rankRate = document.getElementById('addRankRate').value; nc.commission = document.getElementById('addCommission').value.replace(/,/g, '');
                 nc.deductionDate = document.getElementById('addDeductionDate').value; nc.deductionFrequency = document.getElementById('addDeductionFrequency').value; nc.dividendDate = (document.getElementById('addDividendDate')||{}).value || ''; nc.dividendFrequency = (document.getElementById('addDividendFrequency')||{}).value || '';
                 nc.dealDate = document.getElementById('addDealDate').value; nc.submitDate = document.getElementById('addSubmitDate').value;
+                { const verr = applyVerifyChoice(nc, (document.getElementById('addVerifyStatus')||{}).value || '', (document.getElementById('addVerifiedDate')||{}).value || ''); if (verr) return showToast(verr, 'error'); }
                 const wonH = aqStamp({ id:'h-'+Date.now(), date:cDate, content:`直接建檔成交(${nc.productType} - ${nc.policyName})`, progress:'WON' });
                 nc.history.push(wonH);
             }
@@ -5186,6 +5357,7 @@
                 if (document.getElementById('editDividendFrequency')) document.getElementById('editDividendFrequency').value = c.dividendFrequency || '';
                 document.getElementById('editDealDate').value = c.dealDate || '';
                 document.getElementById('editSubmitDate').value = c.submitDate || '';
+                fillVerifyChoice('edit', c);
             }
             document.getElementById('editPhone').value = c.phone||''; document.getElementById('editCompany').value = c.company||''; document.getElementById('editNotes').value = c.notes||'';
 
@@ -5258,6 +5430,9 @@
             if(!name) { switchTab('edit', 'basic'); return showToast('請填寫客戶姓名', 'error'); }
 
             const cat = document.getElementById('editCategory').value;
+            if (cat === 'WON' && (document.getElementById('editVerifyStatus')||{}).value === 'verified' && !(document.getElementById('editVerifiedDate')||{}).value) {
+                switchTab('edit', 'won'); return showToast('請填核實日', 'error');
+            }
             const wasLead = c.progress === 'LEAD';
             
             let realCat = cat;
@@ -5298,6 +5473,7 @@
                     c.csSupervisor = ''; c.plannedPolicyName = ''; c.plannedInsuranceCompany = ''; c.plannedProductType = ''; c.plannedPremium = ''; c.plannedCommissionRate = ''; c.plannedFyc = ''; c.plannedRankRate = ''; c.plannedCommission = ''; c.plannedOutline = '';
                 }
                 c.policyName = ""; c.insuranceCompany = ""; c.productType = ""; c.premium = 0; c.fyc = 0; c.commissionRate = 0; c.rankRate = ""; c.commission = 0; c.deductionDate = ""; c.deductionFrequency = ""; c.dividendDate = ""; c.dividendFrequency = ""; c.dealDate = ""; c.submitDate = "";
+                delete c.verifyStatus; delete c.verifiedDate;
             } else if (cat === 'WON') {
                 c.policyName = document.getElementById('editPolicyName').value; c.insuranceCompany = document.getElementById('editInsuranceCompany').value; c.productType = document.getElementById('editProductType').value;
                 c.premium = document.getElementById('editPremium').value.replace(/,/g, ''); 
@@ -5306,11 +5482,14 @@
                 c.commission = document.getElementById('editCommission').value.replace(/,/g, '');
                 c.deductionDate = document.getElementById('editDeductionDate').value; c.deductionFrequency = document.getElementById('editDeductionFrequency').value; c.dividendDate = (document.getElementById('editDividendDate')||{}).value || ''; c.dividendFrequency = (document.getElementById('editDividendFrequency')||{}).value || '';
                 c.dealDate = document.getElementById('editDealDate').value; c.submitDate = document.getElementById('editSubmitDate').value;
+                { const verr = applyVerifyChoice(c, (document.getElementById('editVerifyStatus')||{}).value || '', (document.getElementById('editVerifiedDate')||{}).value || ''); if (verr) return showToast(verr, 'error'); }
                 c.csSupervisor = ''; c.plannedPolicyName = ''; c.plannedInsuranceCompany = ''; c.plannedProductType = ''; c.plannedPremium = ''; c.plannedCommissionRate = ''; c.plannedFyc = ''; c.plannedRankRate = ''; c.plannedCommission = ''; c.plannedOutline = '';
             } else if (cat === 'LEAD' || cat === 'HOLD' || cat === 'LOST') {
                 c.csSupervisor = ''; c.plannedPolicyName = ''; c.plannedInsuranceCompany = ''; c.plannedProductType = ''; c.plannedPremium = ''; c.plannedCommissionRate = ''; c.plannedFyc = ''; c.plannedRankRate = ''; c.plannedCommission = ''; c.plannedOutline = '';
                 c.policyName = ""; c.insuranceCompany = ""; c.productType = ""; c.premium = 0; c.fyc = 0; c.commissionRate = 0; c.rankRate = ""; c.commission = 0; c.deductionDate = ""; c.deductionFrequency = ""; c.dividendDate = ""; c.dividendFrequency = ""; c.dealDate = ""; c.submitDate = "";
+                delete c.verifyStatus; delete c.verifiedDate;
             }
+            if (cat === 'RECRUIT') { delete c.verifyStatus; delete c.verifiedDate; }
             
             c.phone = document.getElementById('editPhone').value; c.company = document.getElementById('editCompany').value; c.notes = document.getElementById('editNotes').value;
             c.links = tempLinks.map(function (l) { return { name: l.name, url: l.url }; });
@@ -5383,13 +5562,16 @@
         }
 
         function handleQuickWon(e) {
-            e.preventDefault(); const c = customers.find(x => x.id === document.getElementById('quickWonId').value);
+            e.preventDefault();
+            if ((document.getElementById('quickWonVerifyStatus')||{}).value === 'verified' && !(document.getElementById('quickWonVerifiedDate')||{}).value) return showToast('請填核實日', 'error');
+            const c = customers.find(x => x.id === document.getElementById('quickWonId').value);
             c.category = 'WON'; c.progress = ''; nxtSet(c, ''); 
             c.policyName = document.getElementById('quickWonPolicyName').value; c.insuranceCompany = document.getElementById('quickWonInsuranceCompany').value; c.productType = document.getElementById('quickWonProductType').value;
             c.premium = document.getElementById('quickWonPremium').value.replace(/,/g, ''); c.fyc = document.getElementById('quickWonFyc').value.replace(/,/g, '');
             c.commissionRate = document.getElementById('quickWonCommissionRate').value; c.rankRate = document.getElementById('quickWonRankRate').value; c.commission = document.getElementById('quickWonCommission').value.replace(/,/g, '');
             c.deductionDate = (document.getElementById('quickWonDeductionDate')||{}).value || ''; c.deductionFrequency = (document.getElementById('quickWonDeductionFrequency')||{}).value || ''; c.dividendDate = (document.getElementById('quickWonDividendDate')||{}).value || ''; c.dividendFrequency = (document.getElementById('quickWonDividendFrequency')||{}).value || '';
             c.dealDate = document.getElementById('quickWonDealDate').value; c.submitDate = document.getElementById('quickWonSubmitDate').value;
+            { const verr = applyVerifyChoice(c, (document.getElementById('quickWonVerifyStatus')||{}).value || '', (document.getElementById('quickWonVerifiedDate')||{}).value || ''); if (verr) return showToast(verr, 'error'); }
             c.csSupervisor = ''; c.plannedPolicyName = ''; c.plannedInsuranceCompany = ''; c.plannedProductType = ''; c.plannedPremium = ''; c.plannedCommissionRate = ''; c.plannedFyc = ''; c.plannedRankRate = ''; c.plannedCommission = ''; c.plannedOutline = '';
             c.history = c.history || [];
             const h = aqStamp({ id:'h-'+Date.now(), date:aqTwDate(), content:`成交(${c.productType} - ${c.policyName})`, progress:'WON' });
@@ -5403,7 +5585,7 @@
         // 階段預設：有任何一單已成交(WON)→ 01 已結果的樹；全部都是流失(LOST)→ 04 樹種；其他（跟進中／待定）→ 02 茁長的樹。
         function leadNewLeadId() { return 'cust-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7); }
         function leadAcreStageForDeals(ds) {
-            if (ds.some(function (C) { return C.category === 'WON'; })) return 'FRUIT';
+            if (ds.some(function (C) { return countsAsWonCustomer(C); })) return 'FRUIT';
             return ds.every(function (C) { return C.progress === 'LOST'; }) ? 'SEED' : 'GROW';
         }
         function leadAcreStageForCore(C) { return leadAcreStageForDeals([C]); }
@@ -5592,6 +5774,7 @@
             delete C.leadId;
         }
         function leadDealStatus(C) {
+            if (isVerifyingCustomer(C)) return '核實中';
             if (C.category === 'WON') return '已成交';
             const m = { HOLD: '待定', LOST: '流失', NURTURE: '經營', FIRST_VISIT: '初訪', KEY_VISIT: '關鍵訪', CONTACT: '接觸' };
             return m[C.progress] || C.progress || '跟進中';
@@ -6646,7 +6829,10 @@
             { const ht = document.getElementById('historyTime'); if (ht && !ht.value && isMobileLayout()) ht.value = nowHm(); }
             document.getElementById('followUpModal').classList.remove('fu-more-open');
             document.getElementById('followUpModal').classList.remove('fu-hist-open');
-            clearNoteChips('fuChips', fuChipOn);
+            clearNoteChips('fuChips');
+            clearVisitExtras(['fuTalent', 'fuGoods', 'fuPlan', 'fuSold']);
+            paintVisitWho('fuWho', c);
+            refreshVisitWhen('historyDate', 'historyTime', 'fuWhenLine');
             { const tx = document.getElementById('fuMoreToggleText'); if (tx) tx.textContent = '其他 ▾'; }
             { const hx = document.getElementById('fuHistToggleText'); if (hx) hx.textContent = '過去紀錄 ▾'; }
             document.getElementById('historyNextContact').value = c.nextContactDate || ''; 
