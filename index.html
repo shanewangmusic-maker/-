@@ -155,6 +155,39 @@
             body.m-pipe #filterBar:not(.m-filters-open) .m-filter-extra { display: none !important; }
             #filterBar { margin-bottom: 12px; }
             main { padding-top: 12px !important; padding-bottom: 12px !important; }
+            /* 歷程／聯絡紀錄：單欄、少留白、既有按鈕固定在底部。桌面不套用。 */
+            #followUpModal, #leadContactsModal { padding: 0 !important; align-items: stretch !important; }
+            #followUpShell, #leadContactsShell {
+                width: 100% !important; max-width: none !important; height: 100% !important;
+                max-height: none !important; border-radius: 0 !important;
+            }
+            #followUpScroll, #lcScroll { padding: 12px !important; }
+            #followUpScroll { gap: 12px; }
+            #addHistoryForm .grid, #lcFormBox .grid, #historyKeyVisitFields .grid { grid-template-columns: 1fr !important; }
+            #addHistoryForm .grid > *, #lcFormBox .grid > *, #historyKeyVisitFields .grid > * { grid-column: 1 / -1 !important; }
+            #followUpModal:not(.fu-more-open) .fu-more { display: none !important; }
+            #fuMoreToggle {
+                display: flex !important; align-items: center; justify-content: space-between;
+                width: 100%; min-height: 40px; margin-bottom: 10px; padding: 8px 12px;
+                border: 1px solid #e2e8f0; border-radius: 10px; background: #fff;
+                color: #1E2E3D; font-size: 14px; font-weight: 700;
+            }
+            #followUpActionSlot {
+                display: flex; flex-shrink: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+                background: #fff; border-top: 1px solid #e2e8f0;
+            }
+            #followUpActionSlot #historySubmitHome { width: 100%; padding-top: 0 !important; }
+            #followUpActionSlot #historySubmitBtn { width: 100%; min-height: 44px; }
+            #lcFooter {
+                gap: 8px; align-items: center; justify-content: stretch;
+                padding: 10px 12px calc(10px + env(safe-area-inset-bottom)) !important;
+            }
+            #lcFooter > button { order: 1; flex: 0 0 auto; min-height: 44px; background: #fff; color: #334155; border: 1px solid #e2e8f0; }
+            #lcFooter #lcSaveRow { order: 2; flex: 1; display: flex; justify-content: flex-end; gap: 8px; margin: 0; }
+            #lcFooter #lcSaveBtn { flex: 1; min-height: 44px; }
+            #lcSaveBtn.lc-save-new { font-size: 0; }
+            #lcSaveBtn.lc-save-new i { display: none; }
+            #lcSaveBtn.lc-save-new::after { content: "送出紀錄"; font-size: 14px; font-weight: 700; }
         }
         /* 歷程／聯絡內容：保留 Enter 換行。文字先經 esc() 跳脫，這裡不再把內容當 HTML。 */
         .hist-text { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -860,7 +893,7 @@
 
 
         <div id="followUpModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-            <div class="bg-white rounded-2xl w-full max-w-2xl shadow-2xl flex flex-col h-[90vh] max-h-[800px] animate-in fade-in zoom-in duration-200 overflow-hidden">
+            <div id="followUpShell" class="bg-white rounded-2xl w-full max-w-2xl shadow-2xl flex flex-col h-[90vh] max-h-[800px] animate-in fade-in zoom-in duration-200 overflow-hidden">
                 <div class="bg-[#1E2E3D] text-white px-6 py-4 flex justify-between items-center flex-shrink-0">
                     <div>
                         <h3 class="font-bold font-editorial text-lg flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left"></i> 追蹤與進展歷程</h3>
@@ -869,9 +902,10 @@
                     <button onclick="closeModal('followUpModal')" class="text-white/80 hover:text-white transition"><i class="fa-solid fa-xmark text-xl"></i></button>
                 </div>
                 
-                <div class="p-6 overflow-y-auto flex-1 space-y-6">
-                    <div class="mb-2 relative" id="timelineStepper"></div>
-                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+                <div id="followUpScroll" class="p-6 overflow-y-auto flex-1 space-y-6">
+                    <button type="button" id="fuMoreToggle" class="m-only" hidden onclick="toggleFuMore()" aria-expanded="false"><span id="fuMoreToggleText">其他調整 ▾</span></button>
+                    <div class="mb-2 relative fu-more" id="timelineStepper"></div>
+                    <div id="historyTagsBox" class="fu-more bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
                         <label class="block text-xs font-bold text-slate-600 flex items-center gap-1">
                             <i class="fa-solid fa-tags text-[#1E2E3D]"></i> 客戶標籤快速調整
                         </label>
@@ -887,7 +921,7 @@
                                     <label class="block text-xs font-bold text-slate-500 mb-1">今日日期</label>
                                     <input type="date" id="historyDate" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none">
                                 </div>
-                                <div class="col-span-3 sm:col-span-1" id="historyProgressWrapper">
+                                <div class="col-span-3 sm:col-span-1 fu-more" id="historyProgressWrapper">
                                     <label class="block text-xs font-bold text-slate-500 mb-1">同步變更狀態</label>
                                     <select id="historyProgress" onchange="syncCategoryAndFields('history')" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none font-bold text-[#1E2E3D]">
                                         <!-- JS 動態生成選項 -->
@@ -937,7 +971,7 @@
                             
                             <div><textarea autocomplete="off" id="historyContent" required rows="4" placeholder="紀錄內容…（按 Enter 換行）" onkeydown="if(event.key==='Enter')event.stopPropagation();" class="hist-text w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none bg-white"></textarea></div>
                             
-                            <div class="flex justify-end pt-4"><button type="submit" class="px-5 py-2 bg-[#1E2E3D] hover:bg-[#2C3E50] text-white rounded-lg text-sm font-bold shadow-sm">送出紀錄</button></div>
+                            <div id="historySubmitHome" class="flex justify-end pt-4"><button type="submit" id="historySubmitBtn" form="addHistoryForm" class="px-5 py-2 bg-[#1E2E3D] hover:bg-[#2C3E50] text-white rounded-lg text-sm font-bold shadow-sm">送出紀錄</button></div>
                         </form>
                     </div>
                     
@@ -946,6 +980,7 @@
                         <div id="timelineContainer" class="relative border-l-2 border-slate-200 ml-4 pl-6 space-y-6 pb-6"></div>
                     </div>
                 </div>
+                <div id="followUpActionSlot" class="m-only"></div>
             </div>
         </div>
 
@@ -1016,12 +1051,12 @@
 
         <!-- v8：開發名單「聯絡紀錄」Modal（新增 / 編輯 / 刪除紀錄、設定下次聯絡日） -->
         <div id="leadContactsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[56] p-3 sm:p-4" onclick="if(event.target===this)lcClose()">
-            <div class="bg-white rounded-2xl w-full max-w-xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+            <div id="leadContactsShell" class="bg-white rounded-2xl w-full max-w-xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
                 <div class="bg-[#1E2E3D] text-white px-5 py-3.5 flex justify-between items-center flex-shrink-0">
                     <h3 class="font-bold font-editorial text-lg flex items-center gap-2 min-w-0"><i class="fa-regular fa-comments text-[#D4AF37]"></i> <span class="flex-shrink-0">聯絡紀錄</span><span id="lcName" class="text-sm font-normal text-white/80 truncate"></span></h3>
                     <button type="button" onclick="lcClose()" class="text-white/80 hover:text-white transition"><i class="fa-solid fa-xmark text-xl"></i></button>
                 </div>
-                <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
+                <div id="lcScroll" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
                     <input type="hidden" id="lcLeadId"><input type="hidden" id="lcEditIdx" value="">
                     <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3">
                         <label class="block text-xs font-bold text-rose-700 mb-1"><i class="fa-regular fa-bell"></i> 下次聯絡日 <span class="font-normal text-slate-400">(留白＝不排；會以「下次聯絡」標籤顯示在週行程)</span></label>
@@ -1044,7 +1079,7 @@
                             <div class="col-span-2 sm:col-span-1"><label class="block text-[11px] font-bold text-slate-500 mb-1">結束日期 <span class="font-normal text-slate-400">(跨日才填)</span></label><input type="date" id="lcEndDate" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
                         </div>
                         <textarea autocomplete="off" id="lcContent" rows="4" placeholder="聯絡內容…（按 Enter 換行）" onkeydown="if(event.key==='Enter')event.stopPropagation();" class="hist-text w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></textarea>
-                        <div class="flex justify-end gap-2">
+                        <div id="lcSaveRow" class="flex justify-end gap-2">
                             <button type="button" id="lcCancelEdit" onclick="lcResetForm()" class="hidden px-3 py-1.5 bg-white border border-slate-200 text-slate-600 rounded-lg text-sm font-bold">取消編輯</button>
                             <button type="button" id="lcSaveBtn" onclick="lcSave()" class="px-4 py-1.5 bg-[#1E2E3D] hover:bg-[#2C3E50] text-white rounded-lg text-sm font-bold"><i class="fa-solid fa-plus"></i> 新增紀錄</button>
                         </div>
@@ -1054,7 +1089,7 @@
                         <div id="lcList" class="space-y-1.5"></div>
                     </div>
                 </div>
-                <div class="px-4 sm:px-5 py-3 border-t bg-slate-50 flex justify-end flex-shrink-0">
+                <div id="lcFooter" class="px-4 sm:px-5 py-3 border-t bg-slate-50 flex justify-end flex-shrink-0">
                     <button type="button" onclick="lcClose()" class="px-5 py-2 bg-[#1E2E3D] hover:bg-[#2C3E50] text-white rounded-lg text-sm font-bold">完成</button>
                 </div>
             </div>
@@ -2872,6 +2907,39 @@
             }
             syncDashMobileClass();
             document.body.classList.toggle('m-pipe', currentMainTab === 'PIPELINE');
+            const mobile = isMobileLayout();
+            placeBar('historySubmitHome', 'followUpActionSlot', mobile, false);
+            placeBar('lcSaveRow', 'lcFooter', mobile, true);
+        }
+        const barHomes = {};
+        function placeBar(elId, slotId, mobile, prepend) {
+            const el = document.getElementById(elId);
+            const slot = document.getElementById(slotId);
+            if (!el || !slot) return;
+            if (!barHomes[elId]) barHomes[elId] = { parent: el.parentElement, next: el.nextSibling };
+            const home = barHomes[elId];
+            if (mobile) {
+                if (el.parentElement !== slot) {
+                    if (prepend && slot.firstChild) slot.insertBefore(el, slot.firstChild);
+                    else slot.appendChild(el);
+                }
+            } else if (el.parentElement !== home.parent) {
+                home.parent.insertBefore(el, home.next);
+            }
+        }
+        function nowHm() {
+            const d = new Date();
+            return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        }
+        function toggleFuMore() {
+            const m = document.getElementById('followUpModal');
+            if (!m) return;
+            m.classList.toggle('fu-more-open');
+            const open = m.classList.contains('fu-more-open');
+            const text = document.getElementById('fuMoreToggleText');
+            const btn = document.getElementById('fuMoreToggle');
+            if (text) text.textContent = open ? '其他調整 ▴' : '其他調整 ▾';
+            if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         }
         function togglePeriodCompact() {
             const card = document.getElementById('periodCard');
@@ -4207,9 +4275,11 @@
             document.getElementById('lcMethod').value = 'Line';
             document.getElementById('lcEndDate').value = ''; document.getElementById('lcTime').value = '';
             { const ee = document.getElementById('lcEndTime'); if (ee) ee.value = ''; }
+            { const tm = document.getElementById('lcTime'); if (tm && !tm.value && isMobileLayout()) tm.value = nowHm(); }
             document.getElementById('lcContent').value = '';
             document.getElementById('lcFormTitle').textContent = '新增聯絡紀錄';
             document.getElementById('lcSaveBtn').innerHTML = '<i class="fa-solid fa-plus"></i> 新增紀錄';
+            document.getElementById('lcSaveBtn').classList.add('lc-save-new');
             document.getElementById('lcCancelEdit').classList.add('hidden');
             { const ds = document.getElementById('lcDeal'); if (ds) ds.disabled = false; }
         }
@@ -4348,6 +4418,7 @@
             { const ds = document.getElementById('lcDeal'); if (ds && o.deal && !document.getElementById('lcDealRow').classList.contains('hidden')) { ds.value = o.deal.id; ds.disabled = true; } }
             document.getElementById('lcFormTitle').textContent = '編輯聯絡紀錄';
             document.getElementById('lcSaveBtn').innerHTML = '<i class="fa-solid fa-check"></i> 儲存修改';
+            document.getElementById('lcSaveBtn').classList.remove('lc-save-new');
             document.getElementById('lcCancelEdit').classList.remove('hidden');
         }
         function lcDelete(i) {
@@ -6416,6 +6487,9 @@
             const c = customers.find(x => x.id === id); if (!c) return;
             document.getElementById('historyCustomerId').value = c.id; document.getElementById('followUpCustomerName').innerHTML = `<span class="text-white font-bold font-editorial">${esc(c.name)}</span>`;
             document.getElementById('addHistoryForm').reset(); document.getElementById('historyDate').valueAsDate = new Date();
+            { const ht = document.getElementById('historyTime'); if (ht && !ht.value && isMobileLayout()) ht.value = nowHm(); }
+            document.getElementById('followUpModal').classList.remove('fu-more-open');
+            { const tx = document.getElementById('fuMoreToggleText'); if (tx) tx.textContent = '其他調整 ▾'; }
             document.getElementById('historyNextContact').value = c.nextContactDate || ''; 
             
             // 處理歷史狀態選單的動態顯示
