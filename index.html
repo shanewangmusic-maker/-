@@ -103,10 +103,10 @@
             #agentFilterBox { flex: 1; min-width: 0; border-right: 0 !important; padding-right: 0 !important; max-width: 100%; gap: 4px; }
             #agentFilterLabel { display: inline-flex !important; align-items: center; gap: 0; color: #e2e8f0; white-space: nowrap; font-size: 11px; flex-shrink: 0; }
             #agentFilterLabel i { display: none; }
-            #filterAgent { min-width: 0; max-width: none; width: auto; flex: 1 1 auto; font-size: 12px !important; padding-left: 4px !important; padding-right: 2px !important; }
-            #addCustomerBtn { font-size: 0; padding: 8px 10px; white-space: nowrap; }
-            #addCustomerBtn i { font-size: 14px; }
-            #addCustomerBtn::after { content: "記一筆"; font-size: 14px; line-height: 1.2; }
+            #filterAgent { min-width: 4.8em; max-width: none; width: auto; flex: 1 1 auto; font-size: 12px !important; padding-left: 4px !important; padding-right: 2px !important; }
+            #addCustomerBtn { font-size: 0; padding: 7px 8px; white-space: nowrap; }
+            #addCustomerBtn i { font-size: 13px; }
+            #addCustomerBtn::after { content: "+新增約訪記錄"; font-size: 12px; line-height: 1.2; }
             #logoutBtn { padding: 8px 10px; }
             .main-tabs {
                 position: fixed !important; left: 0; right: 0; bottom: 0; z-index: 10040;
@@ -148,7 +148,7 @@
             #mKpiStrip { display: none; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 4px 4px; }
             #dashboardSection.m-dash-closed #mKpiStrip { display: grid; }
             .m-kpi { background: #FBF8F2; border: 1px solid #e6dfd2; border-radius: 12px; padding: 8px 10px; text-align: left; }
-            .m-kpi span { display: block; font-size: 11px; font-weight: 700; color: #64748b; }
+            .m-kpi span { display: block; font-size: 11px; font-weight: 700; color: #64748b; line-height: 1.35; }
             .m-kpi strong { display: block; font-size: 22px; line-height: 1.2; color: #1E2E3D; }
             body.m-pipe #mFilterToggle {
                 display: flex; align-items: center; justify-content: flex-start; gap: 8px;
@@ -175,7 +175,8 @@
             #fuMobileFlow, #lcMobileFlow {
                 display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px 12px; align-items: end;
             }
-            #fuChips, #lcChips, #fuContentField, #lcContent, #fuContentLab, #lcContentLab, #fuMoreToggle, #lcMoreToggle, #fuNextField, #lcNextBox {
+            #fuChips, #lcChips, #fuContentField, #lcContent, #fuContentLab, #lcContentLab, #fuMoreToggle, #lcMoreToggle, #fuNextField, #lcNextBox,
+            #fuTalentRow, #fuGoodsRow, #fuPlanRow, #fuSoldRow, #lcTalentRow, #lcGoodsRow, #lcPlanRow, #lcSoldRow {
                 grid-column: 1 / -1;
             }
             #followUpModal.m-fields-parked #fuGridDates,
@@ -186,11 +187,11 @@
             #followUpCustomerName, #lcName { font-size: 16px !important; color: #fff !important; }
             #followUpShell h3 { font-size: 0 !important; }
             #followUpShell h3 i { font-size: 1.05rem; }
-            #followUpShell h3::after { content: "記一筆"; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em; }
-            #followUpModal.fu-editing h3::after { content: "編輯約訪紀錄"; }
+            #followUpShell h3::after { content: "約訪記錄"; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em; }
+            #followUpModal.fu-editing h3::after { content: "編輯約訪記錄"; }
             #fuAddHeading { display: none !important; }
             #leadContactsShell h3 .lc-desk-title { font-size: 0 !important; }
-            #leadContactsShell h3 .lc-desk-title::after { content: "記一筆"; font-size: 1.15rem; font-weight: 700; }
+            #leadContactsShell h3 .lc-desk-title::after { content: "約訪記錄"; font-size: 1.15rem; font-weight: 700; }
             #leadContactsModal.lc-editing h3 .lc-desk-title::after { content: "編輯紀錄"; }
             .m-opt-note { display: none !important; }
             #fuMobileFlow > .m-rec-chips, #lcMobileFlow > .m-rec-chips { display: flex !important; flex-direction: column; gap: 8px; }
@@ -202,10 +203,10 @@
             #leadContactsModal.m-fields-parked #lcDateField,
             #leadContactsModal.m-fields-parked #lcStartField { display: none !important; }
             .m-chip-lab, .m-field-lab { font-size: 12px; font-weight: 700; color: #64748b; margin-bottom: 4px; }
-            .m-check-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 10px; border: 1px solid #e7e0d4; border-radius: 10px; padding: 12px; background: #fff; }
+            .m-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; border: 1px solid #e7e0d4; border-radius: 10px; padding: 12px; background: #fff; }
             .m-check { display: flex; align-items: flex-start; gap: 6px; min-height: 28px; font-size: 13px; line-height: 1.35; color: #475569; }
             .m-check input { width: 16px; height: 16px; margin-top: 2px; flex: 0 0 auto; }
-            .m-who-val, .m-linefield input, .m-when-box, #fuMethodField select, #lcMethodField select, #historyNextContact, #lcNext {
+            .m-who-val, .m-linefield input, .m-linefield select, .m-when-box, #fuMethodField select, #lcMethodField select, #historyNextContact, #lcNext {
                 border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; min-height: 40px;
             }
             .m-who-val { padding: 8px 10px; font-size: 15px; color: #1E2E3D; }
@@ -214,7 +215,7 @@
             .m-when-box input { width: 28px; height: 32px; border: 0; padding: 0; background: transparent; color: transparent; }
             .m-when-box input::-webkit-datetime-edit { display: none; }
             .m-linefield label { display: block; font-size: 12px; font-weight: 700; color: #64748b; margin-bottom: 4px; }
-            .m-linefield input { width: 100%; padding: 8px 10px; font-size: 14px; outline: none; }
+            .m-linefield input, .m-linefield select { width: 100%; padding: 8px 10px; font-size: 14px; outline: none; color: #1E2E3D; background: #fff; }
             #fuNextField, #lcNextBox .flex { display: grid !important; grid-template-columns: 1fr auto; align-items: end; column-gap: 8px; }
             #fuNextField > label, #lcNextBox > label { grid-column: 1 / -1; }
             #fuNextClear, #lcNextClear { display: inline-flex !important; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; font-size: 13px; font-weight: 700; color: #334155; }
@@ -1009,10 +1010,8 @@
                             <div id="fuChips" class="m-only m-rec-chips" hidden></div>
                             <div id="fuWho" class="m-only m-who" hidden></div>
                             <div id="fuWhenLine" class="m-only m-when-wrap" hidden><div class="m-field-lab">約訪日期時間</div><div class="m-when-box"><span id="fuWhenText"></span></div></div>
-                            <datalist id="visitTalentList"><option value="單一同業"></option></datalist>
-                            <datalist id="visitGoodsList"><option value="壽險"></option></datalist>
-                            <div id="fuTalentRow" class="m-only m-linefield" hidden><label>人才類別（選填）</label><input id="fuTalent" type="text" list="visitTalentList" autocomplete="off"></div>
-                            <div id="fuGoodsRow" class="m-only m-linefield" hidden><label>商品類別（選填）</label><input id="fuGoods" type="text" list="visitGoodsList" autocomplete="off"></div>
+                            <div id="fuTalentRow" class="m-only m-linefield" hidden><label>人才類別（選填）</label><select id="fuTalent"><option value="">未填</option><option value="單一同業">單一同業</option><option value="保經同業">保經同業</option><option value="白紙">白紙</option></select></div>
+                            <div id="fuGoodsRow" class="m-only m-linefield" hidden><label>商品類別（選填）</label><select id="fuGoods"><option value="">未填</option><option value="產險">產險</option><option value="壽險">壽險</option></select></div>
                             <div id="fuPlanRow" class="m-only m-linefield" hidden><label>預計成交商品</label><input id="fuPlan" type="text" autocomplete="off"></div>
                             <div id="fuSoldRow" class="m-only m-linefield" hidden><label>實際成交商品</label><input id="fuSold" type="text" autocomplete="off"></div>
                             <div id="fuContentLab" class="m-only m-field-lab" hidden>約訪內容紀錄（選填）</div>
@@ -1071,7 +1070,7 @@
                                 </div>
                             </div>
                             
-                            <div id="fuContentField"><textarea autocomplete="off" id="historyContent" required rows="4" placeholder="紀錄內容…（按 Enter 換行）" onkeydown="if(event.key==='Enter')event.stopPropagation();" class="hist-text w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none bg-white"></textarea></div>
+                            <div id="fuContentField"><textarea autocomplete="off" id="historyContent" required rows="4" placeholder="紀錄內容…（按 Enter 換行）" onkeydown="if(event.isComposing||event.keyCode===229)return;if(event.key==='Enter')event.stopPropagation();" class="hist-text w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none bg-white"></textarea></div>
                             
                             <div id="historySubmitHome" class="flex justify-end pt-4"><button type="submit" id="historySubmitBtn" form="addHistoryForm" class="px-5 py-2 bg-[#1E2E3D] hover:bg-[#2C3E50] text-white rounded-lg text-sm font-bold shadow-sm">送出紀錄</button></div>
                         </form>
@@ -1164,11 +1163,11 @@
                     <div id="lcNextBox" class="bg-rose-50/60 border border-rose-200 rounded-xl p-3">
                         <label class="block text-xs font-bold text-rose-700 mb-1"><i class="fa-regular fa-bell"></i> 下次聯絡日 <span id="lcNextHelp" class="font-normal text-slate-400">(留白＝不排；會以「下次聯絡」標籤顯示在週行程)</span></label>
                         <div class="flex flex-wrap items-center gap-1.5">
-                            <input type="date" id="lcNext" onchange="lcSetNext(this.value)" class="px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D] bg-white">
+                            <input type="date" id="lcNext" onchange="lcNextChanged(this.value)" class="px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D] bg-white">
                             <button type="button" onclick="lcQuickNext(1)" class="text-[11px] font-bold bg-white text-slate-600 hover:bg-slate-100 px-2 py-1.5 rounded border border-slate-200">明天</button>
                             <button type="button" onclick="lcQuickNext(7)" class="text-[11px] font-bold bg-white text-slate-600 hover:bg-slate-100 px-2 py-1.5 rounded border border-slate-200">一週後</button>
                             <button type="button" onclick="lcQuickNext(30)" class="text-[11px] font-bold bg-white text-slate-600 hover:bg-slate-100 px-2 py-1.5 rounded border border-slate-200">一個月後</button>
-                            <button type="button" id="lcNextClear" onclick="lcSetNext('')" class="text-[11px] font-bold bg-white text-rose-500 hover:bg-rose-50 px-2 py-1.5 rounded border border-rose-200">清除</button>
+                            <button type="button" id="lcNextClear" onclick="lcNextClearClick()" class="text-[11px] font-bold bg-white text-rose-500 hover:bg-rose-50 px-2 py-1.5 rounded border border-rose-200">清除</button>
                         </div>
                     </div>
                     <div class="border border-slate-200 rounded-xl p-3 space-y-2.5" id="lcFormBox">
@@ -1176,8 +1175,8 @@
                         <div id="lcChips" class="m-only m-rec-chips" hidden></div>
                         <div id="lcWho" class="m-only m-who" hidden></div>
                         <div id="lcWhenLine" class="m-only m-when-wrap" hidden><div class="m-field-lab">約訪日期時間</div><div class="m-when-box"><span id="lcWhenText"></span></div></div>
-                        <div id="lcTalentRow" class="m-only m-linefield" hidden><label>人才類別（選填）</label><input id="lcTalent" type="text" list="visitTalentList" autocomplete="off"></div>
-                        <div id="lcGoodsRow" class="m-only m-linefield" hidden><label>商品類別（選填）</label><input id="lcGoods" type="text" list="visitGoodsList" autocomplete="off"></div>
+                        <div id="lcTalentRow" class="m-only m-linefield" hidden><label>人才類別（選填）</label><select id="lcTalent"><option value="">未填</option><option value="單一同業">單一同業</option><option value="保經同業">保經同業</option><option value="白紙">白紙</option></select></div>
+                        <div id="lcGoodsRow" class="m-only m-linefield" hidden><label>商品類別（選填）</label><select id="lcGoods"><option value="">未填</option><option value="產險">產險</option><option value="壽險">壽險</option></select></div>
                         <div id="lcPlanRow" class="m-only m-linefield" hidden><label>預計成交商品</label><input id="lcPlan" type="text" autocomplete="off"></div>
                         <div id="lcSoldRow" class="m-only m-linefield" hidden><label>實際成交商品</label><input id="lcSold" type="text" autocomplete="off"></div>
                         <div id="lcContentLab" class="m-only m-field-lab" hidden>約訪內容紀錄（選填）</div>
@@ -1192,7 +1191,7 @@
                             <div id="lcEndTimeField"><label class="block text-[11px] font-bold text-slate-500 mb-1">結束時間 <span class="font-normal text-slate-400">(選填)</span></label><input type="time" id="lcEndTime" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
                             <div id="lcEndDateField" class="col-span-2 sm:col-span-1"><label class="block text-[11px] font-bold text-slate-500 mb-1">結束日期 <span class="font-normal text-slate-400">(跨日才填)</span></label><input type="date" id="lcEndDate" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
                         </div>
-                        <textarea autocomplete="off" id="lcContent" rows="4" placeholder="聯絡內容…（按 Enter 換行）" onkeydown="if(event.key==='Enter')event.stopPropagation();" class="hist-text w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></textarea>
+                        <textarea autocomplete="off" id="lcContent" rows="4" placeholder="聯絡內容…（按 Enter 換行）" onkeydown="if(event.isComposing||event.keyCode===229)return;if(event.key==='Enter')event.stopPropagation();" class="hist-text w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></textarea>
                         <div id="lcSaveRow" class="flex justify-end gap-2">
                             <button type="button" id="lcCancelEdit" onclick="lcResetForm()" class="hidden px-3 py-1.5 bg-white border border-slate-200 text-slate-600 rounded-lg text-sm font-bold">取消編輯</button>
                             <button type="button" id="lcSaveBtn" onclick="lcSave()" class="px-4 py-1.5 bg-[#1E2E3D] hover:bg-[#2C3E50] text-white rounded-lg text-sm font-bold"><i class="fa-solid fa-plus"></i> 新增紀錄</button>
@@ -1236,7 +1235,7 @@
                             <div><label class="block text-[11px] font-bold text-slate-500 mb-1">結束時間 <span class="font-normal text-slate-400">(選填)</span></label><input type="time" id="atEdEndTime" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D] bg-white"></div>
                             <div><label class="block text-[11px] font-bold text-slate-500 mb-1">分類</label><select id="atEdCat" class="w-full px-2.5 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none font-bold text-[#1E2E3D]"><option value="">（無）</option><option value="公事">公事（紅）</option><option value="客戶">客戶（藍）</option><option value="夥伴">夥伴（綠）</option><option value="個人">個人（黑）</option></select></div>
                             <div><label class="block text-[11px] font-bold text-slate-500 mb-1">標籤</label><select id="atEdVisit" class="w-full px-2.5 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none font-bold text-[#1E2E3D]"><option value="">（無）</option><option value="經營訪">經營訪</option><option value="關鍵訪">關鍵訪</option><option value="初訪">初訪</option><option value="定期檢視">定期檢視</option></select></div>
-                            <div class="col-span-2"><label id="atEdLblContent" class="block text-[11px] font-bold text-slate-500 mb-1">內容</label><textarea autocomplete="off" id="atEdContent" rows="4" placeholder="內容…（按 Enter 換行）" onkeydown="if(event.key==='Enter')event.stopPropagation();" class="hist-text w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></textarea></div>
+                            <div class="col-span-2"><label id="atEdLblContent" class="block text-[11px] font-bold text-slate-500 mb-1">內容</label><textarea autocomplete="off" id="atEdContent" rows="4" placeholder="內容…（按 Enter 換行）" onkeydown="if(event.isComposing||event.keyCode===229)return;if(event.key==='Enter')event.stopPropagation();" class="hist-text w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></textarea></div>
                         </div>
                     </div>
                 </div>
@@ -1260,7 +1259,7 @@
                 <div class="p-4 sm:p-5 overflow-y-auto space-y-3 text-sm">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-500 mb-1">客戶 / 一畝田 <span class="text-rose-500">*</span> <span class="font-normal text-slate-400">(輸入姓名、公司、電話或業務員搜尋)</span></label>
-                        <input type="search" id="atAddSearch" name="crm-search-schedule-add" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" autocapitalize="off" spellcheck="false" placeholder="搜尋…" oninput="atAddRender()" onkeydown="if(event.isComposing||event.keyCode===229)return;if(event.key==='Enter'){event.preventDefault();atAddPickFirst()}" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]">
+                        <input type="search" id="atAddSearch" name="crm-search-schedule-add" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" autocapitalize="off" spellcheck="false" placeholder="搜尋…" oninput="if(event.isComposing)return;atAddRender()" oncompositionend="atAddRender()" onkeydown="if(event.isComposing||event.keyCode===229)return;if(event.key==='Enter'){event.preventDefault();atAddPickFirst()}" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]">
                         <div id="atAddList" role="listbox" class="mt-1 border border-slate-200 rounded-lg max-h-40 overflow-y-auto bg-white"></div>
                         <p id="atAddPicked" class="text-xs mt-1"></p>
                     </div>
@@ -1280,7 +1279,7 @@
                         <div><label class="block text-[11px] font-bold text-slate-500 mb-1">標籤 <span class="font-normal text-slate-400">(選填)</span></label><select id="atAddVisit" class="w-full px-2.5 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none font-bold text-[#1E2E3D]"><option value="">（無）</option><option value="經營訪">經營訪</option><option value="初訪">初訪</option><option value="關鍵訪">關鍵訪</option><option value="定期檢視">定期檢視</option></select></div>
                         <div><label class="block text-[11px] font-bold text-slate-500 mb-1">結束日期 <span class="font-normal text-slate-400">(跨日才填)</span></label><input type="date" id="atAddEnd" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D] bg-white"></div>
                         <div class="col-span-2 sm:col-span-1"><label class="block text-[11px] font-bold text-slate-500 mb-1">分類 <span class="font-normal text-slate-400">(選填)</span></label><select id="atAddCat" class="w-full px-2.5 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none font-bold text-[#1E2E3D]"><option value="">（無）</option><option value="公事">公事（紅）</option><option value="客戶">客戶（藍）</option><option value="夥伴">夥伴（綠）</option><option value="個人">個人（黑）</option></select></div>
-                        <div class="col-span-2"><label id="atAddLblContent" class="block text-[11px] font-bold text-slate-500 mb-1">內容</label><textarea autocomplete="off" id="atAddContent" rows="4" placeholder="內容…（按 Enter 換行）" onkeydown="if(event.key==='Enter')event.stopPropagation();" class="hist-text w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></textarea></div>
+                        <div class="col-span-2"><label id="atAddLblContent" class="block text-[11px] font-bold text-slate-500 mb-1">內容</label><textarea autocomplete="off" id="atAddContent" rows="4" placeholder="內容…（按 Enter 換行）" onkeydown="if(event.isComposing||event.keyCode===229)return;if(event.key==='Enter')event.stopPropagation();" class="hist-text w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></textarea></div>
                     </div>
                 </div>
                 <div class="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end gap-2 flex-shrink-0">
@@ -3167,10 +3166,10 @@
         var VISIT_EXTRAS_LC = [['lcTalent', '人才類別'], ['lcGoods', '商品類別'], ['lcPlan', '預計成交商品'], ['lcSold', '實際成交商品']];
         function visitNoteParts(content) {
             const purposes = [], results = [], free = [];
-            const fields = { '人才類別': '', '商品類別': '', '預計成交商品': '', '實際成交商品': '' };
+            const fields = { '人才類別': '', '商品類別': '', '預計成交商品': '', '實際成交商品': '', '下次追蹤': '' };
             String(content || '').replace(/\r\n?/g, '\n').split('\n').forEach(function (raw) {
                 const line = String(raw).trim();
-                const m = /^(約訪目的|約訪結果|人才類別|商品類別|預計成交商品|實際成交商品)：(.*)$/.exec(line);
+                const m = /^(約訪目的|約訪結果|人才類別|商品類別|預計成交商品|實際成交商品|下次追蹤)：(.*)$/.exec(line);
                 if (!m) { if (line) free.push(raw); return; }
                 if (m[1] === '約訪目的') purposes.push(m[2]);
                 else if (m[1] === '約訪結果') results.push(m[2]);
@@ -3178,7 +3177,18 @@
             });
             return { purposes: purposes, results: results, fields: fields, free: free.join('\n').trim() };
         }
-        function fillVisitControls(hostId, textareaId, extras, content) {
+        function setVisitExtraValue(el, value) {
+            if (!el) return;
+            value = value || '';
+            if (el.tagName === 'SELECT' && value && !Array.prototype.some.call(el.options, function (o) { return o.value === value; })) {
+                const opt = document.createElement('option');
+                opt.value = value;
+                opt.textContent = value;
+                el.appendChild(opt);
+            }
+            el.value = value;
+        }
+        function fillVisitControls(hostId, textareaId, extras, content, nextId) {
             const note = visitNoteParts(content);
             const host = document.getElementById(hostId);
             if (host) host.querySelectorAll('input[type="checkbox"]').forEach(function (b) {
@@ -3186,13 +3196,16 @@
                 b.checked = list.indexOf(b.getAttribute('data-label')) >= 0;
             });
             (extras || []).forEach(function (pair) {
-                const el = document.getElementById(pair[0]);
-                if (el) el.value = note.fields[pair[1]] || '';
+                setVisitExtraValue(document.getElementById(pair[0]), note.fields[pair[1]] || '');
             });
+            if (nextId) {
+                const n = document.getElementById(nextId);
+                if (n) n.value = /^\d{4}-\d{2}-\d{2}$/.test(note.fields['下次追蹤'] || '') ? note.fields['下次追蹤'] : '';
+            }
             const ta = document.getElementById(textareaId);
             if (ta) ta.value = note.free;
         }
-        function composeVisitContent(textareaId, hostId, extras) {
+        function composeVisitContent(textareaId, hostId, extras, nextId) {
             const lines = [];
             const host = document.getElementById(hostId);
             if (host) host.querySelectorAll('input[type="checkbox"]:checked').forEach(function (b) {
@@ -3203,10 +3216,24 @@
                 const v = el ? String(el.value || '').trim() : '';
                 if (v) lines.push(pair[1] + '：' + v);
             });
+            if (nextId && isMobileLayout()) {
+                const n = document.getElementById(nextId);
+                const v = n ? String(n.value || '').trim() : '';
+                if (/^\d{4}-\d{2}-\d{2}$/.test(v)) lines.push('下次追蹤：' + v);
+            }
             const ta = document.getElementById(textareaId);
             const free = visitNoteParts(ta ? ta.value : '').free.trim();
             if (free) lines.push(free);
             return lines.join('\n');
+        }
+        function visitRecordNext(content) {
+            const v = visitNoteParts(content).fields['下次追蹤'] || '';
+            return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
+        }
+        function visitHideNextLine(content) {
+            return String(content || '').replace(/\r\n?/g, '\n').split('\n').filter(function (line) {
+                return String(line).trim().indexOf('下次追蹤：') !== 0;
+            }).join('\n');
         }
         function mobileVisitCardHtml(opts) {
             const note = visitNoteParts(opts.content);
@@ -3393,6 +3420,41 @@
                 return;
             }
             openFollowUpModal(c.id);
+        }
+        function openPendingVisit(name) {
+            name = String(name || '').trim();
+            if (!name) return;
+            if (customers.some(function (c) { return String(c.name || '').trim() === name; })) return;
+            const fAgent = (document.getElementById('filterAgent') || {}).value || '';
+            const agent = (fAgent && ['ALL', 'PERSONAL', 'TEAM_ONLY'].indexOf(fAgent) < 0) ? fAgent : '';
+            let stage = 'SAPLING';
+            if (currentMainTab === 'LEADS' && leadUi && leadUi.stage && leadUi.stage !== 'ALL' && LEAD_STAGE_MAP[leadUi.stage]) stage = leadUi.stage;
+            pendingVisitLead = {
+                id: 'pending-visit',
+                name: name,
+                category: 'NEW',
+                progress: 'LEAD',
+                acreStage: stage,
+                lastStage: 'NURTURE',
+                agentName: agent,
+                source: '',
+                phone: '',
+                region: '',
+                company: '',
+                notes: '',
+                birthday: '',
+                tags: [],
+                history: [],
+                contacts: [],
+                createdAt: new Date().toISOString()
+            };
+            document.getElementById('lcLeadId').value = pendingVisitLead.id;
+            document.getElementById('lcName').textContent = '— ' + name;
+            lcHistEditIdx = -1;
+            lcHistEditId = '';
+            lcResetForm();
+            lcRender();
+            openModal('leadContactsModal');
         }
         window.addEventListener('resize', function () { syncMobileChrome(); });
 
@@ -3752,6 +3814,89 @@
             `;
         }
 
+        function visitYmd(d) {
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+        function visitAddDays(ymd, n) {
+            const p = String(ymd || '').split('-');
+            const d = new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1);
+            d.setDate(d.getDate() + n);
+            return visitYmd(d);
+        }
+        function visitPeriodMatch(dateStr, period) {
+            const d = String(dateStr || '').substring(0, 10);
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+            if (!period || period === 'ALL') return true;
+            if (String(period).indexOf('YEAR_') === 0) return d.indexOf(String(period).slice(5)) === 0;
+            return d.indexOf(period) === 0;
+        }
+        function visitPeriodLabel(period) {
+            if (period && String(period).indexOf('YEAR_') === 0) return String(period).slice(5) + '年';
+            const m = /^(\d{4})-(\d{2})$/.exec(String(period || ''));
+            if (m) return String(parseInt(m[2], 10)) + '月';
+            return '當月';
+        }
+        function isSystemVisitText(content) {
+            const s = String(content || '').trim();
+            if (!s) return false;
+            if (s === '(匯入)') return true;
+            return /^(直接建檔成交[(（]|成交[(（]|推進至「|階段由「|從流失庫重新啟用|從封存庫重新啟用|從業務員 .+名下轉回個人管理|從一畝田|由線上預約表匯入)/.test(s);
+        }
+        function isVisitNote(rec) {
+            if (!rec || typeof rec !== 'object' || rec.sys) return false;
+            const d = String(rec.date || '').substring(0, 10);
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+            if (isSystemVisitText(rec.content)) return false;
+            return true;
+        }
+        function visitPersonKey(c) {
+            const L = c && c.progress === 'LEAD' ? c : coreLeadOf(c);
+            if (L && L.id) return 'L:' + L.id;
+            const nm = String((c && c.name) || '').trim();
+            return nm ? 'n:' + nm : 'id:' + (c && c.id);
+        }
+        function mobileVisitMetrics(period, fAgent) {
+            let visits = 0, proposals = 0, life = 0, property = 0, recruit = 0;
+            const meet = new Set();
+            const moved = new Set();
+            const today = visitYmd(new Date());
+            const until = visitAddDays(today, 14);
+            customers.forEach(function (c) {
+                (Array.isArray(c && c.history) ? c.history : []).forEach(function (h) { if (h && h.srcContactId) moved.add(h.srcContactId); });
+            });
+            customers.forEach(function (c) {
+                if (!c || !matchAgentFilter(c, fAgent)) return;
+                const rows = [];
+                (Array.isArray(c.history) ? c.history : []).forEach(function (h) { rows.push(h); });
+                (Array.isArray(c.contacts) ? c.contacts : []).forEach(function (ct) {
+                    if (ct && ct.id && moved.has(ct.id)) return;
+                    rows.push(ct);
+                });
+                rows.forEach(function (rec) {
+                    if (!isVisitNote(rec)) return;
+                    const date = String(rec.date).substring(0, 10);
+                    const note = visitNoteParts(rec.content);
+                    if (visitPeriodMatch(date, period)) {
+                        visits++;
+                        if (note.purposes.some(function (p) { return String(p).indexOf('建議書') >= 0; })) proposals++;
+                        if (note.results.some(function (r) { return String(r).indexOf('簽約') >= 0; })) {
+                            const g = String(note.fields['商品類別'] || '').trim();
+                            if (g === '壽險') life++;
+                            else if (g === '產險') property++;
+                        }
+                        const hitRecruit = note.purposes.some(function (p) { return String(p).indexOf('招募') >= 0; })
+                            || note.results.some(function (r) {
+                                const s = String(r);
+                                return s.indexOf('招募') >= 0 || s.indexOf('報聘') >= 0 || s.indexOf('登錄') >= 0;
+                            });
+                        if (hitRecruit) recruit++;
+                    }
+                    const nx = visitRecordNext(rec.content);
+                    if (nx && nx >= today && nx <= until && visitPeriodMatch(nx, period)) meet.add(visitPersonKey(c));
+                });
+            });
+            return { visits: visits, proposals: proposals, life: life, property: property, recruit: recruit, meet: meet.size };
+        }
         function renderStats() {
             const cont = document.getElementById('statsContainer'); 
             const period = document.getElementById('globalPeriodFilter').value;
@@ -3850,13 +3995,16 @@
             `;
             const strip = document.getElementById('mKpiStrip');
             if (strip) {
+                const vm = mobileVisitMetrics(period, fAgent);
+                const lab = visitPeriodLabel(period);
+                const kpi = function (label, value) { return '<button type="button" class="m-kpi"><span>' + label + '</span><strong>' + value + '</strong></button>'; };
                 strip.innerHTML =
-                    '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'WON\'; document.getElementById(\'filterProgress\').value=\'ALL\'; renderApp();"><span>已成交</span><strong>' + wonCount + '</strong></button>' +
-                    '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'NEW\'; document.getElementById(\'filterProgress\').value=\'ALL\'; renderApp();"><span>跟進中</span><strong>' + newCount + '</strong></button>' +
-                    '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'NEW\'; document.getElementById(\'filterProgress\').value=\'NURTURE\'; renderApp();"><span>經營</span><strong>' + cntNurture + '</strong></button>' +
-                    '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'NEW\'; document.getElementById(\'filterProgress\').value=\'FIRST_VISIT\'; renderApp();"><span>初訪</span><strong>' + cntFirst + '</strong></button>' +
-                    '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'NEW\'; document.getElementById(\'filterProgress\').value=\'KEY_VISIT\'; renderApp();"><span>關鍵</span><strong>' + cntKey + '</strong></button>' +
-                    '<button type="button" class="m-kpi"><span>核實中</span><strong>' + verifyingCount + '</strong></button>';
+                    kpi(lab + '約訪', vm.visits) +
+                    kpi(lab + '建議書', vm.proposals) +
+                    kpi(lab + '成交量(壽/產)', vm.life + '/' + vm.property) +
+                    kpi('14天內會碰面的客戶', vm.meet) +
+                    kpi(lab + '招募訪量', vm.recruit) +
+                    kpi('核實中', verifyingCount);
             }
         }
 
@@ -4668,7 +4816,13 @@
         }
 
         // ---- v8：開發名單「聯絡紀錄」Modal 邏輯 ----
-        function lcLead() { const c = customers.find(x => x.id === document.getElementById('lcLeadId').value); return c || null; }
+        let pendingVisitLead = null;
+        function lcLead() {
+            const id = document.getElementById('lcLeadId').value;
+            if (pendingVisitLead && pendingVisitLead.id === id) return pendingVisitLead;
+            const c = customers.find(x => x.id === id);
+            return c || null;
+        }
         let lcHistEditIdx = -1;
         let lcHistEditId = '';
         function openLeadContacts(id) {
@@ -4681,7 +4835,12 @@
             lcRender();
             openModal('leadContactsModal');
         }
-        function lcClose() { lcHistEditIdx = -1; lcHistEditId = ''; closeModal('leadContactsModal'); }
+        function lcClose() {
+            lcHistEditIdx = -1;
+            lcHistEditId = '';
+            if (pendingVisitLead && document.getElementById('lcLeadId').value === pendingVisitLead.id) pendingVisitLead = null;
+            closeModal('leadContactsModal');
+        }
         function lcResetForm() {
             document.getElementById('lcEditIdx').value = '';
             document.getElementById('lcDate').value = leadTodayStr();
@@ -4691,6 +4850,7 @@
             { const ee = document.getElementById('lcEndTime'); if (ee) ee.value = ''; }
             { const tm = document.getElementById('lcTime'); if (tm && !tm.value && isMobileLayout()) tm.value = nowHm(); }
             document.getElementById('lcContent').value = '';
+            if (isMobileLayout()) { const nx = document.getElementById('lcNext'); if (nx) nx.value = ''; }
             document.getElementById('lcFormTitle').textContent = '新增聯絡紀錄';
             document.getElementById('lcSaveBtn').innerHTML = '<i class="fa-solid fa-plus"></i> 新增紀錄';
             document.getElementById('lcSaveBtn').classList.add('lc-save-new');
@@ -4707,7 +4867,7 @@
         }
         function lcRender() {
             const c = lcLead(); if (!c) return;
-            document.getElementById('lcNext').value = leadValidDate(c.nextContactDate);
+            if (!isMobileLayout()) document.getElementById('lcNext').value = leadValidDate(c.nextContactDate);
             const deals = leadDeals(c), C = deals[0] || null, multi = deals.length > 1;
             const items = [];                                    // v15：已連結 → 所有單的 history 合併（各自留在自己那一單）；未連結 → lead.contacts
             leadRecFlat(c).forEach(function (o) { if (o.ct && typeof o.ct === 'object') items.push({ ct: o.ct, i: o.gi, d: leadCtDate(o.ct), deal: o.deal }); });
@@ -4722,7 +4882,7 @@
             items.forEach(function (o) {
                 const ct = o.ct, m = atMethodOf(ct), color = AT_METHODS[m] || '#64748B', end = leadValidDate(ct.endDate);
                 if (isMobileLayout()) {
-                    h += mobileVisitCardHtml({ name: c.name, agent: c.agentName, date: o.d, time: atValidTime(ct.time), method: m, content: ct.content, next: leadValidDate(c.nextContactDate), tools: '<button type="button" class="ml-auto text-slate-400" title="編輯" onclick="lcEdit(' + o.i + ')"><i class="fa-regular fa-pen-to-square"></i></button>' });
+                    h += mobileVisitCardHtml({ name: c.name, agent: c.agentName, date: o.d, time: atValidTime(ct.time), method: m, content: ct.content, next: visitRecordNext(ct.content), tools: '<button type="button" class="ml-auto text-slate-400" title="編輯" onclick="lcEdit(' + o.i + ')"><i class="fa-regular fa-pen-to-square"></i></button>' });
                     return;
                 }
                 h += '<div class="lc-item flex items-start gap-2 bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs" style="border-left:4px solid ' + color + '" data-lc-idx="' + o.i + '">' +
@@ -4741,7 +4901,7 @@
                     if (!editing) h += '<button type="button" class="lc-hist-edit text-slate-500 hover:text-[#1E2E3D] px-1.5 py-1 font-bold" onclick="lcHistStart(' + x.i + ')">編輯</button>';
                     h += '</div>';
                     if (editing) {
-                        h += '<textarea id="lcHistEditText" rows="4" class="hist-text w-full mt-1 px-2 py-1.5 border border-slate-300 rounded-lg text-sm text-slate-700 outline-none bg-white" placeholder="紀錄內容…（按 Enter 換行）" onkeydown="if(event.key===\'Enter\')event.stopPropagation();if(event.key===\'Escape\'){event.preventDefault();lcHistCancel();}">' + esc(x.h.content || '') + '</textarea>' +
+                        h += '<textarea id="lcHistEditText" rows="4" class="hist-text w-full mt-1 px-2 py-1.5 border border-slate-300 rounded-lg text-sm text-slate-700 outline-none bg-white" placeholder="紀錄內容…（按 Enter 換行）" onkeydown="if(event.isComposing||event.keyCode===229)return;if(event.key===\'Enter\')event.stopPropagation();if(event.key===\'Escape\'){event.preventDefault();lcHistCancel();}">' + esc(x.h.content || '') + '</textarea>' +
                             '<p class="text-[10px] text-slate-400 mt-1">只改這一筆的文字。日期與其他欄位維持原樣。</p>' +
                             '<div class="flex justify-end gap-2 mt-1"><button type="button" onclick="lcHistCancel()" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-600">取消</button><button type="button" id="lcHistSaveBtn" onclick="lcHistSave()" class="px-2.5 py-1 bg-[#1E2E3D] text-white rounded-lg text-xs font-bold">儲存</button></div>';
                     } else {
@@ -4802,7 +4962,16 @@
             const end = document.getElementById('lcEndDate').value;
             const time = atValidTime(document.getElementById('lcTime').value);
             const savedEnd = atEndAfter(time, (document.getElementById('lcEndTime') || {}).value);
-            const content = normHistText(isMobileLayout() ? composeVisitContent('lcContent', 'lcChips', VISIT_EXTRAS_LC) : document.getElementById('lcContent').value);
+            const content = normHistText(isMobileLayout() ? composeVisitContent('lcContent', 'lcChips', VISIT_EXTRAS_LC, 'lcNext') : document.getElementById('lcContent').value);
+            if (pendingVisitLead && c === pendingVisitLead) {
+                const nm = String(c.name || '').trim();
+                if (!nm) return showToast('請填寫姓名', 'error');
+                if (customers.some(function (x) { return String(x.name || '').trim() === nm; })) return showToast('已有同名的人，請改選現有名單', 'error');
+                c.id = 'cust-' + Date.now();
+                document.getElementById('lcLeadId').value = c.id;
+                customers.push(c);
+                pendingVisitLead = null;
+            }
             const idxStr = document.getElementById('lcEditIdx').value;
             const deals = leadDeals(c), flat = leadRecFlat(c, true);
             const tgt = idxStr !== '' ? flat.find(function (o) { return o.gi === +idxStr; }) : null;
@@ -4840,7 +5009,7 @@
             document.getElementById('lcDate').value = leadCtDate(ct);
             document.getElementById('lcEndDate').value = leadValidDate(ct.endDate); document.getElementById('lcTime').value = atValidTime(ct.time);
             { const ee = document.getElementById('lcEndTime'); if (ee) ee.value = atValidTime(ct.endTime); }
-            if (isMobileLayout()) fillVisitControls('lcChips', 'lcContent', VISIT_EXTRAS_LC, ct.content || '');
+            if (isMobileLayout()) fillVisitControls('lcChips', 'lcContent', VISIT_EXTRAS_LC, ct.content || '', 'lcNext');
             else document.getElementById('lcContent').value = ct.content || '';
             { const ds = document.getElementById('lcDeal'); if (ds && o.deal && !document.getElementById('lcDealRow').classList.contains('hidden')) { ds.value = o.deal.id; ds.disabled = true; } }
             document.getElementById('lcFormTitle').textContent = '編輯聯絡紀錄';
@@ -4865,6 +5034,18 @@
             o.arr.splice(o.li, 1);
             if (!o.deal && !o.arr.length) delete c.contacts;
             lcResetForm(); lcAfterChange('聯絡紀錄已刪除');
+        }
+        function lcNextChanged(val) {
+            if (isMobileLayout()) return;
+            lcSetNext(val);
+        }
+        function lcNextClearClick() {
+            if (isMobileLayout()) {
+                const n = document.getElementById('lcNext');
+                if (n) n.value = '';
+                return;
+            }
+            lcSetNext('');
         }
         function lcSetNext(val) {
             const c = lcLead(); if (!c) return;
@@ -6118,29 +6299,39 @@
 
         // ---- 點空白格新增 ----
         let atAddPick = null;
+        function atAddPersonRow(c) {
+            const lead = c.progress === 'LEAD';
+            return '<button type="button" role="option" class="at-add-opt w-full text-left px-2.5 py-1.5 flex items-center gap-1.5 hover:bg-amber-50 border-b border-slate-100 text-sm' + (atAddPick === c.id ? ' bg-amber-50' : '') + '" data-id="' + esc(c.id) + '" onclick="atAddPickPerson(this.dataset.id)">' +
+                '<span class="font-bold text-[#1E2E3D] truncate">' + esc(c.name) + '</span>' +
+                ((!lead && coreLeadOf(c) && leadDeals(coreLeadOf(c)).length > 1) ? '<span class="at-deal text-[10px] px-1 rounded bg-slate-100 text-slate-600 border border-slate-300 flex-shrink-0">' + esc(leadDealLabel(coreLeadOf(c), c)) + '</span>' : '') +
+                (c.agentName ? '<span class="text-[10px] text-indigo-600 flex-shrink-0">' + esc(c.agentName) + '</span>' : '') +
+                (c.company ? '<span class="text-[10px] text-slate-400 truncate">' + esc(c.company) + '</span>' : '') + '</button>';
+        }
         function atAddRender() {
-            const q = (document.getElementById('atAddSearch').value || '').trim().toLowerCase();
+            const raw = (document.getElementById('atAddSearch').value || '').trim();
+            const q = raw.toLowerCase();
             let list = customers.filter(function (c) {
                 if (c.progress === 'LEAD' && leadDeals(c).length) return false;          // v12：已連結的名單不重複列出（用核心客戶那一單）
                 if (!q) return true;
                 return ((c.name || '') + ' ' + (c.company || '') + ' ' + (c.phone || '') + ' ' + (c.agentName || '')).toLowerCase().indexOf(q) >= 0;
             });
             list.sort(function (a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'zh-Hant'); });
-            const total = list.length; list = list.slice(0, 40);
-            document.getElementById('atAddList').innerHTML = list.length ? list.map(function (c) {
-                const lead = c.progress === 'LEAD';
-                return '<button type="button" role="option" class="at-add-opt w-full text-left px-2.5 py-1.5 flex items-center gap-1.5 hover:bg-amber-50 border-b border-slate-100 text-sm' + (atAddPick === c.id ? ' bg-amber-50' : '') + '" data-id="' + esc(c.id) + '" onclick="atAddPickPerson(this.dataset.id)">' +
-                    '<span class="font-bold text-[#1E2E3D] truncate">' + esc(c.name) + '</span>' +
-                    ((!lead && coreLeadOf(c) && leadDeals(coreLeadOf(c)).length > 1) ? '<span class="at-deal text-[10px] px-1 rounded bg-slate-100 text-slate-600 border border-slate-300 flex-shrink-0">' + esc(leadDealLabel(coreLeadOf(c), c)) + '</span>' : '') +
-
-                    (c.agentName ? '<span class="text-[10px] text-indigo-600 flex-shrink-0">' + esc(c.agentName) + '</span>' : '') +
-                    (c.company ? '<span class="text-[10px] text-slate-400 truncate">' + esc(c.company) + '</span>' : '') + '</button>';
-            }).join('') + (total > 40 ? '<p class="text-[11px] text-slate-400 px-2.5 py-1">還有 ' + (total - 40) + ' 位，請輸入更多關鍵字</p>' : '') : '<p class="text-xs text-slate-400 px-2.5 py-3">找不到符合的客戶／名單</p>';
+            const total = list.length;
+            const shown = list.slice(0, 40);
+            let html = shown.map(atAddPersonRow).join('');
+            if (total > 40) html += '<p class="text-[11px] text-slate-400 px-2.5 py-1">還有 ' + (total - 40) + ' 位，請輸入更多關鍵字</p>';
+            if (atAddIntent === 'note' && raw) {
+                const exact = customers.filter(function (c) { return String(c.name || '').trim() === raw; });
+                if (!shown.length && exact.length) html = exact.map(atAddPersonRow).join('');
+                else if (!shown.length && !exact.length) html = '<button type="button" role="option" class="at-add-opt w-full text-left px-2.5 py-1.5 flex items-center gap-1.5 hover:bg-amber-50 border-b border-slate-100 text-sm" data-new-name="' + esc(raw) + '" onclick="atAddPickNew(this.getAttribute(\'data-new-name\'))"><span class="font-bold text-[#1E2E3D] truncate">' + esc(raw) + '</span></button>';
+            }
+            if (!html) html = '<p class="text-xs text-slate-400 px-2.5 py-3">找不到符合的客戶／名單</p>';
+            document.getElementById('atAddList').innerHTML = html;
             if (atAddIntent !== 'note') document.getElementById('atAddList').insertAdjacentHTML('afterbegin', '<button type="button" role="option" class="at-add-evt w-full text-left px-2.5 py-1.5 flex items-center gap-1.5 hover:bg-blue-50 border-b border-slate-100 text-sm' + (atAddPick === '__evt__' ? ' bg-blue-50' : '') + '" data-id="__evt__" onclick="atAddPickPerson(this.dataset.id)"><span class="font-bold text-[#1E2E3D]">＋ 個人行程</span><span class="text-[10px] text-slate-400">（不綁客戶，例如公事、夥伴聚會、個人時間）</span></button>');
             atAddSyncEvt();
             const pc = atAddPick === '__evt__' ? { name: '個人行程', progress: 'EVT' } : customers.find(function (x) { return x.id === atAddPick; });
             document.getElementById('atAddPicked').innerHTML = atAddIntent === 'note'
-                ? '<span class="text-slate-400">點一位客戶或名單，開啟現有的歷程／聯絡紀錄</span>'
+                ? '<span class="text-slate-400">點一位。沒有這個人時，點結果裡的名字，儲存後才加入一畝田</span>'
                 : (pc ? '已選擇：<b class="text-[#1E2E3D]">' + esc(pc.name) + '</b> ' + (pc.progress === 'EVT' ? '<span class="text-blue-700 font-bold">（個人行程 → 存成獨立行程）</span>' : '<span class="text-slate-500 font-bold">（存成聯絡／跟進紀錄）</span>') : '<span class="text-slate-400">尚未選擇（請在上方搜尋並點選）</span>');
         }
         function atAddPickPerson(id) {
@@ -6168,14 +6359,29 @@
             const ta = document.getElementById('atAddContent');
             if (ta) { ta.rows = evt ? 7 : 4; ta.placeholder = evt ? '備注…（按 Enter 換行）' : '內容…（按 Enter 換行）'; }
         }
-        function atAddPickFirst() { const b = document.querySelector('#atAddList .at-add-opt'); if (b) atAddPickPerson(b.dataset.id); }
+        function atAddPickNew(name) {
+            if (atAddIntent !== 'note') return;
+            name = String(name || '').trim();
+            if (!name || customers.some(function (c) { return String(c.name || '').trim() === name; })) { atAddRender(); return; }
+            atAddIntent = 'schedule';
+            syncAtAddChrome();
+            closeModal('atAddModal');
+            openPendingVisit(name);
+        }
+        function atAddPickFirst() {
+            const b = document.querySelector('#atAddList .at-add-opt');
+            if (!b) return;
+            const neu = b.getAttribute('data-new-name');
+            if (neu) { atAddPickNew(neu); return; }
+            atAddPickPerson(b.dataset.id);
+        }
         let atAddIntent = 'schedule';
         function syncAtAddChrome() {
             const modal = document.getElementById('atAddModal');
             if (modal) modal.classList.toggle('at-note-mode', atAddIntent === 'note');
             const title = modal ? modal.querySelector('h3') : null;
             if (title) title.innerHTML = atAddIntent === 'note'
-                ? '<i class="fa-solid fa-pen-nib text-[#D4AF37]"></i> 記一筆'
+                ? '<i class="fa-solid fa-pen-nib text-[#D4AF37]"></i> 約訪記錄'
                 : '<i class="fa-solid fa-plus text-[#D4AF37]"></i> 新增紀錄';
         }
         function atOpenAdd(date, time, presetId, intent) {
@@ -6577,7 +6783,11 @@
         (function () {
             const mark = function (e) { const id = e.target && e.target.id; if (CRM_AF_IDS.indexOf(id) < 0) return; if (e.type !== 'keydown' || (e.key && (e.key.length === 1 || e.key === 'Backspace' || e.key === 'Delete'))) crmAfTyped[id] = true; };
             ['keydown', 'paste', 'drop', 'compositionstart'].forEach(function (t) { document.addEventListener(t, mark, true); });
-            document.addEventListener('input', function (e) { if (e.target && CRM_AF_IDS.indexOf(e.target.id) >= 0) setTimeout(function () { crmAfGuard(false); }, 0); }, true);
+            document.addEventListener('input', function (e) {
+                if (!e.target || CRM_AF_IDS.indexOf(e.target.id) < 0) return;
+                if (e.isComposing || e.target.isComposing) return;
+                setTimeout(function () { crmAfGuard(false); }, 0);
+            }, true);
             window.addEventListener('load', function () { [0, 300, 1000, 2500].forEach(function (ms) { setTimeout(function () { crmAfGuard(false); }, ms); }); });
         })();
         function atOpenEvtDetail(el) {
@@ -6691,7 +6901,7 @@
             return out;
         }
         function atEvTitle(ev) {
-            return ev.start + (ev.time ? ' ' + ev.time : '') + (ev.end !== ev.start ? ' ~ ' + ev.end : '') + '｜' + (ev.c.name || '') + '｜' + (ev.src === 'e' ? '個人行程｜' : '') + ev.method + (ev.xcat ? '｜' + ev.xcat : '') + (atVisitOf(ev.h) ? '｜' + atVisitOf(ev.h) : '') + '\n' + (ev.h.content || '');
+            return ev.start + (ev.time ? ' ' + ev.time : '') + (ev.end !== ev.start ? ' ~ ' + ev.end : '') + '｜' + (ev.c.name || '') + '｜' + (ev.src === 'e' ? '個人行程｜' : '') + ev.method + (ev.xcat ? '｜' + ev.xcat : '') + (atVisitOf(ev.h) ? '｜' + atVisitOf(ev.h) : '') + '\n' + visitHideNextLine(ev.h.content || '');
         }
         function atNextColor() { return (typeof AT_CATS !== 'undefined' && AT_CATS['客戶']) || '#2563EB'; }      // 下次聯絡 chip 跟「客戶」同一個藍
         // v15：同一個人有多單時，chip 上標示這筆紀錄屬於哪一單的狀態
@@ -6736,7 +6946,7 @@
             const skin = isNext ? 'bg-white border border-dashed border-sky-400 hover:border-sky-600' : (ev.cat === '個人' ? 'at-personal border border-slate-900 hover:border-[#D4AF37]' : 'bg-white border border-slate-200 hover:border-[#D4AF37]');
             const right = (isNext || isEvt) ? '' : '<span class="ml-auto flex-shrink-0 px-1 rounded text-[10px] font-bold ' + (unknown ? 'bg-slate-100 text-slate-400 border border-dashed border-slate-300' : 'text-white') + '"' + (unknown ? '' : ' style="background:' + mcolor + '"') + '>' + esc(ev.method) + '</span>';
             const body = isEvt ? '' : isNext ? '<div class="text-sky-700">預定下次聯絡' + (ev.c.agentName ? '・' + esc(ev.c.agentName) : '') + '</div>'
-                : '<div class="hist-text text-slate-600 break-words" style="display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap">' + esc(String(ev.h.content || '').substring(0, 400)) + '</div>';
+                : '<div class="hist-text text-slate-600 break-words" style="display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap">' + esc(visitHideNextLine(ev.h.content).substring(0, 400)) + '</div>';
             return '<button type="button" class="at-chip at-chip-' + (isNext ? 'next' : (isEvt ? 'evt' : 'rec')) + (span === 'go' ? ' at-span-go' : '') + ' block w-full text-left rounded-md hover:shadow-md transition px-2 py-1 text-[11px] leading-snug ' + skin + '" style="border-left:4px ' + (isNext ? 'dashed' : 'solid') + ' ' + color + (ev.cat ? ';background:' + color + '14' : '') + '" ' + atChipAttrs(ev) + '>' +
                 '<div class="flex items-center gap-1 min-w-0 flex-wrap"><span class="font-mono text-slate-500 flex-shrink-0">' + dateTxt + '</span>' +
                 '<span class="font-bold text-[#1E2E3D] ' + (isEvt ? 'break-words hist-text' : 'truncate') + '">' + esc(ev.c.name) + '</span>' + right + '</div>' +
@@ -6748,7 +6958,7 @@
             const clipL = ev.start < weekStart, clipR = ev.end > weekEnd;
             return '<button type="button" class="at-chip at-bar at-chip-rec text-left text-[11px] leading-tight px-2 truncate text-white font-bold hover:brightness-110 transition ' + (clipL ? '' : 'rounded-l-md ') + (clipR ? '' : 'rounded-r-md ') + '" ' +
                 'style="grid-row:' + (lane + 2) + ';grid-column:' + (colStart + 1) + '/' + (colEnd + 2) + ';background:' + color + ';margin:2px 3px;z-index:2" ' + atChipAttrs(ev) + '>' +
-                (clipL ? '◀ ' : '') + (ev.xcat ? '[' + ev.xcat + '] ' : '') + (ev.time ? atTimeTxt(ev) + ' ' : '') + atMD(ev.start) + '~' + atMD(ev.end) + ' ' + esc(ev.c.name) + (ev.src === 'e' ? '' : ' · ' + esc(ev.method) + ' · ' + esc(normHistText(ev.h.content).replace(/\n+/g, ' ／ ').substring(0, 80))) + (clipR ? ' ▶' : '') + '</button>';
+                (clipL ? '◀ ' : '') + (ev.xcat ? '[' + ev.xcat + '] ' : '') + (ev.time ? atTimeTxt(ev) + ' ' : '') + atMD(ev.start) + '~' + atMD(ev.end) + ' ' + esc(ev.c.name) + (ev.src === 'e' ? '' : ' · ' + esc(ev.method) + ' · ' + esc(normHistText(visitHideNextLine(ev.h.content)).replace(/\n+/g, ' ／ ').substring(0, 80))) + (clipR ? ' ▶' : '') + '</button>';
         }
         function renderAirtableCalendar() {
             const area = document.getElementById('airtableArea');
@@ -6920,7 +7130,7 @@
                 '</div>' +
                 (src === 'n'
                     ? '<div id="atDetailContent" class="bg-sky-50 border border-dashed border-sky-300 rounded-xl p-3 text-sky-700">這是名單設定的「下次聯絡日」提醒，不是已發生的聯絡紀錄。</div>'
-                    : '<div id="atDetailContent" class="hist-text bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-700 break-words">' + esc(h.content || '') + '</div>');
+                    : '<div id="atDetailContent" class="hist-text bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-700 break-words">' + esc(visitHideNextLine(h.content || '')) + '</div>');
             const ebtn = document.getElementById('airtableDetailEditBtn');
             ebtn.innerHTML = src === 'n' ? '<i class="fa-regular fa-calendar-check"></i> 調整日期' : '<i class="fa-regular fa-pen-to-square"></i> 編輯';
             ebtn.onclick = function () { closeModal('airtableDetailModal'); atOpenEdit(c.id, src, hi); };
@@ -6951,7 +7161,7 @@
             refreshVisitWhen('historyDate', 'historyTime', 'fuWhenText');
             { const tx = document.getElementById('fuMoreToggleText'); if (tx) tx.textContent = '其他 ▾'; }
             { const hx = document.getElementById('fuHistToggleText'); if (hx) hx.textContent = '過去紀錄 ▾'; }
-            document.getElementById('historyNextContact').value = c.nextContactDate || ''; 
+            document.getElementById('historyNextContact').value = isMobileLayout() ? '' : (c.nextContactDate || ''); 
             
             // 處理歷史狀態選單的動態顯示
             const histProg = document.getElementById('historyProgress');
@@ -6966,6 +7176,7 @@
                 `;
             } else if (c.category === 'WON') {
                 document.getElementById('historyProgressWrapper').style.display = 'none';
+                histProg.innerHTML = `<option value="KEEP" selected>維持現狀</option>`;
             } else {
                 document.getElementById('historyProgressWrapper').style.display = 'block';
                 histProg.innerHTML = `
@@ -7022,7 +7233,7 @@
             return esc(p || '');
         }
         function histEditKey(e) {
-            if (!e) return;
+            if (!e || e.isComposing || e.keyCode === 229) return;
             if (e.key === 'Escape') { e.preventDefault(); histCancelEdit(); }
             else if (e.key === 'Enter') e.stopPropagation();
         }
@@ -7053,7 +7264,7 @@
                 const dot = '<span class="absolute -left-[31px] top-1 flex h-4 w-4 rounded-full bg-slate-200 ring-4 ring-white"><span class="h-2 w-2 m-auto rounded-full bg-[#1E2E3D]"></span></span>';
                 const editBtn = '<button type="button" class="hist-edit-btn flex-shrink-0 px-2.5 py-1 bg-white border border-slate-200 text-slate-600 hover:text-[#1E2E3D] hover:border-[#1E2E3D] rounded-lg text-[11px] font-bold" onclick="histStartEdit(' + i + ')"><i class="fa-regular fa-pen-to-square"></i> 編輯</button>';
                 const body = isMobileLayout()
-                    ? mobileVisitCardHtml({ name: c.name, agent: c.agentName, date: h.date, time: time, method: h.method, content: h.content, next: c.nextContactDate, tools: '<span class="ml-auto">' + editBtn + '</span>' })
+                    ? mobileVisitCardHtml({ name: c.name, agent: c.agentName, date: h.date, time: time, method: h.method, content: h.content, next: visitRecordNext(h.content), tools: '<span class="ml-auto">' + editBtn + '</span>' })
                     : (editing
                     ? head + '<textarea id="histEditText" rows="4" class="hist-text w-full mt-2 px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D] bg-white" placeholder="紀錄內容…（按 Enter 換行）" onkeydown="histEditKey(event)">' + esc(h.content || '') + '</textarea>' +
                         '<p class="text-[11px] text-slate-400 mt-1">只改這一筆的文字。日期、紀錄人與其他欄位維持原樣。按 Enter 換行。</p>' +
@@ -7073,8 +7284,7 @@
                 document.getElementById('historyTime').value = atValidTime(h.time);
                 const method = document.getElementById('historyMethod');
                 if (method && h.method) method.value = h.method;
-                document.getElementById('historyNextContact').value = c.nextContactDate || '';
-                fillVisitControls('fuChips', 'historyContent', VISIT_EXTRAS_FU, h.content || '');
+                fillVisitControls('fuChips', 'historyContent', VISIT_EXTRAS_FU, h.content || '', 'historyNextContact');
                 refreshVisitWhen('historyDate', 'historyTime', 'fuWhenText');
                 const modal = document.getElementById('followUpModal');
                 if (modal) modal.classList.add('fu-editing');
@@ -7121,7 +7331,7 @@
         function handleAddHistory(e) {
             e.preventDefault(); const c = customers.find(x => x.id === document.getElementById('historyCustomerId').value);
             const pSel = document.getElementById('historyProgress').value;
-            const rawContent = isMobileLayout() ? composeVisitContent('historyContent', 'fuChips', VISIT_EXTRAS_FU) : document.getElementById('historyContent').value;
+            const rawContent = isMobileLayout() ? composeVisitContent('historyContent', 'fuChips', VISIT_EXTRAS_FU, 'historyNextContact') : document.getElementById('historyContent').value;
             const content = normHistText(rawContent);
             if (isMobileLayout() && !content) return showToast('請填約訪內容，或勾選目的', 'error');
             if (histFormEdit && histFormEdit.cid === c.id && isMobileLayout()) {
@@ -7135,7 +7345,7 @@
                 const tEl = document.getElementById('historyTime');
                 const tm = tEl && atValidTime(tEl.value);
                 if (tm) row.time = tm; else delete row.time;
-                nxtSet(c, document.getElementById('historyNextContact').value);
+                if (!isMobileLayout()) nxtSet(c, document.getElementById('historyNextContact').value);
                 histFormEdit = null;
                 const modal = document.getElementById('followUpModal');
                 if (modal) modal.classList.remove('fu-editing');
@@ -7150,7 +7360,7 @@
                 const tEl = document.getElementById('historyTime'); if (tEl && atValidTime(tEl.value)) h.time = atValidTime(tEl.value);
                 const teEl = document.getElementById('historyEndTime'); const savedEnd = atEndAfter(h.time, teEl && teEl.value); if (savedEnd) h.endTime = savedEnd;
             }
-            nxtSet(c, document.getElementById('historyNextContact').value);
+            if (!isMobileLayout()) nxtSet(c, document.getElementById('historyNextContact').value);
 
             const targetProg = pSel === 'KEEP' ? c.progress : pSel;
 
