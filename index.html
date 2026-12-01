@@ -177,7 +177,25 @@
             #leadContactsModal.m-fields-parked #lcFormTitle { display: none !important; }
             #historyContent, #lcContent { min-height: 9.5rem; }
             #followUpCustomerName, #lcName { font-size: 16px !important; color: #fff !important; }
-            #fuMoreToggle, #lcMoreToggle {
+            #followUpShell h3 { font-size: 0 !important; }
+            #followUpShell h3 i { font-size: 1.05rem; }
+            #followUpShell h3::after { content: "記一筆"; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em; }
+            #fuAddHeading { display: none !important; }
+            #leadContactsShell h3 .lc-desk-title { font-size: 0 !important; }
+            #leadContactsShell h3 .lc-desk-title::after { content: "記一筆"; font-size: 1.15rem; font-weight: 700; }
+            #leadContactsModal.lc-editing h3 .lc-desk-title::after { content: "編輯紀錄"; }
+            .m-opt-note { display: none !important; }
+            #fuMobileFlow > .m-rec-chips, #lcMobileFlow > .m-rec-chips { display: flex !important; flex-direction: column; gap: 6px; }
+            .m-chip-lab { font-size: 11px; font-weight: 700; color: #64748b; }
+            .m-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+            .m-chip { border: 1px solid #e2e8f0; background: #fff; color: #1E2E3D; border-radius: 999px; padding: 6px 10px; font-size: 13px; font-weight: 700; min-height: 34px; }
+            .m-chip.on { background: #1E2E3D; color: #fff; border-color: #1E2E3D; }
+            .m-chip.res.on { background: #8a6d0a; border-color: #D4AF37; color: #fff; }
+            #lcMoreBody #lcNextHelp { display: block; font-size: 12px; line-height: 1.45; color: #64748b; }
+            #fuHistToggle, #lcHistToggle { display: flex !important; }
+            #followUpModal:not(.fu-hist-open) #fuHistBlock,
+            #leadContactsModal:not(.lc-hist-open) #lcListBlock { display: none !important; }
+            #fuMoreToggle, #lcMoreToggle, #fuHistToggle, #lcHistToggle {
                 display: flex !important; align-items: center; justify-content: space-between;
                 width: 100%; min-height: 40px; margin: 0; padding: 8px 12px;
                 border: 1px solid #e2e8f0; border-radius: 10px; background: #fff;
@@ -924,10 +942,11 @@
                     </div>
 
                     <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
-                        <h4 class="text-sm font-bold font-editorial text-slate-700 mb-3 flex items-center gap-1"><i class="fa-solid fa-pen-nib text-[#1E2E3D]"></i> 新增跟進備註</h4>
+                        <h4 id="fuAddHeading" class="text-sm font-bold font-editorial text-slate-700 mb-3 flex items-center gap-1"><i class="fa-solid fa-pen-nib text-[#1E2E3D]"></i> 新增跟進備註</h4>
                         <form id="addHistoryForm" onsubmit="handleAddHistory(event)" class="space-y-3">
                             <input type="hidden" id="historyCustomerId">
                             <div id="fuMobileFlow" class="m-only" hidden></div>
+                            <div id="fuChips" class="m-only m-rec-chips" hidden></div>
                             <div id="fuMoreBody" class="m-only" hidden></div>
                             <div id="fuGridDates" class="grid grid-cols-3 gap-3">
                                 <div id="fuDateField" class="col-span-3 sm:col-span-1">
@@ -948,7 +967,7 @@
                             
                             <div id="fuGridTimes" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                                 <div id="fuStartField">
-                                    <label class="block text-xs font-bold text-slate-500 mb-1"><i class="fa-regular fa-clock text-[#D4AF37]"></i> 開始時間 <span class="font-normal text-slate-400">(選填)</span></label>
+                                    <label class="block text-xs font-bold text-slate-500 mb-1"><i class="fa-regular fa-clock text-[#D4AF37]"></i> 開始時間 <span class="m-opt-note font-normal text-slate-400">(選填)</span></label>
                                     <input type="time" id="historyTime" class="w-full px-3 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none">
                                 </div>
                                 <div id="fuEndTimeField" class="fu-more">
@@ -988,7 +1007,8 @@
                         </form>
                     </div>
                     
-                    <div class="border-t border-slate-100 pt-4">
+                    <button type="button" id="fuHistToggle" class="m-only" hidden onclick="toggleFuHist()" aria-expanded="false"><span id="fuHistToggleText">過去紀錄 ▾</span></button>
+                    <div id="fuHistBlock" class="border-t border-slate-100 pt-4">
                         <h4 class="text-sm font-bold font-editorial text-slate-700 mb-4"><i class="fa-solid fa-list-ul"></i> 歷史與時間軸</h4>
                         <div id="timelineContainer" class="relative border-l-2 border-slate-200 ml-4 pl-6 space-y-6 pb-6"></div>
                     </div>
@@ -1066,13 +1086,13 @@
         <div id="leadContactsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[56] p-3 sm:p-4" onclick="if(event.target===this)lcClose()">
             <div id="leadContactsShell" class="bg-white rounded-2xl w-full max-w-xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
                 <div class="bg-[#1E2E3D] text-white px-5 py-3.5 flex justify-between items-center flex-shrink-0">
-                    <h3 class="font-bold font-editorial text-lg flex items-center gap-2 min-w-0"><i class="fa-regular fa-comments text-[#D4AF37]"></i> <span class="flex-shrink-0">聯絡紀錄</span><span id="lcName" class="text-sm font-normal text-white/80 truncate"></span></h3>
+                    <h3 class="font-bold font-editorial text-lg flex items-center gap-2 min-w-0"><i class="fa-regular fa-comments text-[#D4AF37]"></i> <span class="lc-desk-title flex-shrink-0">聯絡紀錄</span><span id="lcName" class="text-sm font-normal text-white/80 truncate"></span></h3>
                     <button type="button" onclick="lcClose()" class="text-white/80 hover:text-white transition"><i class="fa-solid fa-xmark text-xl"></i></button>
                 </div>
                 <div id="lcScroll" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
                     <input type="hidden" id="lcLeadId"><input type="hidden" id="lcEditIdx" value="">
                     <div id="lcNextBox" class="bg-rose-50/60 border border-rose-200 rounded-xl p-3">
-                        <label class="block text-xs font-bold text-rose-700 mb-1"><i class="fa-regular fa-bell"></i> 下次聯絡日 <span class="font-normal text-slate-400">(留白＝不排；會以「下次聯絡」標籤顯示在週行程)</span></label>
+                        <label class="block text-xs font-bold text-rose-700 mb-1"><i class="fa-regular fa-bell"></i> 下次聯絡日 <span id="lcNextHelp" class="font-normal text-slate-400">(留白＝不排；會以「下次聯絡」標籤顯示在週行程)</span></label>
                         <div class="flex flex-wrap items-center gap-1.5">
                             <input type="date" id="lcNext" onchange="lcSetNext(this.value)" class="px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D] bg-white">
                             <button type="button" onclick="lcQuickNext(1)" class="text-[11px] font-bold bg-white text-slate-600 hover:bg-slate-100 px-2 py-1.5 rounded border border-slate-200">明天</button>
@@ -1083,6 +1103,7 @@
                     </div>
                     <div class="border border-slate-200 rounded-xl p-3 space-y-2.5" id="lcFormBox">
                         <div id="lcMobileFlow" class="m-only" hidden></div>
+                        <div id="lcChips" class="m-only m-rec-chips" hidden></div>
                         <button type="button" id="lcMoreToggle" class="m-only" hidden onclick="toggleLcMore()" aria-expanded="false"><span id="lcMoreToggleText">其他 ▾</span></button>
                         <div id="lcMoreBody" class="m-only" hidden></div>
                         <p class="text-xs font-bold text-slate-600" id="lcFormTitle">新增聯絡紀錄</p>
@@ -1090,7 +1111,7 @@
                         <div id="lcFieldGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                             <div id="lcDateField"><label class="block text-[11px] font-bold text-slate-500 mb-1">日期 <span class="text-rose-500">*</span></label><input type="date" id="lcDate" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
                             <div id="lcMethodField"><label class="block text-[11px] font-bold text-slate-500 mb-1">聯絡方式</label><select id="lcMethod" class="w-full px-2.5 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none font-bold text-[#1E2E3D]"><option value="Line" selected>Line</option><option value="電話">電話</option><option value="面談">面談</option><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option><option value="其他">其他</option></select></div>
-                            <div id="lcStartField"><label class="block text-[11px] font-bold text-slate-500 mb-1">開始時間 <span class="font-normal text-slate-400">(選填)</span></label><input type="time" id="lcTime" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
+                            <div id="lcStartField"><label class="block text-[11px] font-bold text-slate-500 mb-1">開始時間 <span class="m-opt-note font-normal text-slate-400">(選填)</span></label><input type="time" id="lcTime" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
                             <div id="lcEndTimeField"><label class="block text-[11px] font-bold text-slate-500 mb-1">結束時間 <span class="font-normal text-slate-400">(選填)</span></label><input type="time" id="lcEndTime" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
                             <div id="lcEndDateField" class="col-span-2 sm:col-span-1"><label class="block text-[11px] font-bold text-slate-500 mb-1">結束日期 <span class="font-normal text-slate-400">(跨日才填)</span></label><input type="date" id="lcEndDate" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
                         </div>
@@ -1100,7 +1121,8 @@
                             <button type="button" id="lcSaveBtn" onclick="lcSave()" class="px-4 py-1.5 bg-[#1E2E3D] hover:bg-[#2C3E50] text-white rounded-lg text-sm font-bold"><i class="fa-solid fa-plus"></i> 新增紀錄</button>
                         </div>
                     </div>
-                    <div>
+                    <button type="button" id="lcHistToggle" class="m-only" hidden onclick="toggleLcHist()" aria-expanded="false"><span id="lcHistToggleText">過去紀錄 ▾</span></button>
+                    <div id="lcListBlock">
                         <p class="text-xs font-bold text-slate-600 mb-1.5">紀錄列表 <span id="lcCount" class="font-normal text-slate-400"></span></p>
                         <div id="lcList" class="space-y-1.5"></div>
                     </div>
@@ -2956,15 +2978,74 @@
         }
         function layoutRecordForms() {
             const mobile = isMobileLayout();
-            orderFields('fuMobileFlow', ['fuDateField', 'fuStartField', 'fuMethodField', 'fuContentField', 'fuNextField', 'fuMoreToggle'], mobile);
+            orderFields('fuMobileFlow', ['fuDateField', 'fuStartField', 'fuMethodField', 'fuChips', 'fuNextField', 'fuContentField', 'fuMoreToggle'], mobile);
             orderFields('fuMoreBody', ['fuEndTimeField', 'fuEndDateField', 'timelineStepper', 'historyTagsBox', 'historyProgressWrapper'], mobile);
-            orderFields('lcMobileFlow', ['lcDateField', 'lcStartField', 'lcMethodField', 'lcContent', 'lcNextBox'], mobile);
-            orderFields('lcMoreBody', ['lcEndTimeField', 'lcEndDateField', 'lcDealRow'], mobile);
+            orderFields('lcMobileFlow', ['lcDateField', 'lcStartField', 'lcMethodField', 'lcChips', 'lcNextBox', 'lcContent'], mobile);
+            orderFields('lcMoreBody', ['lcNextHelp', 'lcEndTimeField', 'lcEndDateField', 'lcDealRow'], mobile);
+            ensureNoteChips();
             const fu = document.getElementById('followUpModal');
             const lc = document.getElementById('leadContactsModal');
             if (fu) fu.classList.toggle('m-fields-parked', mobile);
             if (lc) lc.classList.toggle('m-fields-parked', mobile);
         }
+        var NOTE_PURPOSES = ['自我介紹', '保單健診', '需求了解', '商品說明', '售後服務'];
+        var NOTE_RESULTS = ['已約下次', '再想想', '需要資料', '暫緩', '無意願'];
+        var fuChipOn = {};
+        var lcChipOn = {};
+        function noteChipLine(group, label) { return (group === '目的' ? '約訪目的：' : '約訪結果：') + label; }
+        function paintNoteChips(hostId, textareaId, state) {
+            const host = document.getElementById(hostId);
+            if (!host || host.getAttribute('data-ready') === '1') return;
+            host.setAttribute('data-ready', '1');
+            function row(title, labels, group, res) {
+                return '<div class="m-chip-lab">' + title + '</div><div class="m-chip-row">' + labels.map(function (label) {
+                    return '<button type="button" class="m-chip' + (res ? ' res' : '') + '" data-group="' + group + '" data-label="' + label + '">' + label + '</button>';
+                }).join('') + '</div>';
+            }
+            host.innerHTML = row('約訪目的', NOTE_PURPOSES, '目的', false) + row('約訪結果', NOTE_RESULTS, '結果', true);
+            host.addEventListener('click', function (ev) {
+                const btn = ev.target.closest ? ev.target.closest('button.m-chip') : null;
+                if (!btn || !host.contains(btn)) return;
+                toggleNoteChip(textareaId, state, btn.getAttribute('data-group'), btn.getAttribute('data-label'), btn);
+            });
+        }
+        function ensureNoteChips() {
+            paintNoteChips('fuChips', 'historyContent', fuChipOn);
+            paintNoteChips('lcChips', 'lcContent', lcChipOn);
+        }
+        function clearNoteChips(hostId, state) {
+            Object.keys(state).forEach(function (k) { delete state[k]; });
+            const host = document.getElementById(hostId);
+            if (host) host.querySelectorAll('button.m-chip').forEach(function (b) { b.classList.remove('on'); });
+        }
+        function toggleNoteChip(textareaId, state, group, label, btn) {
+            const ta = document.getElementById(textareaId);
+            if (!ta || !group || !label) return;
+            const line = noteChipLine(group, label);
+            const key = group + '|' + label;
+            if (state[key]) {
+                const parts = String(ta.value).split('\n');
+                const at = parts.indexOf(line);
+                if (at >= 0) { parts.splice(at, 1); ta.value = parts.join('\n'); }
+                delete state[key];
+                if (btn) btn.classList.remove('on');
+            } else {
+                const cur = String(ta.value);
+                ta.value = cur === '' ? line : (cur.replace(/\n$/, '') + '\n' + line);
+                state[key] = true;
+                if (btn) btn.classList.add('on');
+            }
+        }
+        function toggleHistPanel(modalId, className, textId) {
+            const m = document.getElementById(modalId);
+            if (!m) return;
+            m.classList.toggle(className);
+            const open = m.classList.contains(className);
+            const text = document.getElementById(textId);
+            if (text) text.textContent = open ? '過去紀錄 ▴' : '過去紀錄 ▾';
+        }
+        function toggleFuHist() { toggleHistPanel('followUpModal', 'fu-hist-open', 'fuHistToggleText'); }
+        function toggleLcHist() { toggleHistPanel('leadContactsModal', 'lc-hist-open', 'lcHistToggleText'); }
         function toggleLcMore() {
             const m = document.getElementById('leadContactsModal');
             if (!m) return;
@@ -4345,7 +4426,8 @@
             document.getElementById('lcSaveBtn').innerHTML = '<i class="fa-solid fa-plus"></i> 新增紀錄';
             document.getElementById('lcSaveBtn').classList.add('lc-save-new');
             const lcModal = document.getElementById('leadContactsModal');
-            if (lcModal) lcModal.classList.remove('lc-more-open');
+            if (lcModal) { lcModal.classList.remove('lc-more-open'); lcModal.classList.remove('lc-editing'); lcModal.classList.remove('lc-hist-open'); }
+            clearNoteChips('lcChips', lcChipOn);
             const lcMoreText = document.getElementById('lcMoreToggleText');
             if (lcMoreText) lcMoreText.textContent = '其他 ▾';
             document.getElementById('lcCancelEdit').classList.add('hidden');
@@ -4487,9 +4569,10 @@
             document.getElementById('lcFormTitle').textContent = '編輯聯絡紀錄';
             document.getElementById('lcSaveBtn').innerHTML = '<i class="fa-solid fa-check"></i> 儲存修改';
             document.getElementById('lcSaveBtn').classList.remove('lc-save-new');
+            clearNoteChips('lcChips', lcChipOn);
             const lcOpenMore = !!((document.getElementById('lcEndTime') || {}).value || (document.getElementById('lcEndDate') || {}).value);
             const lcModal = document.getElementById('leadContactsModal');
-            if (lcModal) lcModal.classList.toggle('lc-more-open', lcOpenMore);
+            if (lcModal) { lcModal.classList.toggle('lc-more-open', lcOpenMore); lcModal.classList.add('lc-editing'); }
             const lcMoreText = document.getElementById('lcMoreToggleText');
             if (lcMoreText) lcMoreText.textContent = lcOpenMore ? '其他 ▴' : '其他 ▾';
             document.getElementById('lcCancelEdit').classList.remove('hidden');
@@ -6562,7 +6645,10 @@
             document.getElementById('addHistoryForm').reset(); document.getElementById('historyDate').valueAsDate = new Date();
             { const ht = document.getElementById('historyTime'); if (ht && !ht.value && isMobileLayout()) ht.value = nowHm(); }
             document.getElementById('followUpModal').classList.remove('fu-more-open');
+            document.getElementById('followUpModal').classList.remove('fu-hist-open');
+            clearNoteChips('fuChips', fuChipOn);
             { const tx = document.getElementById('fuMoreToggleText'); if (tx) tx.textContent = '其他 ▾'; }
+            { const hx = document.getElementById('fuHistToggleText'); if (hx) hx.textContent = '過去紀錄 ▾'; }
             document.getElementById('historyNextContact').value = c.nextContactDate || ''; 
             
             // 處理歷史狀態選單的動態顯示
