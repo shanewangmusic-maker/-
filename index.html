@@ -76,9 +76,12 @@
         #atAddModal.at-note-mode #atAddFields,
         #atAddModal.at-note-mode #atAddSaveBtn { display: none !important; }
         @media (max-width: 1023px) {
+            body { background-color: #F3EFE6 !important; }
+            .bg-white { background-color: #FBF8F2 !important; }
+            #memberAdminModal .bg-white { background-color: #ffffff !important; }
             .desk-table { display: none !important; }
             .m-cards { display: flex; flex-direction: column; gap: 10px; }
-            .m-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+            .m-card { background: #FBF8F2; border: 1px solid #e6dfd2; border-radius: 12px; padding: 12px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
             .m-card .m-meta { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #475569; }
             .m-card .m-meta p, .m-card .m-name { overflow-wrap: anywhere; }
             .m-card .m-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
@@ -107,7 +110,7 @@
             #logoutBtn { padding: 8px 10px; }
             .main-tabs {
                 position: fixed !important; left: 0; right: 0; bottom: 0; z-index: 10040;
-                margin: 0 !important; gap: 0 !important; background: #fff;
+                margin: 0 !important; gap: 0 !important; background: #FBF8F2;
                 border-top: 1px solid #e2e8f0 !important; border-bottom: 0 !important;
                 display: flex; flex-wrap: nowrap !important; justify-content: space-around;
                 overflow: visible !important; row-gap: 0;
@@ -144,7 +147,7 @@
             #dashboardSection .mb-4 { margin-bottom: 8px; }
             #mKpiStrip { display: none; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 4px 4px; }
             #dashboardSection.m-dash-closed #mKpiStrip { display: grid; }
-            .m-kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px 10px; text-align: left; }
+            .m-kpi { background: #FBF8F2; border: 1px solid #e6dfd2; border-radius: 12px; padding: 8px 10px; text-align: left; }
             .m-kpi span { display: block; font-size: 11px; font-weight: 700; color: #64748b; }
             .m-kpi strong { display: block; font-size: 22px; line-height: 1.2; color: #1E2E3D; }
             body.m-pipe #mFilterToggle {
@@ -168,8 +171,12 @@
             #followUpModal:not(.fu-more-open) .fu-more,
             #followUpModal:not(.fu-more-open) #fuMoreBody,
             #leadContactsModal:not(.lc-more-open) #lcMoreBody { display: none !important; }
-            #fuMobileFlow, #fuMoreBody, #lcMobileFlow, #lcMoreBody {
-                display: flex !important; flex-direction: column; gap: 10px;
+            #fuMoreBody, #lcMoreBody { display: flex !important; flex-direction: column; gap: 10px; }
+            #fuMobileFlow, #lcMobileFlow {
+                display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px 12px; align-items: end;
+            }
+            #fuChips, #lcChips, #fuContentField, #lcContent, #fuContentLab, #lcContentLab, #fuMoreToggle, #lcMoreToggle, #fuNextField, #lcNextBox {
+                grid-column: 1 / -1;
             }
             #followUpModal.m-fields-parked #fuGridDates,
             #followUpModal.m-fields-parked #fuGridTimes,
@@ -180,17 +187,69 @@
             #followUpShell h3 { font-size: 0 !important; }
             #followUpShell h3 i { font-size: 1.05rem; }
             #followUpShell h3::after { content: "記一筆"; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em; }
+            #followUpModal.fu-editing h3::after { content: "編輯約訪紀錄"; }
             #fuAddHeading { display: none !important; }
             #leadContactsShell h3 .lc-desk-title { font-size: 0 !important; }
             #leadContactsShell h3 .lc-desk-title::after { content: "記一筆"; font-size: 1.15rem; font-weight: 700; }
             #leadContactsModal.lc-editing h3 .lc-desk-title::after { content: "編輯紀錄"; }
             .m-opt-note { display: none !important; }
-            #fuMobileFlow > .m-rec-chips, #lcMobileFlow > .m-rec-chips { display: flex !important; flex-direction: column; gap: 6px; }
-            .m-chip-lab { font-size: 11px; font-weight: 700; color: #64748b; }
-            .m-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
-            .m-chip { border: 1px solid #e2e8f0; background: #fff; color: #1E2E3D; border-radius: 999px; padding: 6px 10px; font-size: 13px; font-weight: 700; min-height: 34px; }
-            .m-chip.on { background: #1E2E3D; color: #fff; border-color: #1E2E3D; }
-            .m-chip.res.on { background: #8a6d0a; border-color: #D4AF37; color: #fff; }
+            #fuMobileFlow > .m-rec-chips, #lcMobileFlow > .m-rec-chips { display: flex !important; flex-direction: column; gap: 8px; }
+            #fuWho, #lcWho { display: contents !important; }
+            #fuWhenLine, #fuTalentRow, #fuGoodsRow, #fuPlanRow, #fuSoldRow, #fuContentLab,
+            #lcWhenLine, #lcTalentRow, #lcGoodsRow, #lcPlanRow, #lcSoldRow, #lcContentLab { display: block !important; }
+            #followUpModal.m-fields-parked #fuDateField,
+            #followUpModal.m-fields-parked #fuStartField,
+            #leadContactsModal.m-fields-parked #lcDateField,
+            #leadContactsModal.m-fields-parked #lcStartField { display: none !important; }
+            .m-chip-lab, .m-field-lab { font-size: 12px; font-weight: 700; color: #64748b; margin-bottom: 4px; }
+            .m-check-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 10px; border: 1px solid #e7e0d4; border-radius: 10px; padding: 12px; background: #fff; }
+            .m-check { display: flex; align-items: flex-start; gap: 6px; min-height: 28px; font-size: 13px; line-height: 1.35; color: #475569; }
+            .m-check input { width: 16px; height: 16px; margin-top: 2px; flex: 0 0 auto; }
+            .m-who-val, .m-linefield input, .m-when-box, #fuMethodField select, #lcMethodField select, #historyNextContact, #lcNext {
+                border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; min-height: 40px;
+            }
+            .m-who-val { padding: 8px 10px; font-size: 15px; color: #1E2E3D; }
+            .m-when-box { display: flex; align-items: center; gap: 6px; padding: 0 8px; }
+            .m-when-box span { flex: 1; min-width: 0; font-size: 14px; color: #1E2E3D; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .m-when-box input { width: 28px; height: 32px; border: 0; padding: 0; background: transparent; color: transparent; }
+            .m-when-box input::-webkit-datetime-edit { display: none; }
+            .m-linefield label { display: block; font-size: 12px; font-weight: 700; color: #64748b; margin-bottom: 4px; }
+            .m-linefield input { width: 100%; padding: 8px 10px; font-size: 14px; outline: none; }
+            #fuNextField, #lcNextBox .flex { display: grid !important; grid-template-columns: 1fr auto; align-items: end; column-gap: 8px; }
+            #fuNextField > label, #lcNextBox > label { grid-column: 1 / -1; }
+            #fuNextClear, #lcNextClear { display: inline-flex !important; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; font-size: 13px; font-weight: 700; color: #334155; }
+            #lcNextBox .flex > button:not(#lcNextClear) { display: none !important; }
+            #fuMethodField > label, #lcMethodField > label, #fuNextField > label, #lcNextBox > label { font-size: 0 !important; }
+            #fuMethodField > label::after, #lcMethodField > label::after { content: "約訪方式"; font-size: 12px; font-weight: 700; color: #64748b; }
+            #fuNextField > label::after, #lcNextBox > label::after { content: "下次追蹤日期（選填）"; font-size: 12px; font-weight: 700; color: #64748b; }
+            #fuFormCard, #leadContactsModal.m-fields-parked #lcFormBox { background: transparent !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+            #historyContent, #lcContent { min-height: 4.75rem; border-radius: 8px; }
+            #followUpScroll, #lcScroll, #followUpShell, #leadContactsShell { background: #F3EFE6 !important; }
+            #fuHistBlock { border: 0 !important; padding-top: 4px !important; }
+            #fuHistBlock > h4 { display: none; }
+            #timelineContainer { border: 0 !important; margin: 0 !important; padding: 0 !important; }
+            #timelineContainer > .relative > span.absolute { display: none !important; }
+            #timelineContainer > .relative > .bg-slate-50 { background: transparent !important; border: 0 !important; padding: 0 !important; }
+            .m-rec-card { background: #fff; border: 1px solid #e7e0d4; border-left: 4px solid #7d9a78; border-radius: 12px; padding: 12px 14px; }
+            .m-rec-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+            .m-rec-name { font-size: 18px; font-weight: 800; color: #1E2E3D; }
+            .m-rec-tag { background: #e7f6ee; color: #1f7a45; border-radius: 999px; padding: 1px 8px; font-size: 12px; font-weight: 700; }
+            .m-rec-meta, .m-rec-line, .m-rec-next { font-size: 13px; color: #64748b; margin-top: 4px; }
+            .m-rec-free { font-size: 14px; color: #334155; margin-top: 8px; white-space: pre-wrap; }
+            #followUpActionSlot { justify-content: flex-end; gap: 8px; background: #F3EFE6; border-top: 1px solid #e7e0d4; }
+            #followUpActionSlot #historySubmitHome { width: auto; padding-top: 0 !important; }
+            #followUpActionSlot #historySubmitBtn, #lcFooter #lcSaveBtn { width: auto; min-width: 88px; min-height: 40px; border-radius: 8px; }
+            #historySubmitBtn, #lcSaveBtn.lc-save-new { font-size: 0; }
+            #historySubmitBtn::after, #lcSaveBtn.lc-save-new::after { content: "儲存"; font-size: 14px; font-weight: 700; }
+            #followUpActionSlot #fuCloseBtn, #lcFooter #lcCloseBtn {
+                background: #fff; color: #334155; border: 1px solid #e5e7eb; border-radius: 8px;
+                min-height: 40px; padding: 0 16px; font-size: 0;
+            }
+            #followUpActionSlot #fuCloseBtn i, #lcFooter #lcCloseBtn i { display: none; }
+            #followUpActionSlot #fuCloseBtn::after, #lcFooter #lcCloseBtn::after { content: "取消"; font-size: 14px; font-weight: 700; color: #334155; }
+            @media (max-width: 560px) {
+                #fuMobileFlow, #lcMobileFlow { grid-template-columns: 1fr !important; }
+            }
             #lcMoreBody #lcNextHelp { display: block; font-size: 12px; line-height: 1.45; color: #64748b; }
             #fuHistToggle, #lcHistToggle { display: flex !important; }
             #followUpModal:not(.fu-hist-open) #fuHistBlock,
@@ -205,8 +264,7 @@
                 display: flex; flex-shrink: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
                 background: #fff; border-top: 1px solid #e2e8f0;
             }
-            #followUpActionSlot #historySubmitHome { width: 100%; padding-top: 0 !important; }
-            #followUpActionSlot #historySubmitBtn { width: 100%; min-height: 44px; }
+            #followUpActionSlot #historySubmitBtn { min-height: 40px; }
             #lcFooter {
                 gap: 8px; align-items: center; justify-content: stretch;
                 padding: 10px 12px calc(10px + env(safe-area-inset-bottom)) !important;
@@ -214,9 +272,7 @@
             #lcFooter > button { order: 1; flex: 0 0 auto; min-height: 44px; background: #fff; color: #334155; border: 1px solid #e2e8f0; }
             #lcFooter #lcSaveRow { order: 2; flex: 1; display: flex; justify-content: flex-end; gap: 8px; margin: 0; }
             #lcFooter #lcSaveBtn { flex: 1; min-height: 44px; }
-            #lcSaveBtn.lc-save-new { font-size: 0; }
-            #lcSaveBtn.lc-save-new i { display: none; }
-            #lcSaveBtn.lc-save-new::after { content: "送出紀錄"; font-size: 14px; font-weight: 700; }
+            #lcSaveBtn.lc-save-new i, #historySubmitBtn i { display: none; }
         }
         /* 歷程／聯絡內容：保留 Enter 換行。文字先經 esc() 跳脫，這裡不再把內容當 HTML。 */
         .hist-text { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -737,6 +793,8 @@
                                     <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-violet-700 mb-0.5">配息頻率</label><select id="addDividendFrequency" class="w-full px-3 py-1.5 border border-violet-200 rounded-lg text-sm font-bold text-violet-800 outline-none"><option value="">（無）</option><option value="每月">每月</option><option value="每季">每季</option><option value="半年">半年</option><option value="每年">每年</option></select></div>
                                     <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-700 mb-0.5">成交日期 *</label><input type="date" id="addDealDate" class="w-full px-3 py-1.5 border border-emerald-200 rounded-lg text-sm outline-none"></div>
                                     <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-700 mb-0.5">送件日期 *</label><input type="date" id="addSubmitDate" class="w-full px-3 py-1.5 border border-emerald-200 rounded-lg text-sm outline-none"></div>
+                                    <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-700 mb-0.5">核實階段</label><select id="addVerifyStatus" class="w-full px-3 py-1.5 border border-emerald-200 rounded-lg text-sm outline-none bg-white"><option value="">已成交（沿用現況）</option><option value="pending">核實中</option><option value="verified">已核實</option></select></div>
+                                    <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-700 mb-0.5">核實日</label><input type="date" id="addVerifiedDate" class="w-full px-3 py-1.5 border border-emerald-200 rounded-lg text-sm outline-none bg-white"></div>
                                     <div class="col-span-2 bg-white p-2 rounded-lg border border-emerald-200 flex justify-between items-center mt-1">
                                         <span class="text-xs font-bold text-emerald-800">實領佣金 (元)</span>
                                         <input autocomplete="off" type="text" id="addCommission" readonly class="w-32 px-2 py-1 text-right bg-transparent text-lg font-black text-emerald-800 outline-none" placeholder="0">
@@ -885,6 +943,8 @@
                                     <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-violet-600 mb-0.5">配息頻率</label><select id="editDividendFrequency" class="w-full px-3 py-1 border border-violet-200 rounded-lg text-xs outline-none bg-white font-bold text-violet-800"><option value="">（無）</option><option value="每月">每月</option><option value="每季">每季</option><option value="半年">半年</option><option value="每年">每年</option></select></div>
                                     <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-600 mb-0.5">成交日期 *</label><input type="date" id="editDealDate" class="w-full px-3 py-1 border border-emerald-200 rounded-lg text-xs outline-none bg-white"></div>
                                     <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-600 mb-0.5">送件日期 *</label><input type="date" id="editSubmitDate" class="w-full px-3 py-1 border border-emerald-200 rounded-lg text-xs outline-none bg-white"></div>
+                                    <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-600 mb-0.5">核實階段</label><select id="editVerifyStatus" class="w-full px-3 py-1 border border-emerald-200 rounded-lg text-xs outline-none bg-white"><option value="">已成交（沿用現況）</option><option value="pending">核實中</option><option value="verified">已核實</option></select></div>
+                                    <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-600 mb-0.5">核實日</label><input type="date" id="editVerifiedDate" class="w-full px-3 py-1 border border-emerald-200 rounded-lg text-xs outline-none bg-white"></div>
                                     <div class="col-span-2 bg-white p-2 rounded-lg border border-emerald-200 flex justify-between items-center mt-1"><span class="text-xs font-bold text-emerald-800">佣金(元)</span><input autocomplete="off" type="text" id="editCommission" readonly class="w-32 px-2 py-1 text-right bg-transparent text-lg font-black text-emerald-800 outline-none"></div>
                                 </div>
                             </div>
@@ -928,7 +988,7 @@
                         <h3 class="font-bold font-editorial text-lg flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left"></i> 追蹤與進展歷程</h3>
                         <p id="followUpCustomerName" class="text-xs text-slate-300 mt-1"></p>
                     </div>
-                    <button onclick="closeModal('followUpModal')" class="text-white/80 hover:text-white transition"><i class="fa-solid fa-xmark text-xl"></i></button>
+                    <button type="button" id="fuCloseBtn" onclick="closeModal('followUpModal')" class="text-white/80 hover:text-white transition"><i class="fa-solid fa-xmark text-xl"></i></button>
                 </div>
                 
                 <div id="followUpScroll" class="p-6 overflow-y-auto flex-1 space-y-6">
@@ -941,12 +1001,21 @@
                         <div id="historyTagsContainer" class="flex flex-wrap gap-2.5 pt-1"></div>
                     </div>
 
-                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                    <div id="fuFormCard" class="bg-slate-50 rounded-xl p-4 border border-slate-200">
                         <h4 id="fuAddHeading" class="text-sm font-bold font-editorial text-slate-700 mb-3 flex items-center gap-1"><i class="fa-solid fa-pen-nib text-[#1E2E3D]"></i> 新增跟進備註</h4>
                         <form id="addHistoryForm" onsubmit="handleAddHistory(event)" class="space-y-3">
                             <input type="hidden" id="historyCustomerId">
                             <div id="fuMobileFlow" class="m-only" hidden></div>
                             <div id="fuChips" class="m-only m-rec-chips" hidden></div>
+                            <div id="fuWho" class="m-only m-who" hidden></div>
+                            <div id="fuWhenLine" class="m-only m-when-wrap" hidden><div class="m-field-lab">約訪日期時間</div><div class="m-when-box"><span id="fuWhenText"></span></div></div>
+                            <datalist id="visitTalentList"><option value="單一同業"></option></datalist>
+                            <datalist id="visitGoodsList"><option value="壽險"></option></datalist>
+                            <div id="fuTalentRow" class="m-only m-linefield" hidden><label>人才類別（選填）</label><input id="fuTalent" type="text" list="visitTalentList" autocomplete="off"></div>
+                            <div id="fuGoodsRow" class="m-only m-linefield" hidden><label>商品類別（選填）</label><input id="fuGoods" type="text" list="visitGoodsList" autocomplete="off"></div>
+                            <div id="fuPlanRow" class="m-only m-linefield" hidden><label>預計成交商品</label><input id="fuPlan" type="text" autocomplete="off"></div>
+                            <div id="fuSoldRow" class="m-only m-linefield" hidden><label>實際成交商品</label><input id="fuSold" type="text" autocomplete="off"></div>
+                            <div id="fuContentLab" class="m-only m-field-lab" hidden>約訪內容紀錄（選填）</div>
                             <div id="fuMoreBody" class="m-only" hidden></div>
                             <div id="fuGridDates" class="grid grid-cols-3 gap-3">
                                 <div id="fuDateField" class="col-span-3 sm:col-span-1">
@@ -962,6 +1031,7 @@
                                 <div id="fuNextField" class="col-span-3 sm:col-span-1">
                                     <label class="block text-xs font-bold text-slate-500 mb-1"><i class="fa-solid fa-bell text-[#D4AF37]"></i> 下次跟進日</label>
                                     <input type="date" id="historyNextContact" class="w-full px-3 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none">
+                                    <button type="button" id="fuNextClear" class="m-only" hidden onclick="var n=document.getElementById('historyNextContact'); if(n) n.value='';">清除</button>
                                 </div>
                             </div>
                             
@@ -1087,7 +1157,7 @@
             <div id="leadContactsShell" class="bg-white rounded-2xl w-full max-w-xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
                 <div class="bg-[#1E2E3D] text-white px-5 py-3.5 flex justify-between items-center flex-shrink-0">
                     <h3 class="font-bold font-editorial text-lg flex items-center gap-2 min-w-0"><i class="fa-regular fa-comments text-[#D4AF37]"></i> <span class="lc-desk-title flex-shrink-0">聯絡紀錄</span><span id="lcName" class="text-sm font-normal text-white/80 truncate"></span></h3>
-                    <button type="button" onclick="lcClose()" class="text-white/80 hover:text-white transition"><i class="fa-solid fa-xmark text-xl"></i></button>
+                    <button type="button" id="lcCloseBtn" onclick="lcClose()" class="text-white/80 hover:text-white transition"><i class="fa-solid fa-xmark text-xl"></i></button>
                 </div>
                 <div id="lcScroll" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
                     <input type="hidden" id="lcLeadId"><input type="hidden" id="lcEditIdx" value="">
@@ -1104,6 +1174,13 @@
                     <div class="border border-slate-200 rounded-xl p-3 space-y-2.5" id="lcFormBox">
                         <div id="lcMobileFlow" class="m-only" hidden></div>
                         <div id="lcChips" class="m-only m-rec-chips" hidden></div>
+                        <div id="lcWho" class="m-only m-who" hidden></div>
+                        <div id="lcWhenLine" class="m-only m-when-wrap" hidden><div class="m-field-lab">約訪日期時間</div><div class="m-when-box"><span id="lcWhenText"></span></div></div>
+                        <div id="lcTalentRow" class="m-only m-linefield" hidden><label>人才類別（選填）</label><input id="lcTalent" type="text" list="visitTalentList" autocomplete="off"></div>
+                        <div id="lcGoodsRow" class="m-only m-linefield" hidden><label>商品類別（選填）</label><input id="lcGoods" type="text" list="visitGoodsList" autocomplete="off"></div>
+                        <div id="lcPlanRow" class="m-only m-linefield" hidden><label>預計成交商品</label><input id="lcPlan" type="text" autocomplete="off"></div>
+                        <div id="lcSoldRow" class="m-only m-linefield" hidden><label>實際成交商品</label><input id="lcSold" type="text" autocomplete="off"></div>
+                        <div id="lcContentLab" class="m-only m-field-lab" hidden>約訪內容紀錄（選填）</div>
                         <button type="button" id="lcMoreToggle" class="m-only" hidden onclick="toggleLcMore()" aria-expanded="false"><span id="lcMoreToggleText">其他 ▾</span></button>
                         <div id="lcMoreBody" class="m-only" hidden></div>
                         <p class="text-xs font-bold text-slate-600" id="lcFormTitle">新增聯絡紀錄</p>
@@ -1255,6 +1332,8 @@
                             <div class="col-span-2 sm:col-span-1"><select id="quickWonRankRate" onchange="calcComm('quickWon')" required class="w-full px-3 py-2 border rounded-lg text-sm font-bold text-emerald-800 outline-none"><option value="" disabled selected>職階 *</option><option value="78">副總</option><option value="58">襄理</option><option value="40">代表</option></select></div>
                             <div class="col-span-2 sm:col-span-1"><input type="date" id="quickWonDealDate" required class="w-full px-3 py-2 border rounded-lg text-sm outline-none"></div>
                             <div class="col-span-2 sm:col-span-1"><input type="date" id="quickWonSubmitDate" required class="w-full px-3 py-2 border rounded-lg text-sm outline-none"></div>
+                            <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-700 mb-0.5">核實階段</label><select id="quickWonVerifyStatus" class="w-full px-3 py-2 border rounded-lg text-sm outline-none bg-white"><option value="">已成交（沿用現況）</option><option value="pending">核實中</option><option value="verified">已核實</option></select></div>
+                            <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-700 mb-0.5">核實日</label><input type="date" id="quickWonVerifiedDate" class="w-full px-3 py-2 border rounded-lg text-sm outline-none"></div>
                             <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-700 mb-0.5">扣款日</label><input type="date" id="quickWonDeductionDate" class="w-full px-3 py-2 border rounded-lg text-sm outline-none"></div>
                             <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-emerald-700 mb-0.5">扣款頻率</label><select id="quickWonDeductionFrequency" class="w-full px-3 py-2 border rounded-lg text-sm outline-none font-bold text-emerald-800"><option value="每月">每月</option><option value="每季">每季</option><option value="半年">半年</option><option value="每年" selected>每年</option><option value="一次性">一次性</option></select></div>
                             <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold text-violet-700 mb-0.5">配息日</label><input type="date" id="quickWonDividendDate" class="w-full px-3 py-2 border rounded-lg text-sm outline-none"></div>
@@ -2793,7 +2872,7 @@
             var period = (document.getElementById('globalPeriodFilter') || {}).value || 'ALL';
             var num = function (v) { return Number(String(v == null ? 0 : v).replace(/,/g, '')) || 0; };
             var rows = (customers || []).filter(function (c) {
-                if (!c || c.category !== 'WON') return false;
+                if (!countsAsWonCustomer(c)) return false;
                 var p = getPeriod(c);
                 if (period === 'ALL') return true;
                 if (period.indexOf('YEAR_') === 0) return p.indexOf(period.replace('YEAR_', '')) === 0;
@@ -2869,10 +2948,54 @@
         function openModal(id) { document.getElementById(id).classList.replace('hidden','flex'); document.body.classList.add('overflow-hidden'); }
         function closeModal(id) { document.getElementById(id).classList.replace('flex','hidden'); document.body.classList.remove('overflow-hidden'); }
 
+        function isVerifyingCustomer(c) {
+            if (window.CrmLink && typeof window.CrmLink.isVerifying === 'function') return window.CrmLink.isVerifying(c);
+            return !!(c && c.verifyStatus === 'pending');
+        }
+        function countsAsWonCustomer(c) {
+            if (window.CrmLink && typeof window.CrmLink.countsAsWon === 'function') return window.CrmLink.countsAsWon(c);
+            if (!c || c.category !== 'WON') return false;
+            if (c.progress === 'LEAD' || c.progress === 'HOLD' || c.progress === 'LOST' || c.category === 'RECRUIT') return false;
+            if (c.verifyStatus === 'pending') return false;
+            return true;
+        }
         function getPeriod(c) {
             if (window.CrmLink && typeof window.CrmLink.periodOf === 'function') return window.CrmLink.periodOf(c);
-            if (c && c.category === 'WON') { const wh = c.history ? [...c.history].reverse().find(h => h.progress === 'WON') : null; if (wh && wh.date) return String(wh.date).substring(0, 7); }
+            if (c && c.category === 'WON') {
+                if (countsAsWonCustomer(c) && c.verifiedDate && /^\d{4}-\d{2}/.test(String(c.verifiedDate))) return String(c.verifiedDate).substring(0, 7);
+                const sub = c.submitDate && /^\d{4}-\d{2}/.test(String(c.submitDate)) ? String(c.submitDate).substring(0, 7) : '';
+                if (sub) return sub;
+                const deal = c.dealDate && /^\d{4}-\d{2}/.test(String(c.dealDate)) ? String(c.dealDate).substring(0, 7) : '';
+                if (deal) return deal;
+                const wh = c.history ? [...c.history].reverse().find(h => h.progress === 'WON') : null;
+                if (wh && wh.date) return String(wh.date).substring(0, 7);
+            }
             return c && c.createdAt ? String(c.createdAt).substring(0, 7) : 'Unknown';
+        }
+        function applyVerifyChoice(c, status, date) {
+            if (!c) return '';
+            if (status === 'pending') {
+                c.verifyStatus = 'pending';
+                if (date) c.verifiedDate = date; else delete c.verifiedDate;
+                return '';
+            }
+            if (status === 'verified') {
+                if (!date) return '請填核實日';
+                c.verifyStatus = 'verified';
+                c.verifiedDate = date;
+                return '';
+            }
+            delete c.verifyStatus;
+            delete c.verifiedDate;
+            return '';
+        }
+        function fillVerifyChoice(prefix, c) {
+            const sel = document.getElementById(prefix + 'VerifyStatus');
+            const dateEl = document.getElementById(prefix + 'VerifiedDate');
+            if (!sel) return;
+            const st = c && c.verifyStatus === 'pending' ? 'pending' : (c && c.verifyStatus === 'verified' ? 'verified' : '');
+            sel.value = st;
+            if (dateEl) dateEl.value = (c && c.verifiedDate) || '';
         }
 
         function calcComm(prefix) {
@@ -2947,7 +3070,9 @@
             document.body.classList.toggle('m-pipe', currentMainTab === 'PIPELINE');
             const mobile = isMobileLayout();
             placeBar('historySubmitHome', 'followUpActionSlot', mobile, false);
+            placeBar('fuCloseBtn', 'followUpActionSlot', mobile, true);
             placeBar('lcSaveRow', 'lcFooter', mobile, true);
+            placeBar('lcCloseBtn', 'lcFooter', mobile, true);
             layoutRecordForms();
         }
         function bindFieldAnchor(el) {
@@ -2976,65 +3101,204 @@
                 if (el) slot.appendChild(el);
             });
         }
+        function placeWhenInputs(mobile) {
+            [['historyDate', 'fuWhenLine', 'fuDateField'], ['historyTime', 'fuWhenLine', 'fuStartField'], ['lcDate', 'lcWhenLine', 'lcDateField'], ['lcTime', 'lcWhenLine', 'lcStartField']].forEach(function (row) {
+                const inp = document.getElementById(row[0]);
+                const line = document.getElementById(row[1]);
+                const home = document.getElementById(row[2]);
+                const box = line ? line.querySelector('.m-when-box') : null;
+                if (!inp || !box || !home) return;
+                if (mobile) { if (inp.parentElement !== box) box.appendChild(inp); }
+                else if (inp.parentElement !== home) home.appendChild(inp);
+            });
+        }
+        function syncNotePlaceholders(mobile) {
+            [['historyContent', '約訪內容紀錄（選填）'], ['lcContent', '約訪內容紀錄（選填）']].forEach(function (row) {
+                const el = document.getElementById(row[0]);
+                if (!el) return;
+                if (!el.getAttribute('data-desk-ph')) el.setAttribute('data-desk-ph', el.getAttribute('placeholder') || '');
+                if (mobile) { el.placeholder = row[1]; el.removeAttribute('required'); }
+                else { el.placeholder = el.getAttribute('data-desk-ph'); el.setAttribute('required', ''); }
+            });
+            const lc = document.getElementById('lcContent');
+            if (lc && !mobile) lc.removeAttribute('required');
+        }
         function layoutRecordForms() {
             const mobile = isMobileLayout();
-            orderFields('fuMobileFlow', ['fuDateField', 'fuStartField', 'fuMethodField', 'fuChips', 'fuNextField', 'fuContentField', 'fuMoreToggle'], mobile);
+            if (!mobile) placeWhenInputs(false);
+            orderFields('fuMobileFlow', ['fuWho', 'fuWhenLine', 'fuMethodField', 'fuChips', 'fuTalentRow', 'fuGoodsRow', 'fuPlanRow', 'fuSoldRow', 'fuNextField', 'fuContentLab', 'fuContentField', 'fuMoreToggle'], mobile);
             orderFields('fuMoreBody', ['fuEndTimeField', 'fuEndDateField', 'timelineStepper', 'historyTagsBox', 'historyProgressWrapper'], mobile);
-            orderFields('lcMobileFlow', ['lcDateField', 'lcStartField', 'lcMethodField', 'lcChips', 'lcNextBox', 'lcContent'], mobile);
+            orderFields('lcMobileFlow', ['lcWho', 'lcWhenLine', 'lcMethodField', 'lcChips', 'lcTalentRow', 'lcGoodsRow', 'lcPlanRow', 'lcSoldRow', 'lcNextBox', 'lcContentLab', 'lcContent'], mobile);
             orderFields('lcMoreBody', ['lcNextHelp', 'lcEndTimeField', 'lcEndDateField', 'lcDealRow'], mobile);
+            if (mobile) placeWhenInputs(true);
+            syncNotePlaceholders(mobile);
             ensureNoteChips();
+            bindVisitExtras();
             const fu = document.getElementById('followUpModal');
             const lc = document.getElementById('leadContactsModal');
             if (fu) fu.classList.toggle('m-fields-parked', mobile);
             if (lc) lc.classList.toggle('m-fields-parked', mobile);
         }
-        var NOTE_PURPOSES = ['自我介紹', '保單健診', '需求了解', '商品說明', '售後服務'];
-        var NOTE_RESULTS = ['已約下次', '再想想', '需要資料', '暫緩', '無意願'];
+        var NOTE_PURPOSES = ['開發', '保單健檢', '續保提醒', '理賠', '保服', '新契約照會', '建議書', '送禮', '招募', '關係經營', '財富問卷', '資產總表', '簽約', '要轉介紹', '蒐集資訊', '陪同體檢', '陪同銀行', '公益募款', '其他'];
+        var NOTE_RESULTS = ['簽約', '已提案(方案考慮中)', '議題分享', '撲空/改約', '婉拒', '招募', '拿到轉介紹名單', '報聘', '登錄', '關係增溫', '找到需求', '其他'];
         var fuChipOn = {};
         var lcChipOn = {};
         function noteChipLine(group, label) { return (group === '目的' ? '約訪目的：' : '約訪結果：') + label; }
-        function paintNoteChips(hostId, textareaId, state) {
+        function paintNoteChips(hostId, textareaId) {
             const host = document.getElementById(hostId);
             if (!host || host.getAttribute('data-ready') === '1') return;
             host.setAttribute('data-ready', '1');
-            function row(title, labels, group, res) {
-                return '<div class="m-chip-lab">' + title + '</div><div class="m-chip-row">' + labels.map(function (label) {
-                    return '<button type="button" class="m-chip' + (res ? ' res' : '') + '" data-group="' + group + '" data-label="' + label + '">' + label + '</button>';
+            function row(title, labels, group) {
+                return '<div class="m-chip-lab">' + title + '（可複選' + (group === '結果' ? '，選填' : '') + '）</div><div class="m-check-grid">' + labels.map(function (label) {
+                    return '<label class="m-check"><input type="checkbox" data-group="' + group + '" data-label="' + label + '"> ' + label + '</label>';
                 }).join('') + '</div>';
             }
-            host.innerHTML = row('約訪目的', NOTE_PURPOSES, '目的', false) + row('約訪結果', NOTE_RESULTS, '結果', true);
-            host.addEventListener('click', function (ev) {
-                const btn = ev.target.closest ? ev.target.closest('button.m-chip') : null;
-                if (!btn || !host.contains(btn)) return;
-                toggleNoteChip(textareaId, state, btn.getAttribute('data-group'), btn.getAttribute('data-label'), btn);
-            });
+            host.innerHTML = row('約訪目的', NOTE_PURPOSES, '目的') + row('約訪結果', NOTE_RESULTS, '結果');
         }
         function ensureNoteChips() {
-            paintNoteChips('fuChips', 'historyContent', fuChipOn);
-            paintNoteChips('lcChips', 'lcContent', lcChipOn);
+            paintNoteChips('fuChips', 'historyContent');
+            paintNoteChips('lcChips', 'lcContent');
         }
-        function clearNoteChips(hostId, state) {
-            Object.keys(state).forEach(function (k) { delete state[k]; });
+        function clearNoteChips(hostId) {
             const host = document.getElementById(hostId);
-            if (host) host.querySelectorAll('button.m-chip').forEach(function (b) { b.classList.remove('on'); });
+            if (host) host.querySelectorAll('input[type="checkbox"]').forEach(function (b) { b.checked = false; });
         }
-        function toggleNoteChip(textareaId, state, group, label, btn) {
+        var VISIT_EXTRAS_FU = [['fuTalent', '人才類別'], ['fuGoods', '商品類別'], ['fuPlan', '預計成交商品'], ['fuSold', '實際成交商品']];
+        var VISIT_EXTRAS_LC = [['lcTalent', '人才類別'], ['lcGoods', '商品類別'], ['lcPlan', '預計成交商品'], ['lcSold', '實際成交商品']];
+        function visitNoteParts(content) {
+            const purposes = [], results = [], free = [];
+            const fields = { '人才類別': '', '商品類別': '', '預計成交商品': '', '實際成交商品': '' };
+            String(content || '').replace(/\r\n?/g, '\n').split('\n').forEach(function (raw) {
+                const line = String(raw).trim();
+                const m = /^(約訪目的|約訪結果|人才類別|商品類別|預計成交商品|實際成交商品)：(.*)$/.exec(line);
+                if (!m) { if (line) free.push(raw); return; }
+                if (m[1] === '約訪目的') purposes.push(m[2]);
+                else if (m[1] === '約訪結果') results.push(m[2]);
+                else fields[m[1]] = m[2];
+            });
+            return { purposes: purposes, results: results, fields: fields, free: free.join('\n').trim() };
+        }
+        function fillVisitControls(hostId, textareaId, extras, content) {
+            const note = visitNoteParts(content);
+            const host = document.getElementById(hostId);
+            if (host) host.querySelectorAll('input[type="checkbox"]').forEach(function (b) {
+                const list = b.getAttribute('data-group') === '目的' ? note.purposes : note.results;
+                b.checked = list.indexOf(b.getAttribute('data-label')) >= 0;
+            });
+            (extras || []).forEach(function (pair) {
+                const el = document.getElementById(pair[0]);
+                if (el) el.value = note.fields[pair[1]] || '';
+            });
             const ta = document.getElementById(textareaId);
-            if (!ta || !group || !label) return;
-            const line = noteChipLine(group, label);
-            const key = group + '|' + label;
-            if (state[key]) {
-                const parts = String(ta.value).split('\n');
-                const at = parts.indexOf(line);
-                if (at >= 0) { parts.splice(at, 1); ta.value = parts.join('\n'); }
-                delete state[key];
-                if (btn) btn.classList.remove('on');
-            } else {
-                const cur = String(ta.value);
-                ta.value = cur === '' ? line : (cur.replace(/\n$/, '') + '\n' + line);
-                state[key] = true;
-                if (btn) btn.classList.add('on');
+            if (ta) ta.value = note.free;
+        }
+        function composeVisitContent(textareaId, hostId, extras) {
+            const lines = [];
+            const host = document.getElementById(hostId);
+            if (host) host.querySelectorAll('input[type="checkbox"]:checked').forEach(function (b) {
+                lines.push(noteChipLine(b.getAttribute('data-group'), b.getAttribute('data-label')));
+            });
+            (extras || []).forEach(function (pair) {
+                const el = document.getElementById(pair[0]);
+                const v = el ? String(el.value || '').trim() : '';
+                if (v) lines.push(pair[1] + '：' + v);
+            });
+            const ta = document.getElementById(textareaId);
+            const free = visitNoteParts(ta ? ta.value : '').free.trim();
+            if (free) lines.push(free);
+            return lines.join('\n');
+        }
+        function mobileVisitCardHtml(opts) {
+            const note = visitNoteParts(opts.content);
+            const when = formatVisitWhen(opts.date, opts.time) || (opts.date || '');
+            const agent = String(opts.agent || '').trim() || '我的個人業績';
+            let meta = '<i class="fa-regular fa-user"></i> ' + esc(agent);
+            if (when) meta += '  <i class="fa-regular fa-calendar"></i> ' + esc(when);
+            if (opts.method) meta += '  ' + esc(opts.method);
+            if (note.purposes.length) meta += '、' + esc(note.purposes.join('、'));
+            let html = '<div class="m-rec-card"><div class="m-rec-head"><span class="m-rec-name">' + esc(opts.name || '') + '</span>';
+            note.results.forEach(function (r) { html += '<span class="m-rec-tag">' + esc(r) + '</span>'; });
+            html += (opts.tools || '') + '</div><div class="m-rec-meta">' + meta + '</div>';
+            const pair = [];
+            if (note.fields['商品類別']) pair.push('商品類別：' + note.fields['商品類別']);
+            if (note.fields['預計成交商品']) pair.push('預計成交商品：' + note.fields['預計成交商品']);
+            if (pair.length) html += '<div class="m-rec-line">' + esc(pair.join(' · ')) + '</div>';
+            if (note.fields['實際成交商品']) html += '<div class="m-rec-line">實際成交商品：' + esc(note.fields['實際成交商品']) + '</div>';
+            if (note.fields['人才類別']) html += '<div class="m-rec-line">人才類別：' + esc(note.fields['人才類別']) + '</div>';
+            if (opts.next) html += '<div class="m-rec-next">下次追蹤：' + esc(opts.next) + '</div>';
+            if (note.free) html += '<div class="m-rec-free">' + esc(note.free) + '</div>';
+            html += '</div>';
+            return html;
+        }
+        function formatVisitWhen(date, time) {
+            if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(String(date))) return '';
+            const p = String(date).split('-');
+            let text = p[0] + '/' + p[1] + '/' + p[2];
+            if (time && /^\d{2}:\d{2}/.test(String(time))) {
+                const hh = Number(String(time).slice(0, 2));
+                const mm = String(time).slice(3, 5);
+                const bucket = hh < 6 ? '凌晨' : hh < 12 ? '上午' : hh < 18 ? '下午' : '晚上';
+                text += ' ' + bucket + ' ' + (hh % 12 || 12) + ':' + mm;
             }
+            return text;
+        }
+        function paintVisitWho(id, c) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const agent = (c && String(c.agentName || '').trim()) ? String(c.agentName).trim() : '我的個人業績';
+            el.innerHTML = '<div class="m-pair"><div class="m-field-lab">業務員姓名</div><div class="m-who-val">' + esc(agent) + '</div></div><div class="m-pair"><div class="m-field-lab">客戶姓名</div><div class="m-who-val">' + esc((c && c.name) || '') + '</div></div>';
+        }
+        function refreshVisitWhen(dateId, timeId, textId) {
+            const line = document.getElementById(textId);
+            const dateEl = document.getElementById(dateId);
+            const timeEl = document.getElementById(timeId);
+            if (!line || !dateEl || !timeEl) return;
+            line.textContent = formatVisitWhen(dateEl.value, timeEl.value) || '請選約訪日期';
+        }
+        function clearVisitExtras(ids) {
+            ids.forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+        }
+        function bindTitledLine(inputId, textareaId, title) {
+            const inp = document.getElementById(inputId);
+            if (!inp || inp.getAttribute('data-titled') === '1') return;
+            inp.setAttribute('data-titled', '1');
+            let composing = false;
+            function sync() {
+                if (composing || inp.isComposing) return;
+                const ta = document.getElementById(textareaId);
+                if (!ta) return;
+                const prefix = title + '：';
+                const parts = String(ta.value).split('\n');
+                const at = parts.findIndex(function (p) { return p.indexOf(prefix) === 0; });
+                const val = String(inp.value || '').trim();
+                if (!val) { if (at >= 0) parts.splice(at, 1); }
+                else if (at >= 0) parts[at] = prefix + val;
+                else if (parts.length === 1 && parts[0] === '') parts[0] = prefix + val;
+                else parts.push(prefix + val);
+                ta.value = parts.join('\n');
+            }
+            inp.addEventListener('compositionstart', function () { composing = true; });
+            inp.addEventListener('compositionend', function () { composing = false; sync(); });
+            inp.addEventListener('input', function (ev) {
+                if (composing || ev.isComposing || ev.keyCode === 229) return;
+                sync();
+            });
+            inp.addEventListener('change', function () { if (!composing) sync(); });
+        }
+        function bindVisitExtras() {
+            [['historyDate', 'historyTime', 'fuWhenText'], ['lcDate', 'lcTime', 'lcWhenText']].forEach(function (row) {
+                const dateEl = document.getElementById(row[0]);
+                const timeEl = document.getElementById(row[1]);
+                [dateEl, timeEl].forEach(function (el) {
+                    if (!el || el.getAttribute('data-when') === '1') return;
+                    el.setAttribute('data-when', '1');
+                    el.addEventListener('input', function () { refreshVisitWhen(row[0], row[1], row[2]); });
+                    el.addEventListener('change', function () { refreshVisitWhen(row[0], row[1], row[2]); });
+                });
+            });
         }
         function toggleHistPanel(modalId, className, textId) {
             const m = document.getElementById(modalId);
@@ -3434,7 +3698,7 @@
                 }
 
                 // 扣款提醒：成交保單依「下期扣款日 + 扣款頻率」自動推算下一次扣款日
-                if (c.category === 'WON' && c.deductionDate && c.deductionFrequency && c.deductionFrequency !== '一次性') {
+                if (countsAsWonCustomer(c) && c.deductionDate && c.deductionFrequency && c.deductionFrequency !== '一次性') {
                     const freqMonths = { '每月':1, '每季':3, '半年':6, '每年':12 }[c.deductionFrequency];
                     if (freqMonths) {
                         const today0 = new Date(todayStr + 'T00:00:00');
@@ -3464,7 +3728,7 @@
             }
 
             customers.forEach(function (c) {
-                if (c.category !== 'WON' || !c.dividendDate || !c.dividendFrequency || c.dividendFrequency === '一次性') return;
+                if (!countsAsWonCustomer(c) || !c.dividendDate || !c.dividendFrequency || c.dividendFrequency === '一次性') return;
                 const dFreq = { '每月':1, '每季':3, '半年':6, '每年':12 }[c.dividendFrequency];
                 if (!dFreq) return;
                 const t0 = new Date(todayStr + 'T00:00:00');
@@ -3493,16 +3757,17 @@
             const period = document.getElementById('globalPeriodFilter').value;
             const fAgent = document.getElementById('filterAgent')?.value || 'ALL';
             
-            let total = 0, newCount = 0, wonCount = 0, prem = 0, fyc = 0, comm = 0, potFyc = 0, potComm = 0;
+            let total = 0, newCount = 0, wonCount = 0, prem = 0, fyc = 0, comm = 0, potFyc = 0, potComm = 0, verifyingCount = 0;
             let cntNurture = 0, cntFirst = 0, cntKey = 0;
             
             customers.forEach(c => {
-                // 套用全域業務員過濾
+                // 套用全域業務員過濾（我的個人業績＝負責業務空白，不是拿顯示名稱去對）
                 if (!matchAgentFilter(c, fAgent)) return;
                 
-                if (c.progress === 'LEAD' || c.progress === 'HOLD' || c.progress === 'LOST' || c.category === 'RECRUIT') return; 
+                if (c.progress === 'LEAD' || c.progress === 'HOLD' || c.progress === 'LOST' || c.category === 'RECRUIT') return;
 
                 const p = getPeriod(c); if (period.startsWith('YEAR_') ? !p.startsWith(period.replace('YEAR_','')) : period !== 'ALL' && p !== period) return;
+                if (isVerifyingCustomer(c)) { verifyingCount++; return; }
                 total++;
                 if (c.category === 'NEW') { 
                     newCount++; 
@@ -3513,7 +3778,7 @@
                         potFyc += parseFloat(c.plannedFyc||0); potComm += parseFloat(c.plannedCommission||0); 
                     }
                 }
-                if (c.category === 'WON') { wonCount++; prem += parseFloat(c.premium||0); fyc += parseFloat(c.fyc||0); comm += parseFloat(c.commission||0); }
+                if (countsAsWonCustomer(c)) { wonCount++; prem += parseFloat(c.premium||0); fyc += parseFloat(c.fyc||0); comm += parseFloat(c.commission||0); }
             });
             const fmt = v => Math.round(v).toLocaleString();
             const fmtWan = v => (v / 10000) % 1 === 0 ? (v / 10000) : (v / 10000).toFixed(2);
@@ -3587,7 +3852,11 @@
             if (strip) {
                 strip.innerHTML =
                     '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'WON\'; document.getElementById(\'filterProgress\').value=\'ALL\'; renderApp();"><span>已成交</span><strong>' + wonCount + '</strong></button>' +
-                    '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'NEW\'; document.getElementById(\'filterProgress\').value=\'ALL\'; renderApp();"><span>跟進中</span><strong>' + newCount + '</strong></button>';
+                    '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'NEW\'; document.getElementById(\'filterProgress\').value=\'ALL\'; renderApp();"><span>跟進中</span><strong>' + newCount + '</strong></button>' +
+                    '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'NEW\'; document.getElementById(\'filterProgress\').value=\'NURTURE\'; renderApp();"><span>經營</span><strong>' + cntNurture + '</strong></button>' +
+                    '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'NEW\'; document.getElementById(\'filterProgress\').value=\'FIRST_VISIT\'; renderApp();"><span>初訪</span><strong>' + cntFirst + '</strong></button>' +
+                    '<button type="button" class="m-kpi" onclick="document.getElementById(\'filterCategory\').value=\'NEW\'; document.getElementById(\'filterProgress\').value=\'KEY_VISIT\'; renderApp();"><span>關鍵</span><strong>' + cntKey + '</strong></button>' +
+                    '<button type="button" class="m-kpi"><span>核實中</span><strong>' + verifyingCount + '</strong></button>';
             }
         }
 
@@ -3604,7 +3873,7 @@
                 if (!matchAgentFilter(c, fAgent)) return;
                 if (c.progress === 'LEAD' || c.progress === 'HOLD' || c.progress === 'LOST' || c.category === 'RECRUIT') return; 
                 
-                if (c.category === 'WON' && getPeriod(c).startsWith(year)) { 
+                if (countsAsWonCustomer(c) && getPeriod(c).startsWith(year)) { 
                     yFyc += parseFloat(c.fyc||0); yComm += parseFloat(c.commission||0); 
                 }
                 if (c.category === 'NEW' && c.progress === 'KEY_VISIT') {
@@ -4427,7 +4696,10 @@
             document.getElementById('lcSaveBtn').classList.add('lc-save-new');
             const lcModal = document.getElementById('leadContactsModal');
             if (lcModal) { lcModal.classList.remove('lc-more-open'); lcModal.classList.remove('lc-editing'); lcModal.classList.remove('lc-hist-open'); }
-            clearNoteChips('lcChips', lcChipOn);
+            clearNoteChips('lcChips');
+            clearVisitExtras(['lcTalent', 'lcGoods', 'lcPlan', 'lcSold']);
+            paintVisitWho('lcWho', lcLead());
+            refreshVisitWhen('lcDate', 'lcTime', 'lcWhenText');
             const lcMoreText = document.getElementById('lcMoreToggleText');
             if (lcMoreText) lcMoreText.textContent = '其他 ▾';
             document.getElementById('lcCancelEdit').classList.add('hidden');
@@ -4449,6 +4721,10 @@
             if (!items.length) h += '<p class="text-xs text-slate-400 py-3 text-center border border-dashed border-slate-200 rounded-lg">還沒有聯絡紀錄。上方填好日期與內容後按「新增紀錄」。</p>';
             items.forEach(function (o) {
                 const ct = o.ct, m = atMethodOf(ct), color = AT_METHODS[m] || '#64748B', end = leadValidDate(ct.endDate);
+                if (isMobileLayout()) {
+                    h += mobileVisitCardHtml({ name: c.name, agent: c.agentName, date: o.d, time: atValidTime(ct.time), method: m, content: ct.content, next: leadValidDate(c.nextContactDate), tools: '<button type="button" class="ml-auto text-slate-400" title="編輯" onclick="lcEdit(' + o.i + ')"><i class="fa-regular fa-pen-to-square"></i></button>' });
+                    return;
+                }
                 h += '<div class="lc-item flex items-start gap-2 bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs" style="border-left:4px solid ' + color + '" data-lc-idx="' + o.i + '">' +
                     '<div class="flex-1 min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-mono font-bold text-slate-700">' + esc(o.d || String(ct.date || '(無日期)')) + (function () { const t = atValidTime(ct.time), te = atValidTime(ct.endTime); return t ? ' ' + t + (te && te > t ? '–' + te : '') : ''; })() + (end && end > o.d ? ' ~ ' + esc(end) : '') + '</span>' +
                     '<span class="px-1.5 rounded text-[10px] font-bold ' + (m === '未註明' ? 'bg-slate-100 text-slate-400 border border-dashed border-slate-300' : 'text-white') + '"' + (m === '未註明' ? '' : ' style="background:' + color + '"') + '>' + esc(m) + '</span>' + (multi && o.deal ? '<span class="lc-dealtag px-1.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">' + esc(leadDealLabel(c, o.deal)) + '</span>' : '') + '</div>' +
@@ -4526,7 +4802,7 @@
             const end = document.getElementById('lcEndDate').value;
             const time = atValidTime(document.getElementById('lcTime').value);
             const savedEnd = atEndAfter(time, (document.getElementById('lcEndTime') || {}).value);
-            const content = normHistText(document.getElementById('lcContent').value);
+            const content = normHistText(isMobileLayout() ? composeVisitContent('lcContent', 'lcChips', VISIT_EXTRAS_LC) : document.getElementById('lcContent').value);
             const idxStr = document.getElementById('lcEditIdx').value;
             const deals = leadDeals(c), flat = leadRecFlat(c, true);
             const tgt = idxStr !== '' ? flat.find(function (o) { return o.gi === +idxStr; }) : null;
@@ -4564,12 +4840,18 @@
             document.getElementById('lcDate').value = leadCtDate(ct);
             document.getElementById('lcEndDate').value = leadValidDate(ct.endDate); document.getElementById('lcTime').value = atValidTime(ct.time);
             { const ee = document.getElementById('lcEndTime'); if (ee) ee.value = atValidTime(ct.endTime); }
-            document.getElementById('lcContent').value = ct.content || '';
+            if (isMobileLayout()) fillVisitControls('lcChips', 'lcContent', VISIT_EXTRAS_LC, ct.content || '');
+            else document.getElementById('lcContent').value = ct.content || '';
             { const ds = document.getElementById('lcDeal'); if (ds && o.deal && !document.getElementById('lcDealRow').classList.contains('hidden')) { ds.value = o.deal.id; ds.disabled = true; } }
             document.getElementById('lcFormTitle').textContent = '編輯聯絡紀錄';
             document.getElementById('lcSaveBtn').innerHTML = '<i class="fa-solid fa-check"></i> 儲存修改';
             document.getElementById('lcSaveBtn').classList.remove('lc-save-new');
-            clearNoteChips('lcChips', lcChipOn);
+            if (!isMobileLayout()) {
+            clearNoteChips('lcChips');
+            clearVisitExtras(['lcTalent', 'lcGoods', 'lcPlan', 'lcSold']);
+            }
+            paintVisitWho('lcWho', c);
+            refreshVisitWhen('lcDate', 'lcTime', 'lcWhenText');
             const lcOpenMore = !!((document.getElementById('lcEndTime') || {}).value || (document.getElementById('lcEndDate') || {}).value);
             const lcModal = document.getElementById('leadContactsModal');
             if (lcModal) { lcModal.classList.toggle('lc-more-open', lcOpenMore); lcModal.classList.add('lc-editing'); }
@@ -4714,9 +4996,11 @@
             const pipelineMobileCard = (c) => {
                 const fycWan = (() => { const v = Number(c.category==='WON'?c.fyc:c.plannedFyc||0)/10000; return v%1===0 ? v : v.toFixed(2); })();
                 const comm = Number(c.category==='WON'?c.commission:c.plannedCommission||0).toLocaleString();
-                const stage = c.category==='WON'
+                const stage = isVerifyingCustomer(c)
+                    ? `<span class="bg-amber-50 text-amber-800 px-2 py-1 rounded text-xs font-bold border border-amber-200 w-max">核實中</span>`
+                    : (c.category==='WON'
                     ? `<span class="bg-emerald-50 text-emerald-700 px-2 py-1 rounded text-xs font-bold border border-emerald-200 w-max">已成交</span>`
-                    : `<span class="bg-slate-100 px-2 py-1 rounded text-xs font-bold border border-slate-200 text-slate-600 w-max">${stageConfig[c.progress]?.label || ''}</span>`;
+                    : `<span class="bg-slate-100 px-2 py-1 rounded text-xs font-bold border border-slate-200 text-slate-600 w-max">${stageConfig[c.progress]?.label || ''}</span>`);
                 const product = c.category==='WON'
                     ? `<span class="font-bold text-slate-700">${esc(c.policyName)}</span><span class="text-slate-400">${esc(c.productType || '')}</span>`
                     : `<span>${esc(c.plannedPolicyName || c.notes || '-')}</span>`;
@@ -4922,7 +5206,7 @@
                                             <span onclick="copyToClipboard('${c.phone}', '電話')" class="text-xs font-medium text-slate-500 hover:text-blue-600 cursor-pointer flex items-center gap-1 w-max" title="點擊複製電話"><i class="fa-solid fa-copy text-[10px] text-slate-300"></i> ${esc(c.phone || '-')}</span>
                                         </td>
                                         <td class="p-3">
-                                            ${c.category==='WON' ? `<span class="bg-emerald-50 text-emerald-700 px-2 py-1 rounded text-xs font-bold border border-emerald-200">已成交</span>` : `<span class="bg-slate-100 px-2 py-1 rounded text-xs font-bold border border-slate-200 text-slate-600">${stageConfig[c.progress]?.label || ''}</span>`}
+                                            ${isVerifyingCustomer(c) ? `<span class="bg-amber-50 text-amber-800 px-2 py-1 rounded text-xs font-bold border border-amber-200">核實中</span>` : (c.category==='WON' ? `<span class="bg-emerald-50 text-emerald-700 px-2 py-1 rounded text-xs font-bold border border-emerald-200">已成交</span>` : `<span class="bg-slate-100 px-2 py-1 rounded text-xs font-bold border border-slate-200 text-slate-600">${stageConfig[c.progress]?.label || ''}</span>`)}
                                         </td>
                                         <td class="p-3 text-xs">
                                             ${c.category==='WON' ? `<p class="font-bold text-slate-700">${esc(c.policyName)}</p><p class="text-slate-400">${c.productType}</p>` : `<p class="text-slate-500 max-w-[150px] truncate">${esc(c.plannedPolicyName || c.notes || '-')}</p>`}
@@ -5125,6 +5409,7 @@
                 nc.rankRate = document.getElementById('addRankRate').value; nc.commission = document.getElementById('addCommission').value.replace(/,/g, '');
                 nc.deductionDate = document.getElementById('addDeductionDate').value; nc.deductionFrequency = document.getElementById('addDeductionFrequency').value; nc.dividendDate = (document.getElementById('addDividendDate')||{}).value || ''; nc.dividendFrequency = (document.getElementById('addDividendFrequency')||{}).value || '';
                 nc.dealDate = document.getElementById('addDealDate').value; nc.submitDate = document.getElementById('addSubmitDate').value;
+                { const verr = applyVerifyChoice(nc, (document.getElementById('addVerifyStatus')||{}).value || '', (document.getElementById('addVerifiedDate')||{}).value || ''); if (verr) return showToast(verr, 'error'); }
                 const wonH = aqStamp({ id:'h-'+Date.now(), date:cDate, content:`直接建檔成交(${nc.productType} - ${nc.policyName})`, progress:'WON' });
                 nc.history.push(wonH);
             }
@@ -5186,6 +5471,7 @@
                 if (document.getElementById('editDividendFrequency')) document.getElementById('editDividendFrequency').value = c.dividendFrequency || '';
                 document.getElementById('editDealDate').value = c.dealDate || '';
                 document.getElementById('editSubmitDate').value = c.submitDate || '';
+                fillVerifyChoice('edit', c);
             }
             document.getElementById('editPhone').value = c.phone||''; document.getElementById('editCompany').value = c.company||''; document.getElementById('editNotes').value = c.notes||'';
 
@@ -5258,6 +5544,9 @@
             if(!name) { switchTab('edit', 'basic'); return showToast('請填寫客戶姓名', 'error'); }
 
             const cat = document.getElementById('editCategory').value;
+            if (cat === 'WON' && (document.getElementById('editVerifyStatus')||{}).value === 'verified' && !(document.getElementById('editVerifiedDate')||{}).value) {
+                switchTab('edit', 'won'); return showToast('請填核實日', 'error');
+            }
             const wasLead = c.progress === 'LEAD';
             
             let realCat = cat;
@@ -5298,6 +5587,7 @@
                     c.csSupervisor = ''; c.plannedPolicyName = ''; c.plannedInsuranceCompany = ''; c.plannedProductType = ''; c.plannedPremium = ''; c.plannedCommissionRate = ''; c.plannedFyc = ''; c.plannedRankRate = ''; c.plannedCommission = ''; c.plannedOutline = '';
                 }
                 c.policyName = ""; c.insuranceCompany = ""; c.productType = ""; c.premium = 0; c.fyc = 0; c.commissionRate = 0; c.rankRate = ""; c.commission = 0; c.deductionDate = ""; c.deductionFrequency = ""; c.dividendDate = ""; c.dividendFrequency = ""; c.dealDate = ""; c.submitDate = "";
+                delete c.verifyStatus; delete c.verifiedDate;
             } else if (cat === 'WON') {
                 c.policyName = document.getElementById('editPolicyName').value; c.insuranceCompany = document.getElementById('editInsuranceCompany').value; c.productType = document.getElementById('editProductType').value;
                 c.premium = document.getElementById('editPremium').value.replace(/,/g, ''); 
@@ -5306,11 +5596,14 @@
                 c.commission = document.getElementById('editCommission').value.replace(/,/g, '');
                 c.deductionDate = document.getElementById('editDeductionDate').value; c.deductionFrequency = document.getElementById('editDeductionFrequency').value; c.dividendDate = (document.getElementById('editDividendDate')||{}).value || ''; c.dividendFrequency = (document.getElementById('editDividendFrequency')||{}).value || '';
                 c.dealDate = document.getElementById('editDealDate').value; c.submitDate = document.getElementById('editSubmitDate').value;
+                { const verr = applyVerifyChoice(c, (document.getElementById('editVerifyStatus')||{}).value || '', (document.getElementById('editVerifiedDate')||{}).value || ''); if (verr) return showToast(verr, 'error'); }
                 c.csSupervisor = ''; c.plannedPolicyName = ''; c.plannedInsuranceCompany = ''; c.plannedProductType = ''; c.plannedPremium = ''; c.plannedCommissionRate = ''; c.plannedFyc = ''; c.plannedRankRate = ''; c.plannedCommission = ''; c.plannedOutline = '';
             } else if (cat === 'LEAD' || cat === 'HOLD' || cat === 'LOST') {
                 c.csSupervisor = ''; c.plannedPolicyName = ''; c.plannedInsuranceCompany = ''; c.plannedProductType = ''; c.plannedPremium = ''; c.plannedCommissionRate = ''; c.plannedFyc = ''; c.plannedRankRate = ''; c.plannedCommission = ''; c.plannedOutline = '';
                 c.policyName = ""; c.insuranceCompany = ""; c.productType = ""; c.premium = 0; c.fyc = 0; c.commissionRate = 0; c.rankRate = ""; c.commission = 0; c.deductionDate = ""; c.deductionFrequency = ""; c.dividendDate = ""; c.dividendFrequency = ""; c.dealDate = ""; c.submitDate = "";
+                delete c.verifyStatus; delete c.verifiedDate;
             }
+            if (cat === 'RECRUIT') { delete c.verifyStatus; delete c.verifiedDate; }
             
             c.phone = document.getElementById('editPhone').value; c.company = document.getElementById('editCompany').value; c.notes = document.getElementById('editNotes').value;
             c.links = tempLinks.map(function (l) { return { name: l.name, url: l.url }; });
@@ -5383,13 +5676,16 @@
         }
 
         function handleQuickWon(e) {
-            e.preventDefault(); const c = customers.find(x => x.id === document.getElementById('quickWonId').value);
+            e.preventDefault();
+            if ((document.getElementById('quickWonVerifyStatus')||{}).value === 'verified' && !(document.getElementById('quickWonVerifiedDate')||{}).value) return showToast('請填核實日', 'error');
+            const c = customers.find(x => x.id === document.getElementById('quickWonId').value);
             c.category = 'WON'; c.progress = ''; nxtSet(c, ''); 
             c.policyName = document.getElementById('quickWonPolicyName').value; c.insuranceCompany = document.getElementById('quickWonInsuranceCompany').value; c.productType = document.getElementById('quickWonProductType').value;
             c.premium = document.getElementById('quickWonPremium').value.replace(/,/g, ''); c.fyc = document.getElementById('quickWonFyc').value.replace(/,/g, '');
             c.commissionRate = document.getElementById('quickWonCommissionRate').value; c.rankRate = document.getElementById('quickWonRankRate').value; c.commission = document.getElementById('quickWonCommission').value.replace(/,/g, '');
             c.deductionDate = (document.getElementById('quickWonDeductionDate')||{}).value || ''; c.deductionFrequency = (document.getElementById('quickWonDeductionFrequency')||{}).value || ''; c.dividendDate = (document.getElementById('quickWonDividendDate')||{}).value || ''; c.dividendFrequency = (document.getElementById('quickWonDividendFrequency')||{}).value || '';
             c.dealDate = document.getElementById('quickWonDealDate').value; c.submitDate = document.getElementById('quickWonSubmitDate').value;
+            { const verr = applyVerifyChoice(c, (document.getElementById('quickWonVerifyStatus')||{}).value || '', (document.getElementById('quickWonVerifiedDate')||{}).value || ''); if (verr) return showToast(verr, 'error'); }
             c.csSupervisor = ''; c.plannedPolicyName = ''; c.plannedInsuranceCompany = ''; c.plannedProductType = ''; c.plannedPremium = ''; c.plannedCommissionRate = ''; c.plannedFyc = ''; c.plannedRankRate = ''; c.plannedCommission = ''; c.plannedOutline = '';
             c.history = c.history || [];
             const h = aqStamp({ id:'h-'+Date.now(), date:aqTwDate(), content:`成交(${c.productType} - ${c.policyName})`, progress:'WON' });
@@ -5403,7 +5699,7 @@
         // 階段預設：有任何一單已成交(WON)→ 01 已結果的樹；全部都是流失(LOST)→ 04 樹種；其他（跟進中／待定）→ 02 茁長的樹。
         function leadNewLeadId() { return 'cust-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7); }
         function leadAcreStageForDeals(ds) {
-            if (ds.some(function (C) { return C.category === 'WON'; })) return 'FRUIT';
+            if (ds.some(function (C) { return countsAsWonCustomer(C); })) return 'FRUIT';
             return ds.every(function (C) { return C.progress === 'LOST'; }) ? 'SEED' : 'GROW';
         }
         function leadAcreStageForCore(C) { return leadAcreStageForDeals([C]); }
@@ -5592,6 +5888,7 @@
             delete C.leadId;
         }
         function leadDealStatus(C) {
+            if (isVerifyingCustomer(C)) return '核實中';
             if (C.category === 'WON') return '已成交';
             const m = { HOLD: '待定', LOST: '流失', NURTURE: '經營', FIRST_VISIT: '初訪', KEY_VISIT: '關鍵訪', CONTACT: '接觸' };
             return m[C.progress] || C.progress || '跟進中';
@@ -6646,7 +6943,12 @@
             { const ht = document.getElementById('historyTime'); if (ht && !ht.value && isMobileLayout()) ht.value = nowHm(); }
             document.getElementById('followUpModal').classList.remove('fu-more-open');
             document.getElementById('followUpModal').classList.remove('fu-hist-open');
-            clearNoteChips('fuChips', fuChipOn);
+            document.getElementById('followUpModal').classList.remove('fu-editing');
+            histFormEdit = null;
+            clearNoteChips('fuChips');
+            clearVisitExtras(['fuTalent', 'fuGoods', 'fuPlan', 'fuSold']);
+            paintVisitWho('fuWho', c);
+            refreshVisitWhen('historyDate', 'historyTime', 'fuWhenText');
             { const tx = document.getElementById('fuMoreToggleText'); if (tx) tx.textContent = '其他 ▾'; }
             { const hx = document.getElementById('fuHistToggleText'); if (hx) hx.textContent = '過去紀錄 ▾'; }
             document.getElementById('historyNextContact').value = c.nextContactDate || ''; 
@@ -6711,6 +7013,7 @@
         // 開始編輯時記住該筆的 id，存檔用 id 找回同一筆（沒有 id 才退回當時的陣列位置）。
         // 存檔仍走 recordState（整包＋雲端版本號），跟新增紀錄同一條路。
         let histEdit = null;
+        let histFormEdit = null;
         function histProgLabel(p) {
             if (p === 'WON') return '成交';
             if (p === 'HOLD') return '待定';
@@ -6749,11 +7052,13 @@
                     (h.by ? ' <span class="ml-1 text-slate-400 font-normal">紀錄人 ' + esc(h.by) + '</span>' : '') + '</p>';
                 const dot = '<span class="absolute -left-[31px] top-1 flex h-4 w-4 rounded-full bg-slate-200 ring-4 ring-white"><span class="h-2 w-2 m-auto rounded-full bg-[#1E2E3D]"></span></span>';
                 const editBtn = '<button type="button" class="hist-edit-btn flex-shrink-0 px-2.5 py-1 bg-white border border-slate-200 text-slate-600 hover:text-[#1E2E3D] hover:border-[#1E2E3D] rounded-lg text-[11px] font-bold" onclick="histStartEdit(' + i + ')"><i class="fa-regular fa-pen-to-square"></i> 編輯</button>';
-                const body = editing
+                const body = isMobileLayout()
+                    ? mobileVisitCardHtml({ name: c.name, agent: c.agentName, date: h.date, time: time, method: h.method, content: h.content, next: c.nextContactDate, tools: '<span class="ml-auto">' + editBtn + '</span>' })
+                    : (editing
                     ? head + '<textarea id="histEditText" rows="4" class="hist-text w-full mt-2 px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D] bg-white" placeholder="紀錄內容…（按 Enter 換行）" onkeydown="histEditKey(event)">' + esc(h.content || '') + '</textarea>' +
                         '<p class="text-[11px] text-slate-400 mt-1">只改這一筆的文字。日期、紀錄人與其他欄位維持原樣。按 Enter 換行。</p>' +
                         '<div class="flex justify-end gap-2 mt-2"><button type="button" id="histCancelBtn" onclick="histCancelEdit()" class="px-3 py-1.5 bg-white border border-slate-200 text-slate-600 rounded-lg text-xs font-bold">取消</button><button type="button" id="histSaveBtn" onclick="histSaveEdit()" class="px-3 py-1.5 bg-[#1E2E3D] hover:bg-[#2C3E50] text-white rounded-lg text-xs font-bold">儲存</button></div>'
-                    : '<div class="flex items-start justify-between gap-2 mb-1">' + head + editBtn + '</div><p class="hist-text text-xs text-slate-600">' + esc(h.content || '') + '</p>';
+                    : '<div class="flex items-start justify-between gap-2 mb-1">' + head + editBtn + '</div><p class="hist-text text-xs text-slate-600">' + esc(h.content || '') + '</p>');
                 return '<div class="relative" data-hist-idx="' + i + '">' + dot + '<div class="bg-slate-50 rounded-xl p-3 border border-slate-200">' + body + '</div></div>';
             }).join('');
         }
@@ -6761,6 +7066,23 @@
             const cid = (document.getElementById('historyCustomerId') || {}).value || '';
             const c = customers.find(function (x) { return x.id === cid; });
             const h = c && Array.isArray(c.history) ? c.history[idx] : null;
+            if (isMobileLayout() && h) {
+                histEdit = null;
+                histFormEdit = { cid: cid, idx: idx, id: h.id ? String(h.id) : '' };
+                document.getElementById('historyDate').value = String(h.date || '').substring(0, 10);
+                document.getElementById('historyTime').value = atValidTime(h.time);
+                const method = document.getElementById('historyMethod');
+                if (method && h.method) method.value = h.method;
+                document.getElementById('historyNextContact').value = c.nextContactDate || '';
+                fillVisitControls('fuChips', 'historyContent', VISIT_EXTRAS_FU, h.content || '');
+                refreshVisitWhen('historyDate', 'historyTime', 'fuWhenText');
+                const modal = document.getElementById('followUpModal');
+                if (modal) modal.classList.add('fu-editing');
+                const form = document.getElementById('addHistoryForm');
+                if (form) form.scrollIntoView({ block: 'start' });
+                return;
+            }
+            histFormEdit = null;
             histEdit = { cid: cid, idx: idx, id: h && h.id ? String(h.id) : '' };
             renderFollowUpTimeline();
             const ta = document.getElementById('histEditText');
@@ -6799,7 +7121,28 @@
         function handleAddHistory(e) {
             e.preventDefault(); const c = customers.find(x => x.id === document.getElementById('historyCustomerId').value);
             const pSel = document.getElementById('historyProgress').value;
-            const h = aqStamp({ id: 'h-'+Date.now(), date: document.getElementById('historyDate').value, content: normHistText(document.getElementById('historyContent').value), progress: pSel==='KEEP'?c.progress:pSel });
+            const rawContent = isMobileLayout() ? composeVisitContent('historyContent', 'fuChips', VISIT_EXTRAS_FU) : document.getElementById('historyContent').value;
+            const content = normHistText(rawContent);
+            if (isMobileLayout() && !content) return showToast('請填約訪內容，或勾選目的', 'error');
+            if (histFormEdit && histFormEdit.cid === c.id && isMobileLayout()) {
+                const list = Array.isArray(c.history) ? c.history : [];
+                let row = histFormEdit.id ? list.find(function (x) { return x && String(x.id) === histFormEdit.id; }) : list[histFormEdit.idx];
+                if (!row) { histFormEdit = null; return showToast('這筆紀錄已被刪除或移動，請重新整理', 'info'); }
+                row.date = document.getElementById('historyDate').value;
+                row.content = content;
+                const mEl = document.getElementById('historyMethod');
+                if (mEl && mEl.value) row.method = mEl.value;
+                const tEl = document.getElementById('historyTime');
+                const tm = tEl && atValidTime(tEl.value);
+                if (tm) row.time = tm; else delete row.time;
+                nxtSet(c, document.getElementById('historyNextContact').value);
+                histFormEdit = null;
+                const modal = document.getElementById('followUpModal');
+                if (modal) modal.classList.remove('fu-editing');
+                recordState(); renderApp(); closeModal('followUpModal'); showToast('紀錄已更新');
+                return;
+            }
+            const h = aqStamp({ id: 'h-'+Date.now(), date: document.getElementById('historyDate').value, content: content, progress: pSel==='KEEP'?c.progress:pSel });
             { // 選填新欄位（加法式）：聯絡方式 method、結束日期 endDate（需晚於起日才記錄）
                 const mEl = document.getElementById('historyMethod'), eEl = document.getElementById('historyEndDate');
                 if (mEl && mEl.value) h.method = mEl.value;

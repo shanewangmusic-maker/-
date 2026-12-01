@@ -372,9 +372,24 @@
     }
     return '';
   }
+  function isVerifying(c) {
+    return !!(c && c.verifyStatus === 'pending');
+  }
+  function countsAsWon(c) {
+    if (!c || c.category !== 'WON') return false;
+    if (c.progress === 'LEAD' || c.progress === 'HOLD' || c.progress === 'LOST' || c.category === 'RECRUIT') return false;
+    if (isVerifying(c)) return false;
+    return true;
+  }
+  function verifiedDay(c) {
+    if (!countsAsWon(c)) return '';
+    return firstFilled(c, ['verifiedDate']);
+  }
   function periodOf(c) {
     if (!c || typeof c !== 'object') return 'Unknown';
     if (c.category === 'WON') {
+      const verified = verifiedDay(c);
+      if (verified) return verified.slice(0, 7);
       const sub = firstFilled(c, ['submitDate', '送件日', '送件日期']);
       if (sub) return sub.slice(0, 7);
       const deal = firstFilled(c, ['dealDate', '成交日', '成交日期']);
@@ -387,7 +402,8 @@
   }
   function perfDay(c) {
     if (c && c.category === 'WON') {
-      return firstFilled(c, ['submitDate', '送件日', '送件日期'])
+      return verifiedDay(c)
+        || firstFilled(c, ['submitDate', '送件日', '送件日期'])
         || firstFilled(c, ['dealDate', '成交日', '成交日期'])
         || wonHistDay(c)
         || dayOf(c.createdAt)
@@ -396,9 +412,7 @@
     return dayOf(c && c.createdAt) || '9999-99-99';
   }
   function salesWon(c) {
-    if (!c || c.category !== 'WON') return false;
-    if (c.progress === 'LEAD' || c.progress === 'HOLD' || c.progress === 'LOST' || c.category === 'RECRUIT') return false;
-    return true;
+    return countsAsWon(c);
   }
   function personKey(c, list) {
     const id = String((c && c.id) || '');
@@ -759,6 +773,8 @@
     locateRow: locateRow,
     guardSave: guardSave,
     periodOf: periodOf,
+    isVerifying: isVerifying,
+    countsAsWon: countsAsWon,
     wonRollup: wonRollup,
     wonMonths: wonMonths,
     memberAgentName: memberAgentName,
