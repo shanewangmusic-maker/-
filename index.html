@@ -165,10 +165,21 @@
             #followUpScroll { gap: 12px; }
             #addHistoryForm .grid, #lcFormBox .grid, #historyKeyVisitFields .grid { grid-template-columns: 1fr !important; }
             #addHistoryForm .grid > *, #lcFormBox .grid > *, #historyKeyVisitFields .grid > * { grid-column: 1 / -1 !important; }
-            #followUpModal:not(.fu-more-open) .fu-more { display: none !important; }
-            #fuMoreToggle {
+            #followUpModal:not(.fu-more-open) .fu-more,
+            #followUpModal:not(.fu-more-open) #fuMoreBody,
+            #leadContactsModal:not(.lc-more-open) #lcMoreBody { display: none !important; }
+            #fuMobileFlow, #fuMoreBody, #lcMobileFlow, #lcMoreBody {
+                display: flex !important; flex-direction: column; gap: 10px;
+            }
+            #followUpModal.m-fields-parked #fuGridDates,
+            #followUpModal.m-fields-parked #fuGridTimes,
+            #leadContactsModal.m-fields-parked #lcFieldGrid,
+            #leadContactsModal.m-fields-parked #lcFormTitle { display: none !important; }
+            #historyContent, #lcContent { min-height: 9.5rem; }
+            #followUpCustomerName, #lcName { font-size: 16px !important; color: #fff !important; }
+            #fuMoreToggle, #lcMoreToggle {
                 display: flex !important; align-items: center; justify-content: space-between;
-                width: 100%; min-height: 40px; margin-bottom: 10px; padding: 8px 12px;
+                width: 100%; min-height: 40px; margin: 0; padding: 8px 12px;
                 border: 1px solid #e2e8f0; border-radius: 10px; background: #fff;
                 color: #1E2E3D; font-size: 14px; font-weight: 700;
             }
@@ -903,7 +914,7 @@
                 </div>
                 
                 <div id="followUpScroll" class="p-6 overflow-y-auto flex-1 space-y-6">
-                    <button type="button" id="fuMoreToggle" class="m-only" hidden onclick="toggleFuMore()" aria-expanded="false"><span id="fuMoreToggleText">其他調整 ▾</span></button>
+                    <button type="button" id="fuMoreToggle" class="m-only" hidden onclick="toggleFuMore()" aria-expanded="false"><span id="fuMoreToggleText">其他 ▾</span></button>
                     <div class="mb-2 relative fu-more" id="timelineStepper"></div>
                     <div id="historyTagsBox" class="fu-more bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
                         <label class="block text-xs font-bold text-slate-600 flex items-center gap-1">
@@ -916,8 +927,10 @@
                         <h4 class="text-sm font-bold font-editorial text-slate-700 mb-3 flex items-center gap-1"><i class="fa-solid fa-pen-nib text-[#1E2E3D]"></i> 新增跟進備註</h4>
                         <form id="addHistoryForm" onsubmit="handleAddHistory(event)" class="space-y-3">
                             <input type="hidden" id="historyCustomerId">
-                            <div class="grid grid-cols-3 gap-3">
-                                <div class="col-span-3 sm:col-span-1">
+                            <div id="fuMobileFlow" class="m-only" hidden></div>
+                            <div id="fuMoreBody" class="m-only" hidden></div>
+                            <div id="fuGridDates" class="grid grid-cols-3 gap-3">
+                                <div id="fuDateField" class="col-span-3 sm:col-span-1">
                                     <label class="block text-xs font-bold text-slate-500 mb-1">今日日期</label>
                                     <input type="date" id="historyDate" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none">
                                 </div>
@@ -927,26 +940,26 @@
                                         <!-- JS 動態生成選項 -->
                                     </select>
                                 </div>
-                                <div class="col-span-3 sm:col-span-1">
+                                <div id="fuNextField" class="col-span-3 sm:col-span-1">
                                     <label class="block text-xs font-bold text-slate-500 mb-1"><i class="fa-solid fa-bell text-[#D4AF37]"></i> 下次跟進日</label>
                                     <input type="date" id="historyNextContact" class="w-full px-3 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none">
                                 </div>
                             </div>
                             
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                                <div>
+                            <div id="fuGridTimes" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div id="fuStartField">
                                     <label class="block text-xs font-bold text-slate-500 mb-1"><i class="fa-regular fa-clock text-[#D4AF37]"></i> 開始時間 <span class="font-normal text-slate-400">(選填)</span></label>
                                     <input type="time" id="historyTime" class="w-full px-3 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none">
                                 </div>
-                                <div>
+                                <div id="fuEndTimeField" class="fu-more">
                                     <label class="block text-xs font-bold text-slate-500 mb-1">結束時間 <span class="font-normal text-slate-400">(選填)</span></label>
                                     <input type="time" id="historyEndTime" class="w-full px-3 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none">
                                 </div>
-                                <div>
+                                <div id="fuMethodField">
                                     <label class="block text-xs font-bold text-slate-500 mb-1"><i class="fa-solid fa-comments text-[#D4AF37]"></i> 聯絡方式</label>
                                     <select id="historyMethod" class="w-full px-3 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none font-bold text-[#1E2E3D]"><option value="Line" selected>Line</option><option value="電話">電話</option><option value="面談">面談</option><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option><option value="其他">其他</option></select>
                                 </div>
-                                <div class="col-span-2 sm:col-span-1">
+                                <div id="fuEndDateField" class="col-span-2 sm:col-span-1 fu-more">
                                     <label class="block text-xs font-bold text-slate-500 mb-1"><i class="fa-regular fa-calendar-plus text-[#D4AF37]"></i> 結束日期 <span class="font-normal text-slate-400">(選填，跨多日才填)</span></label>
                                     <input type="date" id="historyEndDate" class="w-full px-3 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none">
                                 </div>
@@ -969,7 +982,7 @@
                                 </div>
                             </div>
                             
-                            <div><textarea autocomplete="off" id="historyContent" required rows="4" placeholder="紀錄內容…（按 Enter 換行）" onkeydown="if(event.key==='Enter')event.stopPropagation();" class="hist-text w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none bg-white"></textarea></div>
+                            <div id="fuContentField"><textarea autocomplete="off" id="historyContent" required rows="4" placeholder="紀錄內容…（按 Enter 換行）" onkeydown="if(event.key==='Enter')event.stopPropagation();" class="hist-text w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none bg-white"></textarea></div>
                             
                             <div id="historySubmitHome" class="flex justify-end pt-4"><button type="submit" id="historySubmitBtn" form="addHistoryForm" class="px-5 py-2 bg-[#1E2E3D] hover:bg-[#2C3E50] text-white rounded-lg text-sm font-bold shadow-sm">送出紀錄</button></div>
                         </form>
@@ -1058,7 +1071,7 @@
                 </div>
                 <div id="lcScroll" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
                     <input type="hidden" id="lcLeadId"><input type="hidden" id="lcEditIdx" value="">
-                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3">
+                    <div id="lcNextBox" class="bg-rose-50/60 border border-rose-200 rounded-xl p-3">
                         <label class="block text-xs font-bold text-rose-700 mb-1"><i class="fa-regular fa-bell"></i> 下次聯絡日 <span class="font-normal text-slate-400">(留白＝不排；會以「下次聯絡」標籤顯示在週行程)</span></label>
                         <div class="flex flex-wrap items-center gap-1.5">
                             <input type="date" id="lcNext" onchange="lcSetNext(this.value)" class="px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D] bg-white">
@@ -1069,14 +1082,17 @@
                         </div>
                     </div>
                     <div class="border border-slate-200 rounded-xl p-3 space-y-2.5" id="lcFormBox">
+                        <div id="lcMobileFlow" class="m-only" hidden></div>
+                        <button type="button" id="lcMoreToggle" class="m-only" hidden onclick="toggleLcMore()" aria-expanded="false"><span id="lcMoreToggleText">其他 ▾</span></button>
+                        <div id="lcMoreBody" class="m-only" hidden></div>
                         <p class="text-xs font-bold text-slate-600" id="lcFormTitle">新增聯絡紀錄</p>
                         <div id="lcDealRow" class="hidden flex items-center gap-2 bg-emerald-50/60 border border-emerald-200 rounded-lg px-2.5 py-1.5"><label for="lcDeal" class="text-[11px] font-bold text-emerald-700 flex-shrink-0"><i class="fa-solid fa-link"></i> 記到哪一單</label><select id="lcDeal" class="flex-1 min-w-0 px-2 py-1 border border-slate-200 bg-white rounded-lg text-xs font-bold text-[#1E2E3D] outline-none"></select></div>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                            <div><label class="block text-[11px] font-bold text-slate-500 mb-1">日期 <span class="text-rose-500">*</span></label><input type="date" id="lcDate" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
-                            <div><label class="block text-[11px] font-bold text-slate-500 mb-1">聯絡方式</label><select id="lcMethod" class="w-full px-2.5 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none font-bold text-[#1E2E3D]"><option value="Line" selected>Line</option><option value="電話">電話</option><option value="面談">面談</option><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option><option value="其他">其他</option></select></div>
-                            <div><label class="block text-[11px] font-bold text-slate-500 mb-1">開始時間 <span class="font-normal text-slate-400">(選填)</span></label><input type="time" id="lcTime" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
-                            <div><label class="block text-[11px] font-bold text-slate-500 mb-1">結束時間 <span class="font-normal text-slate-400">(選填)</span></label><input type="time" id="lcEndTime" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
-                            <div class="col-span-2 sm:col-span-1"><label class="block text-[11px] font-bold text-slate-500 mb-1">結束日期 <span class="font-normal text-slate-400">(跨日才填)</span></label><input type="date" id="lcEndDate" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
+                        <div id="lcFieldGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <div id="lcDateField"><label class="block text-[11px] font-bold text-slate-500 mb-1">日期 <span class="text-rose-500">*</span></label><input type="date" id="lcDate" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
+                            <div id="lcMethodField"><label class="block text-[11px] font-bold text-slate-500 mb-1">聯絡方式</label><select id="lcMethod" class="w-full px-2.5 py-2 border border-slate-200 bg-white rounded-lg text-sm outline-none font-bold text-[#1E2E3D]"><option value="Line" selected>Line</option><option value="電話">電話</option><option value="面談">面談</option><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option><option value="其他">其他</option></select></div>
+                            <div id="lcStartField"><label class="block text-[11px] font-bold text-slate-500 mb-1">開始時間 <span class="font-normal text-slate-400">(選填)</span></label><input type="time" id="lcTime" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
+                            <div id="lcEndTimeField"><label class="block text-[11px] font-bold text-slate-500 mb-1">結束時間 <span class="font-normal text-slate-400">(選填)</span></label><input type="time" id="lcEndTime" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
+                            <div id="lcEndDateField" class="col-span-2 sm:col-span-1"><label class="block text-[11px] font-bold text-slate-500 mb-1">結束日期 <span class="font-normal text-slate-400">(跨日才填)</span></label><input type="date" id="lcEndDate" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></div>
                         </div>
                         <textarea autocomplete="off" id="lcContent" rows="4" placeholder="聯絡內容…（按 Enter 換行）" onkeydown="if(event.key==='Enter')event.stopPropagation();" class="hist-text w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#1E2E3D]"></textarea>
                         <div id="lcSaveRow" class="flex justify-end gap-2">
@@ -2910,6 +2926,54 @@
             const mobile = isMobileLayout();
             placeBar('historySubmitHome', 'followUpActionSlot', mobile, false);
             placeBar('lcSaveRow', 'lcFooter', mobile, true);
+            layoutRecordForms();
+        }
+        function bindFieldAnchor(el) {
+            if (!el || el._fieldAnchor) return;
+            const anchor = document.createComment('keep-' + (el.id || 'field'));
+            if (el.parentNode) el.parentNode.insertBefore(anchor, el.nextSibling);
+            el._fieldAnchor = anchor;
+        }
+        function parkField(id, slot, mobile) {
+            const el = document.getElementById(id);
+            if (!el || !slot) return;
+            bindFieldAnchor(el);
+            if (mobile) {
+                if (el.parentElement !== slot) slot.appendChild(el);
+            } else if (el._fieldAnchor && el.nextSibling !== el._fieldAnchor && el._fieldAnchor.parentNode) {
+                el._fieldAnchor.parentNode.insertBefore(el, el._fieldAnchor);
+            }
+        }
+        function orderFields(slotId, ids, mobile) {
+            const slot = document.getElementById(slotId);
+            if (!slot) return;
+            ids.forEach(function (id) { parkField(id, slot, mobile); });
+            if (!mobile) return;
+            ids.forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el) slot.appendChild(el);
+            });
+        }
+        function layoutRecordForms() {
+            const mobile = isMobileLayout();
+            orderFields('fuMobileFlow', ['fuDateField', 'fuStartField', 'fuMethodField', 'fuContentField', 'fuNextField', 'fuMoreToggle'], mobile);
+            orderFields('fuMoreBody', ['fuEndTimeField', 'fuEndDateField', 'timelineStepper', 'historyTagsBox', 'historyProgressWrapper'], mobile);
+            orderFields('lcMobileFlow', ['lcDateField', 'lcStartField', 'lcMethodField', 'lcContent', 'lcNextBox'], mobile);
+            orderFields('lcMoreBody', ['lcEndTimeField', 'lcEndDateField', 'lcDealRow'], mobile);
+            const fu = document.getElementById('followUpModal');
+            const lc = document.getElementById('leadContactsModal');
+            if (fu) fu.classList.toggle('m-fields-parked', mobile);
+            if (lc) lc.classList.toggle('m-fields-parked', mobile);
+        }
+        function toggleLcMore() {
+            const m = document.getElementById('leadContactsModal');
+            if (!m) return;
+            m.classList.toggle('lc-more-open');
+            const open = m.classList.contains('lc-more-open');
+            const text = document.getElementById('lcMoreToggleText');
+            const btn = document.getElementById('lcMoreToggle');
+            if (text) text.textContent = open ? '其他 ▴' : '其他 ▾';
+            if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         }
         const barHomes = {};
         function placeBar(elId, slotId, mobile, prepend) {
@@ -2938,7 +3002,7 @@
             const open = m.classList.contains('fu-more-open');
             const text = document.getElementById('fuMoreToggleText');
             const btn = document.getElementById('fuMoreToggle');
-            if (text) text.textContent = open ? '其他調整 ▴' : '其他調整 ▾';
+            if (text) text.textContent = open ? '其他 ▴' : '其他 ▾';
             if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         }
         function togglePeriodCompact() {
@@ -4280,6 +4344,10 @@
             document.getElementById('lcFormTitle').textContent = '新增聯絡紀錄';
             document.getElementById('lcSaveBtn').innerHTML = '<i class="fa-solid fa-plus"></i> 新增紀錄';
             document.getElementById('lcSaveBtn').classList.add('lc-save-new');
+            const lcModal = document.getElementById('leadContactsModal');
+            if (lcModal) lcModal.classList.remove('lc-more-open');
+            const lcMoreText = document.getElementById('lcMoreToggleText');
+            if (lcMoreText) lcMoreText.textContent = '其他 ▾';
             document.getElementById('lcCancelEdit').classList.add('hidden');
             { const ds = document.getElementById('lcDeal'); if (ds) ds.disabled = false; }
         }
@@ -4419,6 +4487,11 @@
             document.getElementById('lcFormTitle').textContent = '編輯聯絡紀錄';
             document.getElementById('lcSaveBtn').innerHTML = '<i class="fa-solid fa-check"></i> 儲存修改';
             document.getElementById('lcSaveBtn').classList.remove('lc-save-new');
+            const lcOpenMore = !!((document.getElementById('lcEndTime') || {}).value || (document.getElementById('lcEndDate') || {}).value);
+            const lcModal = document.getElementById('leadContactsModal');
+            if (lcModal) lcModal.classList.toggle('lc-more-open', lcOpenMore);
+            const lcMoreText = document.getElementById('lcMoreToggleText');
+            if (lcMoreText) lcMoreText.textContent = lcOpenMore ? '其他 ▴' : '其他 ▾';
             document.getElementById('lcCancelEdit').classList.remove('hidden');
         }
         function lcDelete(i) {
@@ -6489,7 +6562,7 @@
             document.getElementById('addHistoryForm').reset(); document.getElementById('historyDate').valueAsDate = new Date();
             { const ht = document.getElementById('historyTime'); if (ht && !ht.value && isMobileLayout()) ht.value = nowHm(); }
             document.getElementById('followUpModal').classList.remove('fu-more-open');
-            { const tx = document.getElementById('fuMoreToggleText'); if (tx) tx.textContent = '其他調整 ▾'; }
+            { const tx = document.getElementById('fuMoreToggleText'); if (tx) tx.textContent = '其他 ▾'; }
             document.getElementById('historyNextContact').value = c.nextContactDate || ''; 
             
             // 處理歷史狀態選單的動態顯示
