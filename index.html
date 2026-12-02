@@ -210,6 +210,9 @@
                 border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; min-height: 40px;
             }
             .m-who-val { padding: 8px 10px; font-size: 15px; color: #1E2E3D; }
+            .m-who .m-pair { min-width: 0; }
+            .m-who select.m-who-val, .m-who input.m-who-val { width: 100%; box-sizing: border-box; display: block; font-weight: 400; }
+            .m-who select.m-who-val:disabled, .m-who input.m-who-val:disabled { opacity: 1; color: #1E2E3D; -webkit-text-fill-color: #1E2E3D; background: #fff; }
             .m-when-box { display: flex; align-items: center; gap: 6px; padding: 0 8px; }
             .m-when-box span { flex: 1; min-width: 0; font-size: 14px; color: #1E2E3D; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
             .m-when-box input { width: 28px; height: 32px; border: 0; padding: 0; background: transparent; color: transparent; }
@@ -3269,11 +3272,114 @@
             }
             return text;
         }
-        function paintVisitWho(id, c) {
+        function paintVisitWho(id, c, lock) {
             const el = document.getElementById(id);
             if (!el) return;
-            const agent = (c && String(c.agentName || '').trim()) ? String(c.agentName).trim() : '我的個人業績';
-            el.innerHTML = '<div class="m-pair"><div class="m-field-lab">業務員姓名</div><div class="m-who-val">' + esc(agent) + '</div></div><div class="m-pair"><div class="m-field-lab">客戶姓名</div><div class="m-who-val">' + esc((c && c.name) || '') + '</div></div>';
+            const rawAgent = (c && String(c.agentName || '').trim()) ? String(c.agentName).trim() : '';
+            if (!isMobileLayout()) {
+                const agent = rawAgent || '我的個人業績';
+                el.innerHTML = '<div class="m-pair"><div class="m-field-lab">業務員姓名</div><div class="m-who-val">' + esc(agent) + '</div></div><div class="m-pair"><div class="m-field-lab">客戶姓名</div><div class="m-who-val">' + esc((c && c.name) || '') + '</div></div>';
+                return;
+            }
+            const dis = lock ? ' disabled' : '';
+            el.innerHTML = '<div class="m-pair"><div class="m-field-lab">業務員姓名</div><select class="m-who-val m-who-agent"' + dis + '>' + atPlanAgentOptions(rawAgent) + '</select></div><div class="m-pair"><div class="m-field-lab">客戶姓名</div><input type="text" autocomplete="off" class="m-who-val m-who-name" value="' + esc((c && c.name) || '') + '"' + dis + ' onkeydown="if(event.isComposing||event.keyCode===229)return;if(event.key===\'Enter\')event.preventDefault();"></div>';
+            const sel = el.querySelector('select.m-who-agent');
+            if (sel) sel.value = rawAgent;
+        }
+        function visitWhoRead(hostId) {
+            const host = document.getElementById(hostId);
+            if (!host) return null;
+            const sel = host.querySelector('select.m-who-agent');
+            const inp = host.querySelector('input.m-who-name');
+            if (!sel || !inp) return null;
+            return { agent: sel.value || '', name: String(inp.value || '').trim() };
+        }
+        function visitHitsByName(name, except) {
+            const n = String(name || '').trim();
+            if (!n) return [];
+            return customers.filter(function (x) { return x && x !== except && String(x.name || '').trim() === n; });
+        }
+        function visitPickHit(hits) {
+            if (!hits || !hits.length) return null;
+            const visible = hits.filter(function (x) { return !(x.progress === 'LEAD' && leadDeals(x).length); });
+            return visible[0] || hits[0];
+        }
+        function makeVisitLead(name, agent) {
+            let stage = 'SAPLING';
+            if (currentMainTab === 'LEADS' && leadUi && leadUi.stage && leadUi.stage !== 'ALL' && LEAD_STAGE_MAP[leadUi.stage]) stage = leadUi.stage;
+            return {
+                id: 'cust-' + Date.now(),
+                name: name,
+                category: 'NEW',
+                progress: 'LEAD',
+                acreStage: stage,
+                lastStage: 'NURTURE',
+                agentName: agent ? String(agent) : '',
+                source: '',
+                phone: '',
+                region: '',
+                company: '',
+                notes: '',
+                birthday: '',
+                tags: [],
+                history: [],
+                contacts: [],
+                createdAt: new Date().toISOString()
+            };
+        }
+        function appendVisitRecord(c, spec) {
+            const deals = c.progress === 'LEAD' ? leadDeals(c) : [];
+            let dest = null;
+            if (deals.length === 1) dest = deals[0];
+            else if (deals.length > 1) dest = leadDefaultDeal(c);
+            let ct, arr;
+            if (dest) {
+                arr = Array.isArray(dest.history) ? dest.history : (dest.history = []);
+                const ids = new Set(arr.map(function (h) { return h && h.id; }));
+                let n = Date.now(), hid; do { hid = 'h-' + (n++); } while (ids.has(hid));
+                ct = { id: hid, date: spec.date, content: spec.content, progress: dest.progress || '', method: spec.method || 'Line' };
+                aqStamp(ct);
+            } else if (c.progress === 'LEAD') {
+                arr = Array.isArray(c.contacts) ? c.contacts : (c.contacts = []);
+                ct = { id: leadNewContactId(), date: spec.date, method: spec.method || 'Line', content: spec.content };
+                aqStamp(ct);
+            } else {
+                arr = Array.isArray(c.history) ? c.history : (c.history = []);
+                const ids = new Set(arr.map(function (h) { return h && h.id; }));
+                let n = Date.now(), hid; do { hid = 'h-' + (n++); } while (ids.has(hid));
+                ct = { id: hid, date: spec.date, content: spec.content, progress: c.progress || '', method: spec.method || 'Line' };
+                aqStamp(ct);
+            }
+            if (atParse(spec.end) && spec.end > spec.date) ct.endDate = spec.end;
+            if (spec.time) ct.time = spec.time;
+            if (spec.savedEnd) ct.endTime = spec.savedEnd;
+            arr.push(ct);
+            return c;
+        }
+        // 手機約訪才讀姓名／業務員。已在名單上的人：姓名相同就記在本人，下拉不改 agentName。
+        function routeMobileVisit(opened, hostId) {
+            const who = visitWhoRead(hostId);
+            if (!who) return null;
+            if (!who.name) return { kind: 'empty' };
+            const same = who.name === String((opened && opened.name) || '').trim();
+            const inList = !!(opened && customers.indexOf(opened) >= 0);
+            if (same && inList) return { kind: 'same', target: opened };
+            const hit = visitPickHit(visitHitsByName(who.name, opened));
+            if (hit) {
+                if (pendingVisitLead && opened === pendingVisitLead) pendingVisitLead = null;
+                return { kind: 'routed', target: hit };
+            }
+            if (opened && pendingVisitLead && opened === pendingVisitLead && same) {
+                opened.agentName = who.agent || '';
+                opened.id = 'cust-' + Date.now();
+                customers.push(opened);
+                pendingVisitLead = null;
+                return { kind: 'routed', target: opened };
+            }
+            const target = makeVisitLead(who.name, who.agent || '');
+            customers.push(target);
+            if (pendingVisitLead && opened === pendingVisitLead) pendingVisitLead = null;
+            return { kind: 'routed', target: target };
         }
         function refreshVisitWhen(dateId, timeId, textId) {
             const line = document.getElementById(textId);
@@ -4963,6 +5069,25 @@
             const time = atValidTime(document.getElementById('lcTime').value);
             const savedEnd = atEndAfter(time, (document.getElementById('lcEndTime') || {}).value);
             const content = normHistText(isMobileLayout() ? composeVisitContent('lcContent', 'lcChips', VISIT_EXTRAS_LC, 'lcNext') : document.getElementById('lcContent').value);
+            if (isMobileLayout() && document.getElementById('lcEditIdx').value === '') {
+                const route = routeMobileVisit(c, 'lcWho');
+                if (route && route.kind === 'empty') return showToast('請填寫姓名', 'error');
+                if (route && route.kind === 'routed') {
+                    appendVisitRecord(route.target, { date: date, method: method, content: content, time: time, end: end, savedEnd: savedEnd });
+                    if (route.target.progress === 'LEAD') {
+                        document.getElementById('lcLeadId').value = route.target.id;
+                        document.getElementById('lcName').textContent = '— ' + (route.target.name || '');
+                        lcResetForm();
+                        lcAfterChange('聯絡紀錄已新增');
+                    } else {
+                        recordState();
+                        renderApp();
+                        lcClose();
+                        showToast('紀錄已新增');
+                    }
+                    return;
+                }
+            }
             if (pendingVisitLead && c === pendingVisitLead) {
                 const nm = String(c.name || '').trim();
                 if (!nm) return showToast('請填寫姓名', 'error');
@@ -5019,7 +5144,7 @@
             clearNoteChips('lcChips');
             clearVisitExtras(['lcTalent', 'lcGoods', 'lcPlan', 'lcSold']);
             }
-            paintVisitWho('lcWho', c);
+            paintVisitWho('lcWho', c, true);
             refreshVisitWhen('lcDate', 'lcTime', 'lcWhenText');
             const lcOpenMore = !!((document.getElementById('lcEndTime') || {}).value || (document.getElementById('lcEndDate') || {}).value);
             const lcModal = document.getElementById('leadContactsModal');
@@ -6319,12 +6444,12 @@
             const total = list.length;
             const shown = list.slice(0, 40);
             let html = shown.map(atAddPersonRow).join('');
-            if (total > 40) html += '<p class="text-[11px] text-slate-400 px-2.5 py-1">還有 ' + (total - 40) + ' 位，請輸入更多關鍵字</p>';
             if (atAddIntent === 'note' && raw) {
                 const exact = customers.filter(function (c) { return String(c.name || '').trim() === raw; });
                 if (!shown.length && exact.length) html = exact.map(atAddPersonRow).join('');
-                else if (!shown.length && !exact.length) html = '<button type="button" role="option" class="at-add-opt w-full text-left px-2.5 py-1.5 flex items-center gap-1.5 hover:bg-amber-50 border-b border-slate-100 text-sm" data-new-name="' + esc(raw) + '" onclick="atAddPickNew(this.getAttribute(\'data-new-name\'))"><span class="font-bold text-[#1E2E3D] truncate">' + esc(raw) + '</span></button>';
+                else if (!exact.length) html += '<button type="button" role="option" class="at-add-opt w-full text-left px-2.5 py-1.5 flex items-center gap-1.5 hover:bg-amber-50 border-b border-slate-100 text-sm" data-new-name="' + esc(raw) + '" onclick="atAddPickNew(this.getAttribute(\'data-new-name\'))"><span class="font-bold text-[#1E2E3D] truncate">' + esc(raw) + '</span></button>';
             }
+            if (total > 40) html += '<p class="text-[11px] text-slate-400 px-2.5 py-1">還有 ' + (total - 40) + ' 位，請輸入更多關鍵字</p>';
             if (!html) html = '<p class="text-xs text-slate-400 px-2.5 py-3">找不到符合的客戶／名單</p>';
             document.getElementById('atAddList').innerHTML = html;
             if (atAddIntent !== 'note') document.getElementById('atAddList').insertAdjacentHTML('afterbegin', '<button type="button" role="option" class="at-add-evt w-full text-left px-2.5 py-1.5 flex items-center gap-1.5 hover:bg-blue-50 border-b border-slate-100 text-sm' + (atAddPick === '__evt__' ? ' bg-blue-50' : '') + '" data-id="__evt__" onclick="atAddPickPerson(this.dataset.id)"><span class="font-bold text-[#1E2E3D]">＋ 個人行程</span><span class="text-[10px] text-slate-400">（不綁客戶，例如公事、夥伴聚會、個人時間）</span></button>');
@@ -7286,6 +7411,7 @@
                 if (method && h.method) method.value = h.method;
                 fillVisitControls('fuChips', 'historyContent', VISIT_EXTRAS_FU, h.content || '', 'historyNextContact');
                 refreshVisitWhen('historyDate', 'historyTime', 'fuWhenText');
+                paintVisitWho('fuWho', c, true);
                 const modal = document.getElementById('followUpModal');
                 if (modal) modal.classList.add('fu-editing');
                 const form = document.getElementById('addHistoryForm');
@@ -7351,6 +7477,19 @@
                 if (modal) modal.classList.remove('fu-editing');
                 recordState(); renderApp(); closeModal('followUpModal'); showToast('紀錄已更新');
                 return;
+            }
+            if (isMobileLayout()) {
+                const route = routeMobileVisit(c, 'fuWho');
+                if (route && route.kind === 'empty') return showToast('請填寫姓名', 'error');
+                if (route && route.kind === 'routed') {
+                    const mEl = document.getElementById('historyMethod'), eEl = document.getElementById('historyEndDate');
+                    const tEl = document.getElementById('historyTime'), teEl = document.getElementById('historyEndTime');
+                    const date = document.getElementById('historyDate').value;
+                    const tm = tEl && atValidTime(tEl.value);
+                    appendVisitRecord(route.target, { date: date, method: (mEl && mEl.value) || 'Line', content: content, time: tm, end: eEl && eEl.value, savedEnd: atEndAfter(tm, teEl && teEl.value) });
+                    recordState(); renderApp(); closeModal('followUpModal'); showToast('紀錄已新增');
+                    return;
+                }
             }
             const h = aqStamp({ id: 'h-'+Date.now(), date: document.getElementById('historyDate').value, content: content, progress: pSel==='KEEP'?c.progress:pSel });
             { // 選填新欄位（加法式）：聯絡方式 method、結束日期 endDate（需晚於起日才記錄）
