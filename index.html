@@ -5330,8 +5330,8 @@
                         : `<button onclick="openQuickWon('${c.id}')" class="bg-emerald-600 text-white text-[10px] px-2 py-1 rounded hover:bg-emerald-700 transition shadow-sm">轉成交</button>`)
                     : `<span class="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-2 py-1 rounded">結案</span>`;
                 return mShell(
-                    `<span class="font-bold text-slate-800">${esc(c.name)}</span> ${getAgentBadge(c.agentName)}`,
-                    `<span>${esc(c.company || '-')}</span>${getTagsHtml(c.tags)}<span onclick="copyToClipboard('${c.phone}', '電話')" class="cursor-pointer hover:text-blue-600"><i class="fa-solid fa-copy text-[10px] text-slate-300"></i> ${esc(c.phone || '-')}</span>${stage}${product}<span>FYC ${fycWan} C</span><span class="${c.category==='WON'?'text-emerald-600':'text-rose-600'} font-bold">佣金 $${comm}</span>`,
+                    `<span class="inline-flex flex-wrap items-center gap-1.5"><span class="font-bold text-slate-800">${esc(c.name)}</span>${stage}</span>${getAgentBadge(c.agentName)}`,
+                    `<span>${esc(c.company || '-')}</span>${getTagsHtml(c.tags)}${product}<span>規劃保費 ${formatDealPremium(c)}</span><span>FYC ${fycWan} C</span><span class="${c.category==='WON'?'text-emerald-600':'text-rose-600'} font-bold">佣金 $${comm}</span>`,
                     `<button onclick="openEditModal('${c.id}')" class="text-slate-400 hover:text-blue-600" title="編輯"><i class="fa-regular fa-pen-to-square"></i></button><button onclick="openFollowUpModal('${c.id}')" class="text-slate-400 hover:text-blue-600" title="歷程"><i class="fa-solid fa-clock-rotate-left"></i></button>${adv}`,
                     c.id
                 );
