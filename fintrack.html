@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>財務規劃・定期追蹤</title>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
 <script src="https://cdn.tailwindcss.com"></script>
@@ -311,7 +312,7 @@ table.log td.inv{white-space:normal;vertical-align:top}
 .np-head .lbl{font-size:12px}
 .np-head .cnt{margin-left:auto;font-size:12.5px;color:var(--ink-2)}
 .np-head .cnt b{font-family:"Noto Serif TC",serif;font-size:18px;color:var(--navy)}
-.np-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.np-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .np-btn{position:relative;border:1.5px solid var(--line);background:#faf9f6;border-radius:16px;padding:16px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transition:all .18s;color:var(--muted);font-family:inherit}
 .np-btn .ic{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ecebe6;color:#a3a6ab;transition:all .18s}
 .np-btn .nm{font-size:14px;font-weight:700;letter-spacing:.08em}
@@ -526,6 +527,11 @@ body.printing .stk *,body.printing .stk{animation:none!important}body.printing .
 .goals > .pol-card{grid-column:1/-1}
 .goals > .fam-card{grid-column:1/-1}
 .goals > .edu-card{grid-column:1/-1}
+.goals > .plan-panel{grid-column:1/-1}
+body:not(.np-all) .np-grid.np-plan .np-btn:not(.on){display:flex}
+body.present .np-grid.np-plan .np-btn:not(.on){display:flex}
+.plan-panel .btn[disabled]{opacity:.55;cursor:default}
+.plan-panel a.btn{text-decoration:none;display:inline-flex;align-items:center}
 /* 簡化 */
 .goal{position:relative}.help-q{position:absolute;top:10px;right:12px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:12px;line-height:20px;padding:0;cursor:pointer;z-index:3}.help-q:hover{color:var(--navy);border-color:var(--navy)}
 .goal .g-head p{display:none}.goal.help-open .g-head p{display:block}
@@ -1356,14 +1362,14 @@ body.pdfm .pol-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}body
   </section>
 
   <nav class="tabbar" id="tabbar"><div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-tab="goals"><span class="tn">02</span>六大需求<span class="tb" id="tbGoals"></span></button>
+    <button class="tab" role="tab" data-tab="goals"><span class="tn">02</span>規劃紀錄<span class="tb" id="tbGoals"></span></button>
     <button class="tab" role="tab" data-tab="gt"><span class="tn">03</span>理財金三角<span class="tb" id="tbGT"></span></button>
     <button class="tab" role="tab" data-tab="log"><span class="tn">04</span>定期追蹤<span class="tb" id="tbLog"></span></button>
   </div></nav>
   <div class="tab-panel" data-panel="goals">
   <!-- 3. six needs -->
   <section class="sec" id="secGoals">
-    <div class="sec-head"><div><div class="sec-no">02 · SIX NEEDS</div><h2>六大需求目標</h2></div><p>每張卡片：上方為需求專屬視覺；下方為「規劃工具 × 自己累積」的合併追蹤。</p></div>
+    <div class="sec-head"><div><div class="sec-no">02 · PLAN RECORDS</div><h2>客戶規劃紀錄</h2></div><p>個人保障與家庭保障維持原有規劃卡片。信用活化、房產活化、核心配置規劃記在同一區。</p></div>
     <div id="needPicker"></div>
     <div class="goals" id="goals"></div>
     <div id="otherNeeds"></div>
@@ -1428,6 +1434,9 @@ const ICON={
  palm:'<circle cx="12" cy="9.5" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 18.2c2-1.7 4-1.7 6 0s4 1.7 6 0 4-1.7 6 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
  plane:'<path d="M21 3.5L3 10.2l6.8 2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 3.5l-9.8 16.8-2.4-8.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
  lock:'<rect x="5" y="11" width="14" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor"/>',
+ card:'<rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.7"/>',
+ home:'<path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-8.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+ layers:'<path d="M12 3.5 3 8l9 4.5L21 8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 12l9 4.5L21 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 16l9 4.5L21 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
  bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 const icon=(k,s=26)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}">${ICON[k]}</svg>`;
@@ -1457,6 +1466,26 @@ const GOALS={
    steps:[['扣除額用足','年度保險扣除額 24,000 用足'],['指定受益人','保單受益人與分配比例'],['保單傳承','累積傳承保單保價金'],['信託・贈與','每年贈與免稅額 244 萬']]}
 };
 const KEYS=Object.keys(GOALS);
+const SHOW_NEEDS=['personal','family'];
+const REMOVED_NEEDS=['edu','retire','dream','tax'];
+const PLAN_DEFS=[
+  {key:'creditActivation',label:'信用活化',sub:'',icon:'card'},
+  {key:'propertyActivation',label:'房產活化',sub:'',icon:'home'},
+  {key:'coreAllocation',label:'核心配置規劃',icon:'layers'}
+];
+const CREDIT_ACTIVATION_TEMPLATE_URL='';
+const PLAN_STATUS=['提案中','考慮中','已成交','暫不做'];
+const PLAN_MUTED={c:'#8a847c',t:'#f3f1ec'};
+let planOpen={};
+let removedKeep=null;
+function shownNeed(k){return SHOW_NEEDS.indexOf(k)>=0;}
+function shownSelected(){return (S.selected||[]).filter(shownNeed);}
+function moveShown(k,dir){const vis=(S.selected||[]).filter(shownNeed);const i=vis.indexOf(k),j=i+dir;if(i<0||j<0||j>=vis.length)return;const a=vis[i],b=vis[j];const ia=S.selected.indexOf(a),ib=S.selected.indexOf(b);if(ia<0||ib<0)return;S.selected[ia]=b;S.selected[ib]=a;}
+function ensurePlanRecords(){if(!S.planRecords||typeof S.planRecords!=='object'||Array.isArray(S.planRecords))S.planRecords={};PLAN_DEFS.forEach(d=>{let r=S.planRecords[d.key];if(!r||typeof r!=='object'||Array.isArray(r)){S.planRecords[d.key]={date:'',status:'提案中',note:'',link:'',inputs:{}};return;}if(typeof r.date!=='string')r.date=r.date==null?'':String(r.date);if(!r.status)r.status='提案中';if(typeof r.note!=='string')r.note=r.note==null?'':String(r.note);if(typeof r.link!=='string')r.link=r.link==null?'':String(r.link);if(!r.inputs||typeof r.inputs!=='object'||Array.isArray(r.inputs))r.inputs={};});return S.planRecords;}
+function planOpenHref(def,rec){const link=String(rec&&rec.link||'').trim();if(link)return link;if(def.key==='creditActivation')return String(CREDIT_ACTIVATION_TEMPLATE_URL||'').trim();return '';}
+function planPanelsHTML(){ensurePlanRecords();return PLAN_DEFS.filter(d=>planOpen[d.key]).map(def=>{const rec=S.planRecords[def.key];const href=planOpenHref(def,rec);const creditEmpty=def.key==='creditActivation'&&!href;const statuses=PLAN_STATUS.slice();if(rec.status&&statuses.indexOf(rec.status)<0)statuses.unshift(rec.status);const btn=creditEmpty?'<button type="button" class="btn" disabled>公版製作中</button>':(href?'<a class="btn" href="'+esc(href)+'" target="_blank" rel="noopener">開啟設計方案</a>':'<button type="button" class="btn" disabled>開啟設計方案</button>');return '<article class="card goal plan-panel" style="--c:'+PLAN_MUTED.c+';--t:'+PLAN_MUTED.t+'" data-plan-panel="'+def.key+'"><div class="goal-top"></div><div class="goal-in"><div class="g-head"><div class="g-icon">'+icon(def.icon)+'</div><div class="g-title"><h3>'+def.label+'</h3>'+(def.sub?'<div class="lbl">'+esc(def.sub)+'</div>':'')+'</div></div><div class="fgrid"><label>規劃日期<input data-prf="date" value="'+esc(rec.date)+'" placeholder="例 115.12.07"></label><label>狀態<select data-prf="status">'+statuses.map(s=>'<option'+(rec.status===s?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label><label>一句備註<input data-prf="note" value="'+esc(rec.note)+'" placeholder="一句話"></label><label>開啟設計方案<input data-prf="link" value="'+esc(rec.link)+'" placeholder="https://"></label></div><div class="setup-f">'+btn+'</div></div></article>';}).join('');}
+function wirePlanPanels(){document.querySelectorAll('[data-plan-panel]').forEach(root=>{const key=root.dataset.planPanel;const rec=S.planRecords&&S.planRecords[key];if(!rec)return;root.querySelectorAll('[data-prf]').forEach(el=>{const write=()=>{rec[el.dataset.prf]=el.value;};el.addEventListener('input',write);el.addEventListener('change',()=>{write();if(el.dataset.prf==='link'||el.dataset.prf==='status')renderAll();});});});}
+function copyRemovedKeys(dst,src){if(!dst||!src)return;REMOVED_NEEDS.forEach(k=>{if(src.alloc&&Object.prototype.hasOwnProperty.call(src.alloc,k)){dst.alloc=dst.alloc||{};dst.alloc[k]=src.alloc[k];}if(src.tool&&Object.prototype.hasOwnProperty.call(src.tool,k)){dst.tool=dst.tool||{};dst.tool[k]=src.tool[k];}});}
 function toolExp(g,m){return g.kind==='protect'?g.toolPlan(m):computeFV(0,g.toolMonthly,'monthly',g.rate,m/12);}
 function toolActInit(g,m){return g.kind==='protect'?g.toolAct(m):Math.round(toolExp(g,m)*g.actF(m)/100)*100;}
 const ALLOC_INV={retire:.6,tax:.25,edu:.15}, ALLOC_SAV={personal:.10,family:.12,edu:.28,dream:.35,retire:.15};
@@ -2235,7 +2264,7 @@ function wirePol(root,P){if(!root)return;
   const pb=root.querySelector('[data-cov-pastebtn]');if(pb)pb.onclick=e=>{e.stopPropagation();covPaste=!covPaste;renderAll();const ta=document.querySelector('[data-cov-paste]');if(ta)ta.focus();};
   const cx=root.querySelector('[data-cov-x]');if(cx)cx.onclick=e=>{e.stopPropagation();covBring=null;covPaste=false;renderAll();};
   const preview=root.querySelector('[data-cov-preview]');if(preview)preview.onclick=e=>{e.stopPropagation();const ta=root.querySelector('[data-cov-paste]');const items=covParseText(ta?ta.value:'');if(!items.length){toast('沒有讀到保障項目。一行一項，或用 Tab 分隔項目、保額、年繳保費。');return;}covOpenPreview(bring?bring.dataset.covBring:covBring,items,0);};}
-function wirePolicy(){wirePv();wirePol(document.querySelector('#goals .pol-card'),POL());wirePolPaste();wireFamily();wireEdu();wireStage();wireEstate();document.querySelectorAll('#goals [data-pv-from]').forEach(b=>b.onclick=()=>pvOpenBring());simplifyUI();}
+function wirePolicy(){wirePv();wirePol(document.querySelector('#goals .pol-card'),POL());wirePolPaste();wireFamily();wireEdu();wireStage();wireEstate();wirePlanPanels();document.querySelectorAll('#goals [data-pv-from]').forEach(b=>b.onclick=()=>pvOpenBring());simplifyUI();}
 function policyInit(){return {view:'cmp',base:'before',edit:true,cells:POL_CELLS.map(()=>({items:[]})),prem:{by:'',bm:'',ay:'',am:''},versions:[]};}
 
 /* ===== 保單價值表：新欄位，舊快照沒有時視為空表 ===== */
@@ -2894,7 +2923,7 @@ function payGoalHTML0(st,ps){const G=Number(st.payGoal)||0;if(!G)return `<div cl
    <div class="pg-bar"><i style="width:${(r*100).toFixed(1)}%"></i>${[25,50,75,100].map(t=>`<em class="pg-t${r*100>=t?' on':''}" style="left:${t}%"><u></u><span>${t}%</span></em>`).join('')}</div>
    ${ms?`<small class="pg-note">🎉 已跨過 ${ms}% 里程碑</small>`:''}</div>`;}
 function payCelebrate(){const {kids,E,ro}=eduView();if(ro||document.body.classList.contains('printing'))return;kids.forEach((k,i)=>{const st=kidSet(E,k,i);if(!st.converted)return;const ms=payMs(st,kidPayStat(k.id).cum);if(st.payMsSeen==null){st.payMsSeen=ms;return;}if(ms>st.payMsSeen){st.payMsSeen=ms;const el=document.querySelector('.edu-card .pay-goal');if(el&&E.sel===k.id){el.classList.add('pg-pop');confetti(el.querySelector('.pg-t.on:last-of-type')||el,'#D4AF37');setTimeout(()=>el.classList.remove('pg-pop'),1600);}}else st.payMsSeen=Math.max(st.payMsSeen,ms);});}
-function payoutModalHTML(r,isNew){const {kids,E}=eduView();const cv=kids.filter((k,i)=>kidSet(E,k,i).converted);if(!cv.length)return '';
+function payoutModalHTML(r,isNew){return '';const {kids,E}=eduView();const cv=kids.filter((k,i)=>kidSet(E,k,i).converted);if(!cv.length)return '';
   const val=(k,f)=>{if(r.payout&&r.payout[k.id]&&r.payout[k.id][f]!==undefined)return r.payout[k.id][f];if(isNew){const s=kidPayStat(k.id);return f==='p'?(s.p==null?'':s.p):(s.d==null?'':s.d);}return '';};
   return `<div class="mod-sub">已轉換小孩・配息紀錄 <span>每期填一次，子女教育卡自動更新</span></div><div class="fgrid">${cv.map(k=>`<label>${esc(kidName(k))}・工具本金<input type="number" data-po="${k.id}|p" value="${val(k,'p')}"></label><label>${esc(kidName(k))}・本期配息<input type="number" data-po="${k.id}|d" value="${val(k,'d')}"></label>`).join('')}</div>`;}
 /* ===== 部分解約／提領（通用） ===== */
@@ -2913,7 +2942,7 @@ function wdBoxHTML(k,kid,empty){const L=wdList(k,kid);const P=L.filter(w=>w.type
   const sm=a=>a.reduce((s,w)=>s+(Number(w.a)||0),0);const li=a=>`<ul>${a.map(w=>`<li><span>${esc(w.date.slice(0,6))}</span><b>${esc(w.use||'—')}</b><em class="num">${fmtW(Number(w.a)||0)}</em></li>`).join('')}</ul>`;
   return `<div class="wd-box"><div class="wd-k"><span>已運用金額</span><b class="num" data-wd="used">${fmtNT(sm(P))}</b><small>計畫內運用，計入完成度</small></div>${P.length?li(P):''}
    ${A.length?`<div class="wd-adhoc"><div class="wd-k"><span>非計畫提領</span><b class="num" data-wd="adhoc">${fmtNT(sm(A))}</b><small>不計入完成度・可於下次檢視討論是否補回</small></div>${li(A)}</div>`:''}</div>`;}
-function wdOpts(rn){const o=[];(rn||S.selected).forEach(k=>{const g=GOALS[k];if(!g||g.kind==='protect'||k==='personal'||k==='family')return;if(k==='edu'){let kids=[];try{kids=eduView().kids;}catch(e){}if(kids.length>1){kids.forEach(m=>o.push(['edu|'+m.id,'子女教育・'+kidName(m)]));return;}}if(k==='dream'){const L=dreamList();if(L.length>1){L.forEach(d=>o.push(['dream|'+d.id,'人生夢想・'+d.name]));return;}}o.push([k,g.label]);});return o;}
+function wdOpts(rn){const o=[];(rn||S.selected).forEach(k=>{if(REMOVED_NEEDS.indexOf(k)>=0)return;const g=GOALS[k];if(!g||g.kind==='protect'||k==='personal'||k==='family')return;if(k==='edu'){let kids=[];try{kids=eduView().kids;}catch(e){}if(kids.length>1){kids.forEach(m=>o.push(['edu|'+m.id,'子女教育・'+kidName(m)]));return;}}if(k==='dream'){const L=dreamList();if(L.length>1){L.forEach(d=>o.push(['dream|'+d.id,'人生夢想・'+d.name]));return;}}o.push([k,g.label]);});return o;}
 function wdRowHTML(w,opts){const key=w.k+(w.kid?'|'+w.kid:'');return `<div class="wd-row" data-wdrow><input type="number" data-wf="a" placeholder="金額" value="${w.a||''}"><select data-wf="k">${opts.map(([v,l])=>`<option value="${v}"${v===key||(v===w.k&&!w.kid)?' selected':''}>${esc(l)}</option>`).join('')}</select><input data-wf="use" placeholder="用途，如 繳大學學費" value="${esc(w.use||'')}"><select data-wf="type"><option value="plan"${w.type!=='adhoc'?' selected':''}>計畫內運用</option><option value="adhoc"${w.type==='adhoc'?' selected':''}>非計畫提領</option></select><button class="btn sm ghost" data-wdx title="移除">✕</button></div>`;}
 function wdModalHTML(r){const opts=wdOpts(r.needs);if(!opts.length)return '';return `<div class="mod-sub">本期提領 <span>部分解約／提領；工具現值請填提領後的實際金額</span><button class="btn sm ghost" id="wdAdd" style="margin-left:auto">＋新增提領</button></div><div id="wdRows">${(r.wd||[]).map(w=>wdRowHTML(w,opts)).join('')}</div>`;}
 function wdWire(r){const add=$('wdAdd');if(!add)return;const opts=wdOpts(r.needs);const box=$('wdRows');const bind=()=>box.querySelectorAll('[data-wdx]').forEach(b=>b.onclick=()=>{b.closest('[data-wdrow]').remove();});
@@ -2943,7 +2972,7 @@ function wireEdu(){const root=document.querySelector('#goals .edu-card');if(!roo
 function eduTagFix(){const {kids}=eduView();if(kids.length<2)return;document.querySelectorAll('#gt select[data-tag]').forEach(sel=>{const o=[...sel.options].find(x=>x.value==='edu');if(!o)return;const it=S.gt[sel.dataset.tag]&&S.gt[sel.dataset.tag][+sel.dataset.i];
   const cur=it&&it.g==='edu'?(it.kid||kids[0].id):null;const html=kids.map((k,i)=>`<option value="${i===0?'edu':'edu|'+k.id}" ${cur===k.id?'selected':''}>子女教育・${esc(kidName(k))}</option>`).join('');o.insertAdjacentHTML('afterend',html);o.remove();
   if(it&&GV()===S.gt)sel.onchange=()=>{const v=sel.value;if(v.startsWith('edu')){retag(it,'edu');const id=v.includes('|')?v.split('|')[1]:null;if(id)it.kid=id;else delete it.kid;}else{retag(it,v);delete it.kid;}renderGT();renderLinked();};});}
-function eduSplitHTML(r,isNew){const {kids,E}=eduView();if(kids.length<2)return '';const al=Number(r.alloc&&r.alloc.edu)||0;const sm=kids.reduce((s,k,i)=>s+(Number(kidSet(E,k,i).monthly)||0),0)||1;
+function eduSplitHTML(r,isNew){return '';const {kids,E}=eduView();if(kids.length<2)return '';const al=Number(r.alloc&&r.alloc.edu)||0;const sm=kids.reduce((s,k,i)=>s+(Number(kidSet(E,k,i).monthly)||0),0)||1;
   const val=k=>r.eduSplit&&r.eduSplit[k.id]!=null?r.eduSplit[k.id]:(isNew?Math.round(al*(Number(kidSet(E,k,kids.indexOf(k)).monthly)||0)/sm/100)*100:0);
   return `<div class="mod-sub">子女教育分配到各小孩 <span>「子女教育」分配額中，其餘歸 ${esc(kidName(kids[0]))}</span></div><div class="fgrid">${kids.slice(1).map(k=>`<label>${esc(kidName(k))}<input type="number" data-eds="${k.id}" value="${val(k)}"></label>`).join('')}</div>`;}
 {const _gk=gvKid;gvKid=function(m,i,kids,E){return wdApply(_gk(m,i,kids,E),'edu',i,m.id);};}
@@ -3082,16 +3111,16 @@ function dreamTagFix(){const L=dreamList();if(L.length<2)return;document.querySe
   const cur=it&&it.g==='dream'?(it.dream||L[0].id):null;o.insertAdjacentHTML('afterend',L.map((d,i)=>`<option value="${i===0?'dream':'dream|'+d.id}" ${cur===d.id?'selected':''}>人生夢想・${esc(d.name)}</option>`).join(''));o.remove();
   if(it&&GV()===S.gt){const prev=sel.onchange;sel.onchange=()=>{const v=sel.value;if(v.startsWith('dream')){retag(it,'dream');const id=v.includes('|')?v.split('|')[1]:null;if(id)it.dream=id;else delete it.dream;renderGT();renderLinked();}else{delete it.dream;if(prev)prev();else{retag(it,v);renderGT();renderLinked();}}};}});}
 /* review modal: dream split + contributions + payout for converted stages */
-function dreamSplitHTML(r,isNew){const L=dreamList();if(L.length<2)return '';const act=L.filter(d=>!d.ach);const al=Number(r.alloc&&r.alloc.dream)||0;const gapS=act.reduce((s,d)=>s+Math.max(1,Number(d.target)||0),0)||1;
+function dreamSplitHTML(r,isNew){return '';const L=dreamList();if(L.length<2)return '';const act=L.filter(d=>!d.ach);const al=Number(r.alloc&&r.alloc.dream)||0;const gapS=act.reduce((s,d)=>s+Math.max(1,Number(d.target)||0),0)||1;
   const val=d=>r.dsplit&&r.dsplit[d.id]!=null?r.dsplit[d.id]:(isNew&&!d.ach?Math.round(al*Math.max(1,Number(d.target)||0)/gapS/100)*100:0);
   return `<div class="mod-sub">人生夢想分配到各夢想 <span>已達成的夢想不再分配</span></div><div class="fgrid">${L.slice(1).filter(d=>!d.ach||(r.dsplit&&r.dsplit[d.id])).map(d=>`<label>${esc(d.name)}<input type="number" data-dss="${d.id}" value="${val(d)}"></label>`).join('')}</div>`;}
-function ctOpts(rn){const o=[];(rn||S.selected).forEach(k=>{if(k==='retire')o.push(['retire','退休規劃']);if(k==='dream'){const L=dreamList();if(L.length>1)L.forEach(d=>o.push(['dream|'+d.id,'人生夢想・'+d.name]));else o.push(['dream','人生夢想']);}});return o;}
+function ctOpts(rn){const o=[];(rn||S.selected).forEach(k=>{if(REMOVED_NEEDS.indexOf(k)>=0)return;if(k==='retire')o.push(['retire','退休規劃']);if(k==='dream'){const L=dreamList();if(L.length>1)L.forEach(d=>o.push(['dream|'+d.id,'人生夢想・'+d.name]));else o.push(['dream','人生夢想']);}});return o;}
 function ctRowHTML(c,opts){const key=c.k+(c.id?'|'+c.id:'');return `<div class="wd-row ct-row" data-ctrow><input type="number" data-cf="a" placeholder="金額" value="${c.a||''}"><select data-cf="k">${opts.map(([v,l])=>`<option value="${v}"${v===key||(v===c.k&&!c.id)?' selected':''}>${esc(l)}</option>`).join('')}</select><select data-cf="type"><option value="lump"${c.type==='lump'?' selected':''}>躉繳（一次）</option><option value="extra"${c.type!=='lump'?' selected':''}>加碼（不定期）</option></select><select data-cf="tool"><option value="core"${c.tool!=='sat'?' selected':''}>核心工具（穩定）</option><option value="sat"${c.tool==='sat'?' selected':''}>衛星工具（成長）</option></select><button class="btn sm ghost" data-ctx title="移除">✕</button></div>`;}
 function ctModalHTML(r){const opts=ctOpts(r.needs);if(!opts.length)return '';return `<div class="mod-sub">本期投入（躉繳／加碼） <span>定期（每月）投入＝上方分配金額；躉繳／加碼請另外記錄，已投入本金會加總所有類型</span><button class="btn sm ghost" id="ctAdd" style="margin-left:auto">＋新增投入</button></div><div id="ctRows">${(r.contrib||[]).map(c=>ctRowHTML(c,opts)).join('')}</div>`;}
 function ctWire(r){const add=$('ctAdd');if(!add)return;const opts=ctOpts(r.needs);const box=$('ctRows');const bind=()=>box.querySelectorAll('[data-ctx]').forEach(b=>b.onclick=()=>b.closest('[data-ctrow]').remove());
   add.onclick=()=>{const [k,id]=opts[0][0].split('|');box.insertAdjacentHTML('beforeend',ctRowHTML({a:'',k,id,type:'extra',tool:'core'},opts));bind();};bind();}
 function ctCollect(){return [...document.querySelectorAll('[data-ctrow]')].map(e=>{const g=f=>e.querySelector(`[data-cf="${f}"]`).value;const [k,id]=g('k').split('|');const o={a:Number(g('a'))||0,k,type:g('type'),tool:g('tool')};if(id)o.id=id;return o;}).filter(c=>c.a>0);}
-function stagePayHTML(r,isNew){const T=STG();const L=[];if(T.retire&&T.retire.conv&&T.retire.conv.on)L.push(['retire','退休']);T.dreams.list.forEach(d=>{if(d.conv&&d.conv.on)L.push([d.id,d.name]);});if(!L.length)return '';
+function stagePayHTML(r,isNew){return '';const T=STG();const L=[];if(T.retire&&T.retire.conv&&T.retire.conv.on)L.push(['retire','退休']);T.dreams.list.forEach(d=>{if(d.conv&&d.conv.on)L.push([d.id,d.name]);});if(!L.length)return '';
   const val=(id,f)=>{if(r.payout&&r.payout[id]&&r.payout[id][f]!==undefined)return r.payout[id][f];if(isNew){const s=kidPayStat(id);return f==='p'?(s.p==null?'':s.p):(s.d==null?'':s.d);}return '';};
   return `<div class="mod-sub">退休／夢想・配息紀錄 <span>已轉換部分每期填一次</span></div><div class="fgrid">${L.map(([id,n])=>`<label>${esc(n)}・工具本金<input type="number" data-po="${id}|p" value="${val(id,'p')}"></label><label>${esc(n)}・本期配息<input type="number" data-po="${id}|d" value="${val(id,'d')}"></label>`).join('')}</div>`;}
 function stageInit(){return {more:{},retire:{base:0,threshold:0,conv:{}},dreams:{sel:'all',adding:false,list:[]}};}
@@ -3193,7 +3222,7 @@ const UIX={more:{},adv:false,npAll:false};
 function syncDoc(){document.body.classList.toggle('doc',document.body.classList.contains('present')||document.body.classList.contains('printing'));}
 function simplifyUI(){const B=document.body;B.classList.toggle('adv-off',!UIX.adv);B.classList.toggle('np-all',UIX.npAll);syncDoc();
   const ab=document.getElementById('btnAdv');if(ab){ab.classList.toggle('on',UIX.adv);ab.setAttribute('aria-pressed',UIX.adv);ab.textContent='顧問工具：'+(UIX.adv?'開':'關');}
-  document.querySelectorAll('#goals > .goal').forEach(c=>{const k=c.dataset.k,gi=c.querySelector('.goal-in');if(!gi)return;
+  document.querySelectorAll('#goals > .goal').forEach(c=>{if(c.classList.contains('plan-panel'))return;const k=c.dataset.k,gi=c.querySelector('.goal-in');if(!gi)return;
     if(!c.querySelector(':scope>.help-q')){const q=document.createElement('button');q.className='help-q';q.type='button';q.title='說明';q.textContent='？';q.setAttribute('aria-label','顯示說明');c.appendChild(q);q.onclick=e=>{e.stopPropagation();c.classList.toggle('help-open');};}
     const own=gi.querySelector(':scope>.sg-more-btn');const isSetup=!gi.querySelector('.edu-road,.pol-hero,.fam-tree,.sg-main,.es-top');
     if(own||isSetup){c.classList.remove('simple');c.classList.toggle('more-closed',!!own&&!gi.querySelector(':scope>.sg-more.open'));return;}
@@ -3202,7 +3231,7 @@ function simplifyUI(){const B=document.body;B.classList.toggle('adv-off',!UIX.ad
     b.textContent=open?'收合 ▲':'看更多 ▼';});
   document.querySelectorAll('.sec-head').forEach(h=>{if(h.querySelector('.help-q')||!h.querySelector('p'))return;const q=document.createElement('button');q.className='help-q';q.type='button';q.title='說明';q.textContent='？';q.onclick=()=>h.classList.toggle('help-open');h.appendChild(q);});
   polFitCmp();
-  const np=document.querySelector('#needPicker .np-grid');if(np&&!document.getElementById('npMore')){const hid=np.querySelectorAll('.np-btn:not(.on)').length;if(hid){const m=document.createElement('button');m.id='npMore';m.type='button';m.className='btn sm ghost np-more edit-only';m.textContent=UIX.npAll?'收合其他需求':'＋ 其他需求（'+hid+'）';m.onclick=()=>{UIX.npAll=!UIX.npAll;renderAll();};np.after(m);}}
+  const np=document.querySelector('#needPicker .np-grid');if(np&&!np.classList.contains('np-plan')&&!document.getElementById('npMore')){const hid=np.querySelectorAll('.np-btn:not(.on)').length;if(hid){const m=document.createElement('button');m.id='npMore';m.type='button';m.className='btn sm ghost np-more edit-only';m.textContent=UIX.npAll?'收合其他需求':'＋ 其他需求（'+hid+'）';m.onclick=()=>{UIX.npAll=!UIX.npAll;renderAll();};np.after(m);}}
 }
 function expandAll(){UIX.adv=true;UIX.npAll=true;KEYS.forEach(k=>UIX.more[k]=true);renderAll();}
 (function(){const hb=document.getElementById('btnMode');if(hb&&!document.getElementById('btnAdv')){const b=document.createElement('button');b.id='btnAdv';b.className='tbtn adv-tg';b.type='button';hb.before(b);b.onclick=()=>{UIX.adv=!UIX.adv;simplifyUI();renderLog(periods());};}
@@ -3261,7 +3290,7 @@ function decorateTools(){const G=GV(),ro=G!==S.gt||S.mode==='client';
   document.querySelectorAll('#gt .list-row.tagged').forEach(row=>{const inp=row.querySelector('[data-l][data-i]');if(!inp)return;const l=inp.dataset.l,i=+inp.dataset.i,it=G[l]&&G[l][i];if(!it)return;const st=itemSt(it);
     row.insertAdjacentHTML('afterbegin',stkHTML('tool',l+':'+i,st,it.n||'工具',ro));row.classList.toggle('t-off',st!=='active');
     const ts=row.querySelector('.tag-sel');if(ts){if(st!=='active')ts.insertAdjacentHTML('beforeend',`<span class="t-st">${ST_T[st]}・新檢視不分配</span>`);if(it.since&&it.hist&&it.hist.length)ts.insertAdjacentHTML('beforeend',`<span class="t-st since" title="改列需求只從該期起生效。每月金額不計入自己累積">自 ${esc(it.since.slice(0,6))} 起改列（原：${GOALS[it.hist[it.hist.length-1].g].label}）</span>`);}});
-  wireStk($('gt'));eduTagFix();dreamTagFix();}
+  wireStk($('gt'));}
 const RM=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function confetti(origin,color){if(RM())return;const cv=document.createElement('canvas');cv.className='confetti-cv';const W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';document.body.appendChild(cv);
   const x0=ctx=>0;const r=origin&&origin.getBoundingClientRect?origin.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};const ox=(r.left+r.width/2)*devicePixelRatio,oy=(r.top+r.height/2)*devicePixelRatio;
@@ -3325,16 +3354,16 @@ function renderHeader(){
      <div><div class="lbl">上次檢視</div><div class="v num" id="ftLastReview">${esc(hd.last)}</div></div>
      <div><div class="lbl">下次檢視</div><div class="v num" id="ftNextReview" style="color:var(--gold-ink)">${esc(hd.next)}</div></div>
    </div>
-   <div class="prio-strip"><span class="lbl" style="margin-right:4px">已選需求・優先順序</span>${S.selected.length?"":`<span class="lbl" style="color:var(--gold-ink)">尚未選擇・請到「六大需求」點選客戶在意的需求</span>`}${S.selected.map((k,i)=>`<span class="prio-chip"><i style="background:${GOALS[k].c}">${i+1}</i>${GOALS[k].label}</span>`).join('')}
+   <div class="prio-strip"><span class="lbl" style="margin-right:4px">已選需求・優先順序</span>${shownSelected().length?"":`<span class="lbl" style="color:var(--gold-ink)">尚未選擇・請到「客戶規劃紀錄」點選個人保障或家庭保障</span>`}${shownSelected().map((k,i)=>`<span class="prio-chip"><i style="background:${GOALS[k].c}">${i+1}</i>${GOALS[k].label}</span>`).join('')}
      <span class="lbl" style="margin-left:auto">${last?`共 ${S.rows.length} 期紀錄 · 已追蹤 ${Math.max(0,mIdx(last.date))} 個月`:'尚無檢視紀錄'}</span></div>`;
   $('freqSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.freq=b.dataset.f;renderAll();});wireBd($('clientCard'));
   $('clientCard').querySelectorAll('[data-c]').forEach(el=>{el.oninput=()=>{S.client[el.dataset.c]=el.value;if(el.dataset.c==='name')$('avatarL').textContent=(el.value||'客').slice(0,1);};});
   $('clientCard').querySelectorAll('[data-base]').forEach(el=>{el.onchange=()=>{const v=el.value.trim();if(v&&!/^\d{2,3}\.\d{1,2}(\.\d{1,2})?$/.test(v)){el.style.borderColor='var(--warn)';return;}BASE.date=v;renderAll();};});
 }
 function chip(v,unit,invert){if(Math.abs(v)<(unit==='w'?500:0.0005))return `<span class="chip flat">持平</span>`;const up=v>0;const good=invert?!up:up;return `<span class="chip ${good?'up':'down'}">${up?'▲':'▼'} ${unit==='%'?(Math.abs(v)*100).toFixed(1)+'%':unit==='pt'?(Math.abs(v)*100).toFixed(1)+' pt':fmtW(Math.abs(v))}</span>`;}
-function avgComp(i){const ks=S.selected;return ks.length?ks.reduce((s,k)=>s+gv(k,i).comp,0)/ks.length:0;}
+function avgComp(i){const ks=shownSelected();return ks.length?ks.reduce((s,k)=>s+gv(k,i).comp,0)/ks.length:0;}
 function needDiff(a,b){a=a||KEYS;b=b||KEYS;return {add:b.filter(k=>!a.includes(k)),rm:a.filter(k=>!b.includes(k))};}
-function needChips(d){return d.add.map(k=>`<span class="need-chip add" style="--c:${GOALS[k].c}">＋${GOALS[k].label}</span>`).join('')+d.rm.map(k=>`<span class="need-chip rm">−${GOALS[k].label}</span>`).join('');}
+function needChips(d){const add=(d.add||[]).filter(shownNeed),rm=(d.rm||[]).filter(shownNeed);return add.map(k=>`<span class="need-chip add" style="--c:${GOALS[k].c}">＋${GOALS[k].label}</span>`).join('')+rm.map(k=>`<span class="need-chip rm">−${GOALS[k].label}</span>`).join('');}
 function renderKPIs(P){
   const L=P[P.length-1],Pv=P[P.length-2];const rows=rowsX();const totalExtra=rows.reduce((s,r)=>s+Math.max(0,r.extra),0);const totalInc=rows.reduce((s,r)=>s+r.income,0);
   const ac=avgComp(L?L.last.i:-1),acp=Pv?avgComp(Pv.last.i):avgComp(-1);
@@ -3342,11 +3371,11 @@ function renderKPIs(P){
    ['總淨值',fmtW(L.netWorth),`較上期 ${chip(L.netWorth-L.prev,'w')}`,'var(--navy)'],
    ['本期淨增長',fmtW(L.growth),`上期 ${Pv?fmtW(Pv.growth):'—'} ${Pv?chip(L.growth-Pv.growth,'w'):''}`,'var(--teal)'],
    ['累計額外支出',fmtW(totalExtra),`占累計收入 <b>${totalInc?pct(totalExtra/totalInc,1):'—'}</b> · 本期 ${fmtW(Math.max(0,L.extra))}`,'#c1653a'],
-   ['已選需求平均完成度',S.selected.length?pct(ac,1)+`<small>${S.selected.length} 項</small>`:'—',S.selected.length?`較上次檢視 ${chip(ac-acp,'pt')}`:'先點選客戶在意的需求','var(--gold)']]
+   ['已選需求平均完成度',shownSelected().length?pct(ac,1)+`<small>${shownSelected().length} 項</small>`:'—',shownSelected().length?`較上次檢視 ${chip(ac-acp,'pt')}`:'先點選個人保障或家庭保障','var(--gold)']]
   :[['總淨值',BASE.netWorth?fmtW(BASE.netWorth):'—','新增第一筆檢視紀錄後開始追蹤','var(--navy)'],
    ['本期淨增長','—','需要至少一筆檢視紀錄','var(--teal)'],
    ['累計額外支出','—','由「理論淨值 − 實際淨值」自動計算','#c1653a'],
-   ['已選需求平均完成度',S.selected.length?pct(ac,1)+`<small>${S.selected.length} 項</small>`:'—',S.selected.length?'設定目標後即時計算':'先點選客戶在意的需求','var(--gold)']];
+   ['已選需求平均完成度',shownSelected().length?pct(ac,1)+`<small>${shownSelected().length} 項</small>`:'—',shownSelected().length?'設定目標後即時計算':'先點選個人保障或家庭保障','var(--gold)']];
   $('kpis').innerHTML=tiles.map(t=>`<div class="card kpi"><i class="bar" style="background:${t[3]}"></i><div class="lbl">${t[0]}</div><div class="v num ${t[1]==='—'?'muted-v':''}">${t[1]}</div><div class="s">${t[2]}</div></div>`).join('');
 }
 function renderNW(P){
@@ -3553,22 +3582,28 @@ function insight(k,v,P){
 }
 
 function renderPicker(){
-  const n=S.selected.length;document.body.style.setProperty('--nsel',Math.max(1,n));
-  $('needPicker').innerHTML=`<div class="card np"><div class="np-head"><h3 class="serif">客戶在意的需求</h3><span class="lbl edit-only">點選加入／取消；點選順序＝優先順序，可用 ‹ › 調整</span><span class="cnt">已選 <b>${n}</b> / 6</span></div>
-   <div class="np-grid">${KEYS.slice().sort((a,b)=>{const ia=S.selected.indexOf(a),ib=S.selected.indexOf(b);return (ia<0?99+KEYS.indexOf(a):ia)-(ib<0?99+KEYS.indexOf(b):ib);}).map(k=>{const g=GOALS[k],i=S.selected.indexOf(k),on=i>=0;
-     return `<button class="np-btn ${on?'on':''}" data-np="${k}" style="--c:${g.c};--t:${g.t}" aria-pressed="${on}">${on?`<span class="np-badge">第${i+1}</span>`:''}<span class="ic">${icon(g.icon,24)}</span><span class="nm">${g.label}</span><span class="sub">${on?(g.configured?pct(gv(k,S.rows.length-1).comp)+' 完成':'待設定目標'):'未選・點選加入'}</span>
-       ${on&&n>1?`<span class="np-mv edit-only"><span data-npmv="-1" title="提高優先">‹</span><span data-npmv="1" title="降低優先">›</span></span>`:''}</button>`;}).join('')}</div>
-   <div class="np-hint edit-only">${!S.selected.length?'<b style="color:var(--gold-ink)">👆 先點選客戶在意的需求</b>（可複選，點選順序＝優先順序）':!S.rows.length?'選好後請在下方卡片設定目標；第一筆檢視紀錄會記錄這些需求。':(()=>{const d=needDiff(S.rows[S.rows.length-1].needs,S.selected);return d.add.length||d.rm.length?'本次調整將記錄於下一期檢視：'+needChips(d):'與上一期檢視的需求相同。';})()}</div></div>`;
+  ensurePlanRecords();
+  const sel=shownSelected();const n=sel.length;document.body.style.setProperty('--nsel','5');
+  const prot=SHOW_NEEDS.slice().sort((a,b)=>{const ia=S.selected.indexOf(a),ib=S.selected.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib);}).map(k=>{const g=GOALS[k],on=S.selected.indexOf(k)>=0,rank=sel.indexOf(k);
+    return `<button class="np-btn ${on?'on':''}" data-np="${k}" style="--c:${g.c};--t:${g.t}" aria-pressed="${on}">${on?`<span class="np-badge">第${rank+1}</span>`:''}<span class="ic">${icon(g.icon,24)}</span><span class="nm">${g.label}</span><span class="sub">${on?(g.configured?pct(gv(k,S.rows.length-1).comp)+' 完成':'待設定目標'):'未選・點選加入'}</span>
+      ${on&&n>1?`<span class="np-mv edit-only"><span data-npmv="-1" title="提高優先">‹</span><span data-npmv="1" title="降低優先">›</span></span>`:''}</button>`;}).join('');
+  const plans=PLAN_DEFS.map(d=>{const rec=S.planRecords[d.key],on=!!planOpen[d.key];const sub='<span class="sub">'+esc(rec.status||'')+'</span>';
+    return `<button class="np-btn np-plan-btn ${on?'on':''}" data-plan="${d.key}" style="--c:${PLAN_MUTED.c};--t:${PLAN_MUTED.t}" aria-pressed="${on}"><span class="ic">${icon(d.icon,24)}</span><span class="nm">${d.label}</span>${sub}</button>`;}).join('');
+  const hint=!n?'<b style="color:var(--gold-ink)">點選個人保障或家庭保障</b>（可複選，點選順序＝優先順序）':!S.rows.length?'選好後可在下方卡片檢視保障規劃。':(()=>{const chips=needChips(needDiff((S.rows[S.rows.length-1]||{}).needs,S.selected));return chips?'本次調整將記錄於下一期檢視：'+chips:'與上一期檢視的保障需求相同。';})();
+  $('needPicker').innerHTML=`<div class="card np"><div class="np-head"><h3 class="serif">客戶規劃紀錄</h3><span class="lbl edit-only">個人保障、家庭保障可點選加入／取消；點選順序＝優先順序，可用 ‹ › 調整</span><span class="cnt"><b>5</b> 項</span></div>
+   <div class="np-grid np-plan">${prot}${plans}</div>
+   <div class="np-hint edit-only">${hint}</div></div>`;
   $('needPicker').querySelectorAll('[data-np]').forEach(b=>b.onclick=e=>{const k=b.dataset.np;const mv=e.target.closest('[data-npmv]');const i=S.selected.indexOf(k);
-    if(mv){const j=i+Number(mv.dataset.npmv);if(j>=0&&j<S.selected.length)[S.selected[i],S.selected[j]]=[S.selected[j],S.selected[i]];}
+    if(mv)moveShown(k,Number(mv.dataset.npmv));
     else if(i>=0)S.selected.splice(i,1);else S.selected.push(k);
     renderAll();});
+  $('needPicker').querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{const k=b.dataset.plan;planOpen[k]=!planOpen[k];renderAll();});
 }
 function needNoteValue(){const vs=viewSnap();return String(vs?vs.needNote||'':S.needNote||'');}
 function needNoteLocked(){return !!viewSnap()||S.mode==='client'||document.body.classList.contains('present')||document.body.classList.contains('printing')||document.body.classList.contains('pdfm');}
 function growNeedNote(el){if(!el)return;const slim=document.body.classList.contains('present')||document.body.classList.contains('printing')||document.body.classList.contains('pdfm');const min=slim?0:140;el.style.height='0px';const border=el.offsetHeight-el.clientHeight;el.style.height=Math.max(min,el.scrollHeight+border)+'px';}
 function renderOther(){
-  const un=KEYS.filter(k=>!S.selected.includes(k));
+  const un=SHOW_NEEDS.filter(k=>!S.selected.includes(k));
   const host=$('otherNeeds');
   const note=needNoteValue(),trimmed=note.trim();
   const presenting=S.mode==='client'||document.body.classList.contains('present')||document.body.classList.contains('printing')||document.body.classList.contains('pdfm');
@@ -3599,8 +3634,8 @@ function renderGoals(P){
   renderPicker();renderOther();
   const L=P[P.length-1],Pv=P[P.length-2];const li=L?L.last.i:-1,pi=Pv?Pv.last.i:-1;
   const lastDate=refDate();
-  $('goals').innerHTML=pvBoardHTML()+S.selected.map((k,rank)=>{
-    const g=GOALS[k],v=gv(k,li),pv=gv(k,pi);if(k==='personal')return policyCard(g,rank);if(k==='family')return familyCard(g,rank);if(k==='edu')return eduCard(g,rank,P);if(k==='dream')return stageCard(k,g,rank,P);if(k==='tax')return estateCard(g,rank);const tr=v.toolE?v.tool/v.toolE:1,sr=v.selfE?v.self/v.selfE:1;
+  $('goals').innerHTML=shownSelected().map((k,rank)=>{
+    const g=GOALS[k],v=gv(k,li),pv=gv(k,pi);if(k==='personal')return policyCard(g,rank);if(k==='family')return familyCard(g,rank);return '';if(k==='edu')return eduCard(g,rank,P);if(k==='dream')return stageCard(k,g,rank,P);if(k==='tax')return estateCard(g,rank);const tr=v.toolE?v.tool/v.toolE:1,sr=v.selfE?v.self/v.selfE:1;
     let hero='',side='',wide=false;
     const avgAlloc=S.rows.length?S.rows.slice(-6).reduce((s,r)=>s+(r.alloc[k]||0),0)/Math.min(6,S.rows.length):(Number(g.selfPlan)||0);
     if(!g.configured||S.editing[k])return `<article class="card goal" style="--c:${g.c};--t:${g.t}" data-k="${k}"><div class="goal-top"></div><div class="goal-in"><div class="g-head"><div class="g-icon">${icon(g.icon)}<span class="g-rank">${rank+1}</span></div><div class="g-title"><div class="k">${g.en} · ${g.sw}</div><h3>${g.label}｜${g.title}</h3><p>${g.note}</p></div><div class="g-deltas"><div class="g-move edit-only"><button data-mv="-1">▲</button><button data-mv="1">▼</button></div></div></div>${setupForm(k)}</div></article>`;
@@ -3630,7 +3665,7 @@ function renderGoals(P){
         <div class="ratios"><div class="ratio"><div class="top"><span>規劃工具 實際/預期</span><b>${pct(tr)}</b></div><div class="trk"><div style="width:${clamp(tr/1.2,0,1)*100}%;background:${g.c}"></div><i></i></div></div>
           <div class="ratio"><div class="top"><span>自己累積 實際/預期</span><b style="color:${sr<.97?'var(--warn)':'inherit'}">${pct(sr)}</b></div><div class="trk"><div style="width:${clamp(sr/1.2,0,1)*100}%;background:${sr<.97?'#c8742e':g.c}"></div><i></i></div></div></div>
         ${wdBoxHTML(k,null)}<div class="insight">${icon('bulb',16)}<span>${insight(k,v,P)}</span></div></div>
-    </div></article>`;}).join('');
+    </div></article>`;}).join('')+planPanelsHTML();
   const G=$('goals');
   G.querySelectorAll('[data-sugo]').forEach(b=>b.onclick=()=>{const k=b.dataset.sugo,g=GOALS[k];const card=b.closest('.goal');const vals={};card.querySelectorAll('[data-su]').forEach(e=>vals[e.dataset.su]=e.type==='number'?(e.value===''?0:Number(e.value)):e.value.trim());
     if(!(vals.target>0)){$('suMsg-'+k).innerHTML='<b style="color:var(--warn)">請先填入目標金額（大於 0）</b>';return;}
@@ -3639,7 +3674,7 @@ function renderGoals(P){
   G.querySelectorAll('[data-sucancel]').forEach(b=>b.onclick=()=>{S.editing[b.dataset.sucancel]=false;renderAll();});
   G.querySelectorAll('[data-suedit]').forEach(b=>b.onclick=()=>{S.editing[b.dataset.suedit]=true;renderAll();});
   G.querySelectorAll('.step-tg').forEach(e=>e.onclick=()=>{if(document.body.classList.contains('present'))return;const st=GOALS.tax.stepsDone;const i=+e.dataset.step;st[i]=!st[i];renderAll();});
-  wirePolicy();decorateGoals();$('goals').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const k=b.closest('.goal').dataset.k;const i=S.selected.indexOf(k),j=i+Number(b.dataset.mv);if(j<0||j>=S.selected.length)return;[S.selected[i],S.selected[j]]=[S.selected[j],S.selected[i]];renderAll();});
+  wirePolicy();decorateGoals();$('goals').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const k=b.closest('.goal').dataset.k;if(!shownNeed(k))return;moveShown(k,Number(b.dataset.mv));renderAll();});
 }
 
 /* ============ golden triangle ============ */
@@ -3751,8 +3786,8 @@ function listRows(arr,key,tagged){
   if(!arr.length)return `<div class="list-empty">${key==='fixed'?'尚無固定支出・點「＋新增項目」逐項輸入（房租、孝親費、伙食…）':'尚無項目・點「＋新增項目」'}</div>`;
   return arr.map((it,i)=>{const amt=`<input class="amt num" data-l="${key}" data-i="${i}" data-f="a" type="number" value="${it.a||''}" placeholder="${tagged?SAVE_HINT:'金額'}"${tagged?` title="${SAVE_HINT}"`:''}>`;
   return `<div class="list-row ${tagged?'tagged':''}${withO?' has-o':''}">${withO?`<button type="button" class="o-chip ${originOf(it)==='new'?'is-new':'is-old'}" data-o="${key}" data-i="${i}" aria-label="${originOf(it)==='new'?'新':'原有'}">${originOf(it)==='new'?'新':'原有'}</button>`:''}<input data-l="${key}" data-i="${i}" data-f="n" value="${esc(it.n)}" placeholder="項目名稱">${withO?`<div class="amt-col">${amt}${divInput(it,key,i)}</div>`:amt}<button class="rm edit-only" data-rm="${key}" data-i="${i}">×</button>
-   ${tagged?(()=>{const sel=S.selected.includes(it.g);const has=!!GOALS[it.g];const opts=S.selected.map(k=>`<option value="${k}" ${it.g===k?'selected':''}>${GOALS[k].label}</option>`).join('')+(sel?'':has?`<option value="${it.g}" selected>${GOALS[it.g].label}（未選）</option>`:`<option value="" selected>未指定需求</option>`);
-   return `<div class="tag-sel">↳ 所屬<select class="tag-pick" data-tag="${key}" data-i="${i}" style="background:${sel?GOALS[it.g].c:'#b9b6ae'}">${opts}</select>${sel?'':has?'<span class="tag-unsel" title="此項目所屬需求目前未選，不計入任何目標">未選需求・暫不計入</span>':`<span class="tag-unsel">${S.selected.length?'請選擇所屬需求':'先到「六大需求」選擇需求'}</span>`}</div>`;})():''}</div>`;}).join('');
+   ${tagged?(()=>{const vis=shownSelected();const sel=vis.includes(it.g);const has=!!(GOALS[it.g]&&shownNeed(it.g));const opts=vis.map(k=>`<option value="${k}" ${it.g===k?'selected':''}>${GOALS[k].label}</option>`).join('')+(sel?'':has?`<option value="${it.g}" selected>${GOALS[it.g].label}（未選）</option>`:`<option value="" selected>未指定需求</option>`);
+   return `<div class="tag-sel">↳ 所屬<select class="tag-pick" data-tag="${key}" data-i="${i}" style="background:${sel?GOALS[it.g].c:'#b9b6ae'}">${opts}</select>${sel?'':has?'<span class="tag-unsel" title="此項目所屬需求目前未選，不計入任何目標">未選需求・暫不計入</span>':`<span class="tag-unsel">${S.selected.length?'請選擇所屬需求':'先到「客戶規劃紀錄」選擇需求'}</span>`}</div>`;})():''}</div>`;}).join('');
 }
 function renderGT(){
   if(!viewSnap())migrateLiveAssets();
@@ -3857,12 +3892,12 @@ function updateGT(){
 }
 
 /* ============ review log ============ */
-function allocBar(a){const t=KEYS.reduce((s,k)=>s+a[k],0)||1;return `<div class="alloc-w"><div class="alloc" title="${KEYS.map(k=>GOALS[k].label+' '+fmt(a[k])).join('\n')}">${S.selected.concat(KEYS.filter(k=>!S.selected.includes(k))).map(k=>`<div style="width:${a[k]/t*100}%;background:${GOALS[k].c};${S.selected.includes(k)?'':'opacity:.35'}"></div>`).join('')}</div><span class="gap-tag">${KEYS.slice().sort((x,y)=>a[y]-a[x]).filter(k=>a[k]>0).slice(0,3).map(k=>GOALS[k].label.slice(0,2)+' '+fmtW(a[k])).join('・')}</span></div>`;}
-function logAllocText(a){if(!a)return '—';const parts=KEYS.filter(k=>a[k]>0).map(k=>GOALS[k].label+' '+fmt(a[k]));return parts.length?parts.join('、'):'—';}
+function allocBar(a){const ks=SHOW_NEEDS;const t=ks.reduce((s,k)=>s+(Number(a&&a[k])||0),0)||1;return `<div class="alloc-w"><div class="alloc" title="${ks.map(k=>GOALS[k].label+' '+fmt(a&&a[k])).join('\n')}">${ks.map(k=>`<div style="width:${((Number(a&&a[k])||0)/t*100)}%;background:${GOALS[k].c};${S.selected.includes(k)?'':'opacity:.35'}"></div>`).join('')}</div><span class="gap-tag">${ks.slice().sort((x,y)=>(Number(a&&a[y])||0)-(Number(a&&a[x])||0)).filter(k=>(Number(a&&a[k])||0)>0).map(k=>GOALS[k].label.slice(0,2)+' '+fmtW(a[k])).join('・')}</span></div>`;}
+function logAllocText(a){if(!a)return '—';const parts=SHOW_NEEDS.filter(k=>a[k]>0).map(k=>GOALS[k].label+' '+fmt(a[k]));return parts.length?parts.join('、'):'—';}
 function renderLogCards(P){
   const box=$('logCards'); if(!box) return;
   const editable=S.freq==='m';
-  const emptyHtml=emptyBox('新增第一筆檢視紀錄','建議每月記錄一次：收入、固定支出、投資、儲蓄與資產淨值。系統會自動算出淨增長、理論淨值與額外支出，並更新六大需求進度。'+(draftGt().income>0?'<br>已可由「理財金三角」帶入本期草稿。':''),'<button class="btn primary edit-only" id="firstAddCard">＋ 新增第一筆檢視紀錄</button>');
+  const emptyHtml=emptyBox('新增第一筆檢視紀錄','建議每月記錄一次：收入、固定支出、投資、儲蓄與資產淨值。系統會自動算出淨增長、理論淨值與額外支出，並更新保障進度。'+(draftGt().income>0?'<br>已可由「理財金三角」帶入本期草稿。':''),'<button class="btn primary edit-only" id="firstAddCard">＋ 新增第一筆檢視紀錄</button>');
   if(!P.length){box.innerHTML=emptyHtml;const b=$('firstAddCard');if(b)b.onclick=()=>openModal(-1);return;}
   const field=(lb,val,wide)=>`<div class="${wide?'lc-wide':''}"><dt>${lb}</dt><dd>${val}</dd></div>`;
   const item=(title,sub,fields,edit)=>`<article class="lc-item"><div class="lc-h"><b>${title}</b>${sub?`<span class="gap-tag">${sub}</span>`:''}</div><dl class="lc-grid">${fields}</dl>${edit?`<div class="lc-acts">${edit}</div>`:''}</article>`;
@@ -3872,20 +3907,20 @@ function renderLogCards(P){
     const nd=pi>0?needDiff(S.rows[pi-1].needs,p.last.needs):{add:[],rm:[]};
     const noteHtml=(periodNoteChips(p)||'—')+(nd.add.length||nd.rm.length?`<div style="margin-top:4px">${needChips(nd)}</div>`:'');
     return item(esc(p.label), p.n>1?`・${p.n}期`:'',
-      field('開始日',esc(p.label))+field('收入',fmt(p.income))+field('固定支出',fmt(p.fixed))+field('儲蓄',investCellHtml(p))+field('資產淨值','<b>'+fmt(p.netWorth)+'</b>')+(UIX.adv?field('身價已累積',pvFaceText(p.last)):'')+field('理論淨值',fmt(p.theo))+field('淨增長',(p.growth<0?'−':'')+fmt(Math.abs(p.growth)))+field('額外支出',fmt(p.extra))+field('備註',noteHtml,true)+(UIX.adv?field('分配到六大需求',allocBar(p.alloc)+'<div class="lc-alloc-txt">'+logAllocText(p.alloc)+'</div>',true):''),
+      field('開始日',esc(p.label))+field('收入',fmt(p.income))+field('固定支出',fmt(p.fixed))+field('儲蓄',investCellHtml(p))+field('資產淨值','<b>'+fmt(p.netWorth)+'</b>')+(UIX.adv?field('身價已累積',pvFaceText(p.last)):'')+field('理論淨值',fmt(p.theo))+field('淨增長',(p.growth<0?'−':'')+fmt(Math.abs(p.growth)))+field('額外支出',fmt(p.extra))+field('備註',noteHtml,true)+(UIX.adv?field('分配到保障',allocBar(p.alloc)+'<div class="lc-alloc-txt">'+logAllocText(p.alloc)+'</div>',true):''),
       editBtn(p.last.i));
   }).join('');
   const base=item('面談','期初', field('開始日',esc(BASE.date||'—'))+field('資產淨值',fmt(BASE.netWorth))+field('備註','期初淨值（金三角初次會談）',true), '');
   const rows=rowsX(); const T=k=>rows.reduce((s,r)=>s+r[k],0); const ta={}; KEYS.forEach(k=>ta[k]=rows.reduce((s,r)=>s+(r.alloc[k]||0),0));
   const L=rows[rows.length-1];
-  const foot=L?item('累計','', field('收入',fmt(T('income')))+field('固定支出',fmt(T('fixed')))+field('儲蓄',fmt(T('invest')))+field('資產淨值',fmt(L.netWorth))+field('淨增長',fmt(L.netWorth-BASE.netWorth))+field('額外支出',fmt(T('extra')))+(UIX.adv?field('分配到六大需求',allocBar(ta)+'<div class="lc-alloc-txt">'+logAllocText(ta)+'</div>',true):''), ''):'';
+  const foot=L?item('累計','', field('收入',fmt(T('income')))+field('固定支出',fmt(T('fixed')))+field('儲蓄',fmt(T('invest')))+field('資產淨值',fmt(L.netWorth))+field('淨增長',fmt(L.netWorth-BASE.netWorth))+field('額外支出',fmt(T('extra')))+(UIX.adv?field('分配到保障',allocBar(ta)+'<div class="lc-alloc-txt">'+logAllocText(ta)+'</div>',true):''), ''):'';
   box.innerHTML=cards+base+foot;
   box.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openModal(+b.dataset.edit));
 }
 function renderLog(P){
   const editable=S.freq==='m';
-  const head=`<thead><tr><th class="l">開始日 <span class="sort-tag">新→舊</span></th><th>收入</th><th>固定支出</th><th>儲蓄</th><th>資產淨值</th>${UIX.adv?'<th>身價已累積</th>':''}<th>理論淨值</th><th>淨增長</th><th class="extra">額外支出</th><th class="l">備註</th>${UIX.adv?`<th class="l">分配到六大需求 <span style="font-weight:400;color:var(--muted)">(${S.selected.map(k=>`<i class="dot" style="background:${GOALS[k].c}"></i>`).join('')})</span></th>`:''}<th class="edit-only"></th></tr></thead>`;
-  if(!P.length){$('logTbl').innerHTML=head+`<tbody><tr><td colspan="${UIX.adv?13:10}" class="l" style="padding:0;border:0">${emptyBox('新增第一筆檢視紀錄','建議每月記錄一次：收入、固定支出、投資、儲蓄與資產淨值。系統會自動算出淨增長、理論淨值與額外支出，並更新六大需求進度。'+(draftGt().income>0?'<br>已可由「理財金三角」帶入本期草稿。':''),'<button class="btn primary edit-only" id="firstAdd">＋ 新增第一筆檢視紀錄</button>')}</td></tr></tbody>`;$('firstAdd').onclick=()=>openModal(-1);renderLogCards(P);}
+  const head=`<thead><tr><th class="l">開始日 <span class="sort-tag">新→舊</span></th><th>收入</th><th>固定支出</th><th>儲蓄</th><th>資產淨值</th>${UIX.adv?'<th>身價已累積</th>':''}<th>理論淨值</th><th>淨增長</th><th class="extra">額外支出</th><th class="l">備註</th>${UIX.adv?`<th class="l">分配到保障 <span style="font-weight:400;color:var(--muted)">(${shownSelected().map(k=>`<i class="dot" style="background:${GOALS[k].c}"></i>`).join('')})</span></th>`:''}<th class="edit-only"></th></tr></thead>`;
+  if(!P.length){$('logTbl').innerHTML=head+`<tbody><tr><td colspan="${UIX.adv?13:10}" class="l" style="padding:0;border:0">${emptyBox('新增第一筆檢視紀錄','建議每月記錄一次：收入、固定支出、投資、儲蓄與資產淨值。系統會自動算出淨增長、理論淨值與額外支出，並更新保障進度。'+(draftGt().income>0?'<br>已可由「理財金三角」帶入本期草稿。':''),'<button class="btn primary edit-only" id="firstAdd">＋ 新增第一筆檢視紀錄</button>')}</td></tr></tbody>`;$('firstAdd').onclick=()=>openModal(-1);renderLogCards(P);}
   else{
   const base=`<tr style="color:var(--muted)"><td class="l num">${BASE.date||'—'}<span class="gap-tag"> 面談</span></td><td colspan="3"></td><td class="num">${fmt(BASE.netWorth)}</td>${UIX.adv?`<td class="num face">${pvFaceText({date:BASE.date})}</td>`:''}<td colspan="${UIX.adv?5:4}" class="l gap-tag">期初淨值（金三角初次會談）</td><td class="edit-only"></td></tr>`;
   const body=P.slice().reverse().map(p=>{const pi=p.first.i;const nd=pi>0?needDiff(S.rows[pi-1].needs,p.last.needs):{add:[],rm:[]};return `<tr><td class="l num">${esc(p.label)}${p.n>1?`<span class="gap-tag"> ・${p.n}期</span>`:''}</td><td class="num">${fmt(p.income)}</td><td class="num">${fmt(p.fixed)}</td><td class="num inv">${investCellHtml(p)}</td>
@@ -3965,7 +4000,7 @@ function openModal(idx){
     r={date,income,ye,fixed,prem,invest:inv,netWorth:(last?last.netWorth:base0)+income+ye-fixed-prem,note:'',alloc:allocActive(inv,0,DG.selected),tool,needs:DG.selected.slice()};}
   else r=JSON.parse(JSON.stringify(S.rows[idx]));
   const investShow=(isNew&&last&&Array.isArray(last.investItems)&&last.investItems.length)?investItemsToText(last.investItems):investFieldValue(r);
-  const rn=r.needs||S.selected;const showK=KEYS.filter(k=>(rn.includes(k)&&(!isNew||needActive(k)))||r.alloc[k]>0);
+  const rn=r.needs||S.selected;const showK=SHOW_NEEDS.filter(k=>(rn.includes(k)&&(!isNew||needActive(k)))||(r.alloc&&r.alloc[k]>0));
   const prev=isNew?(last?last.netWorth:base0):(idx>0?S.rows[idx-1].netWorth:BASE.netWorth);const isFirst=(isNew&&!last)||idx===0;
   const cats=[...new Set(S.rows.flatMap(x=>noteItems(x.note).map(it=>it.n).filter(Boolean)))];
   const theo0=theoIsSet(r)?Number(r.theo):theoSug(prev,r.income,r.ye,r.fixed,r.prem);
@@ -3976,8 +4011,8 @@ function openModal(idx){
     <label><span class="lb">理論淨值 <span class="auto-tag">自動，可改</span></span><input id="c_theo" class="num" type="number" value="${theo0}"></label><label><span class="lb">淨增長 <span class="auto-tag">自動</span></span><div class="calc num" id="c_growth"></div></label><label><span class="lb">額外支出 <span class="auto-tag">自動</span></span><div class="calc num" id="c_extra" style="background:#f4f7dd"></div></label>
     <label>備註<input id="f_note" list="noteList" value="${esc(r.note)}" placeholder="例：旅遊、婚禮、機車"><datalist id="noteList">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist><span class="fld-hint" id="noteHint" hidden></span></label>${isFirst?`<label>面談時資產淨值<input id="f_base" type="number" value="${base0||''}" placeholder="例 1000000"></label>`:''}
     <details class="theo-how m" style="grid-column:1/-1"><summary>怎麼算？</summary><div class="th-f">理論淨值 ＝ 上期淨值 ＋ 本期收入（月收入×月數＋年終）－ 固定支出 － 保費</div><div class="th-n num" id="c_how"></div></details></div>
-   <div class="rv-x"><div class="mod-sub">分配到已選需求 <span id="allocSum"></span><span>本期需求：${rn.map(k=>GOALS[k].label).join('、')}</span><button class="btn sm ghost" id="autoAlloc" style="margin-left:auto">依規劃比例自動分配</button></div>${isNew?allocNote(rn):''}
-   <div class="fgrid">${showK.length?'':'<div class="lbl" style="grid-column:1/-1">尚未選擇需求・投資／儲蓄暫不分配（可先到「六大需求」點選）</div>'}${showK.map(k=>`<label><span><i class="dot" style="background:${GOALS[k].c}"></i>${GOALS[k].label}${rn.includes(k)?'':' <span class="tag-unsel">未選</span>'}</span><input type="number" data-al="${k}" value="${r.alloc[k]}"></label>`).join('')}</div>
+   <div class="rv-x"><div class="mod-sub">分配到已選需求 <span id="allocSum"></span><span>本期需求：${rn.filter(shownNeed).map(k=>GOALS[k].label).join('、')}</span><button class="btn sm ghost" id="autoAlloc" style="margin-left:auto">依規劃比例自動分配</button></div>${isNew?allocNote(rn.filter(shownNeed)):''}
+   <div class="fgrid">${showK.length?'':'<div class="lbl" style="grid-column:1/-1">尚未選擇需求・投資／儲蓄暫不分配（可先到「客戶規劃紀錄」點選）</div>'}${showK.map(k=>`<label><span><i class="dot" style="background:${GOALS[k].c}"></i>${GOALS[k].label}${rn.includes(k)?'':' <span class="tag-unsel">未選</span>'}</span><input type="number" data-al="${k}" value="${r.alloc[k]}"></label>`).join('')}</div>
    ${eduSplitHTML(r,isNew)}${dreamSplitHTML(r,isNew)}${payoutModalHTML(r,isNew)}${stagePayHTML(r,isNew)}<div class="mod-sub">規劃工具現值（對帳單／保額）<span>用於「工具預期 vs 實際」</span></div>
    <div class="fgrid">${showK.map(k=>`<label><span><i class="dot" style="background:${GOALS[k].c}"></i>${GOALS[k].toolShort}<span style="color:#b0b4ba"> · 預期 ${fmt(toolExp(GOALS[k],mIdx(r.date)))}</span></span><input type="number" data-tl="${k}" value="${r.tool[k]}"></label>`).join('')}</div>
    ${ctModalHTML(r)}${wdModalHTML(r)}</div><div class="mod-foot">${isNew?'':'<button class="btn" id="m_del" style="margin-right:auto;color:var(--bad)">刪除此期</button>'}<button class="btn" id="m_cancel">取消</button><button class="btn primary" id="m_save">儲存並更新</button></div>`;
@@ -3994,7 +4029,7 @@ function openModal(idx){
   if(!isNew)$('m_del').onclick=()=>{S.rows.splice(idx,1);closeModal();renderAll();};
   $('m_save').onclick=()=>{const invP=parseInvest($('f_invest').value);if(!invP.ok||!isFinite(invP.total)){const el=$('f_invest');if(el){el.classList.add('bad');el.focus();}const err=$('investErr');if(err){err.hidden=false;err.textContent='認不出金額，請改成數字或「名稱 金額」';}return;}const o={date:$('f_date').value.trim(),income:val('f_income'),ye:val('f_ye'),fixed:val('f_fixed'),prem:val('f_prem'),invest:invP.total,netWorth:val('f_nw'),note:$('f_note').value.trim(),alloc:Object.assign({},...KEYS.map(k=>({[k]:0}))),tool:Object.assign({},r.tool),needs:rn.slice()};if(invP.items)o.investItems=invP.items.map(it=>({n:it.n,a:it.a,o:it.o}));if(theoEdited)o.theo=val('c_theo');if($('f_face')&&$('f_face').value!=='')o.faceAccum=Number($('f_face').value)||0;
     document.querySelectorAll('[data-al]').forEach(e=>o.alloc[e.dataset.al]=Number(e.value)||0);if(!UIX.adv){const sum=KEYS.reduce((a,k)=>a+(+o.alloc[k]||0),0);if(sum!==o.invest){const a=(isNew?allocActive:defaultAlloc)(o.invest,0,rn);KEYS.forEach(k=>o.alloc[k]=a[k]||0);}}document.querySelectorAll('[data-tl]').forEach(e=>o.tool[e.dataset.tl]=Number(e.value)||0);{const es=document.querySelectorAll('[data-eds]');if(es.length){o.eduSplit={};es.forEach(e=>o.eduSplit[e.dataset.eds]=Number(e.value)||0);}else if(r.eduSplit)o.eduSplit=r.eduSplit;const po=document.querySelectorAll('[data-po]');if(po.length){o.payout=Object.assign({},r.payout||{});po.forEach(e=>{const [id,f]=e.dataset.po.split('|');o.payout[id]=o.payout[id]||{p:'',d:''};o.payout[id][f]=e.value===''?'':Number(e.value);});}else if(r.payout)o.payout=r.payout;}
-    if($('f_base'))BASE.netWorth=val('f_base');if(!BASE.date)BASE.date=o.date;{const W=wdCollect();if(W.length)o.wd=W;const CT=ctCollect();if(CT.length)o.contrib=CT;const ds=document.querySelectorAll('[data-dss]');if(ds.length){o.dsplit={};ds.forEach(e=>o.dsplit[e.dataset.dss]=Number(e.value)||0);}else if(r.dsplit)o.dsplit=r.dsplit;}if(isNew)S.rows.push(o);else S.rows[idx]=o;S.rows.sort((a,b)=>mIdx(a.date)-mIdx(b.date));closeModal();renderAll();};
+    if($('f_base'))BASE.netWorth=val('f_base');if(!BASE.date)BASE.date=o.date;{const W=wdCollect();if(W.length)o.wd=W;const CT=ctCollect();if(CT.length)o.contrib=CT;const ds=document.querySelectorAll('[data-dss]');if(ds.length){o.dsplit={};ds.forEach(e=>o.dsplit[e.dataset.dss]=Number(e.value)||0);}else if(r.dsplit)o.dsplit=r.dsplit;}copyRemovedKeys(o,r);if(isNew)S.rows.push(o);else S.rows[idx]=o;S.rows.sort((a,b)=>mIdx(a.date)-mIdx(b.date));closeModal();renderAll();};
   $('mb').classList.add('open');
 }
 function closeModal(){$('mb').classList.remove('open');}
@@ -4007,7 +4042,7 @@ function setTab(t,scroll){TAB=t;try{sessionStorage.setItem('fintrackTab',t);}cat
   document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('on',p.dataset.panel===t));
   if(scroll){const bar=$('tabbar');const top=bar.getBoundingClientRect().top+scrollY-($('tabbar').offsetTop?0:0);const stick=parseFloat(getComputedStyle(bar).top)||0;if(scrollY>top-stick)window.scrollTo({top:top-stick,behavior:'smooth'});}}
-function tabBadges(){const P=periods();const L=P[P.length-1];$('tbGoals').textContent=S.selected.length?S.selected.length+'項・'+pct(avgComp(L?L.last.i:-1)):'未選';
+function tabBadges(){const P=periods();const L=P[P.length-1];$('tbGoals').textContent=shownSelected().length?shownSelected().length+'項・'+pct(avgComp(L?L.last.i:-1)):'未選';
   const n=gtNow();const okN=[gtStatus('life',n.life,n.income*.5),gtStatus('risk',n.risk,n.income*.1),gtStatus('invest',n.invest,n.income*.4)].filter(Boolean).length;$('tbGT').textContent=n.income?okN+'/3 合理':'待建立';
   $('tbLog').textContent=S.rows.length+' 期';}
 function syncTbH(){document.documentElement.style.setProperty('--tb-h',document.querySelector('.topbar').offsetHeight+'px');}
@@ -4050,7 +4085,7 @@ function fitPrint(){document.querySelectorAll('#goals .print-brk').forEach(e=>e.
   document.body.classList.remove('pdfm');polFitCmp();}
 function preparePrint(){document.body.classList.add('printing');renderLinked();if(S.gt.view!=null)setView(null);const d=new Date();const roc=(d.getFullYear()-1911)+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
   const nm=((S.client&&S.client.name)||((document.querySelector('.client-name')||{}).textContent)||'').trim()||'（未填）';
-  $('printHead').innerHTML=`<div><h1>財務規劃書</h1><div style="font-size:12px;margin-top:4px">客戶：<b>${esc(nm)}</b>${clientBirth()?`（${bdRoc(clientBirth())}｜${clientAge()} 歲）`:''}　・　已選需求 ${S.selected.length} 項</div></div><div class="m">製表日期 ${roc}<br>顧問 王盛嶢・御謙VIP菁英會<br>本報告僅供規劃參考</div>`;
+  $('printHead').innerHTML=`<div><h1>財務規劃書</h1><div style="font-size:12px;margin-top:4px">客戶：<b>${esc(nm)}</b>${clientBirth()?`（${bdRoc(clientBirth())}｜${clientAge()} 歲）`:''}　・　已選需求 ${shownSelected().length} 項</div></div><div class="m">製表日期 ${roc}<br>顧問 王盛嶢・御謙VIP菁英會<br>本報告僅供規劃參考</div>`;
   mirrorControls();fitPrint();if(_prevTitle==null)_prevTitle=document.title;document.title=pdfName();document.body.classList.add('printing');}
 function endPrint(){if(_prevTitle!=null){document.title=_prevTitle;_prevTitle=null;}document.body.classList.remove('printing');unmirror();renderLinked();}
 window.addEventListener('beforeprint',preparePrint);window.addEventListener('afterprint',endPrint);
@@ -4083,17 +4118,44 @@ function undoInit(){if(!document.getElementById('undoBar'))document.body.insertA
   try{FAM();EDU();POL();STG();ESI();}catch(e){}UNDO.base=undoSnap();undoBtns();}
 undoInit();
 
+function cloneJson(v){return JSON.parse(JSON.stringify(v));}
+function mergeNeedList(live,orig){
+  if(!Array.isArray(orig))return Array.isArray(live)?live.slice():[];
+  const queue=(Array.isArray(live)?live:[]).filter(k=>REMOVED_NEEDS.indexOf(k)<0);
+  const merged=[];
+  orig.forEach(k=>{if(REMOVED_NEEDS.indexOf(k)>=0)merged.push(k);else if(queue.length)merged.push(queue.shift());});
+  queue.forEach(k=>merged.push(k));
+  return merged;
+}
+function mergeRemovedNeeds(out){
+  const src=removedKeep;
+  if(!src||!out||!out.S)return out;
+  const s=src.S||{},d=out.S;
+  if(src.G){out.G=out.G||{};REMOVED_NEEDS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(src.G,k))out.G[k]=cloneJson(src.G[k]);});}
+  ['edu','stage','estate','pv'].forEach(k=>{if(Object.prototype.hasOwnProperty.call(s,k))d[k]=cloneJson(s[k]);});
+  if(Array.isArray(s.selected))d.selected=mergeNeedList(d.selected,s.selected);
+  ['ach','gstat'].forEach(bag=>{if(s[bag]&&typeof s[bag]==='object'){d[bag]=d[bag]||{};REMOVED_NEEDS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(s[bag],k))d[bag][k]=cloneJson(s[bag][k]);});}});
+  if(Array.isArray(s.rows)&&Array.isArray(d.rows)){
+    const byDate={};s.rows.forEach(row=>{if(row&&row.date)byDate[row.date]=row;});
+    d.rows.forEach((dst,i)=>{const row=(dst&&dst.date&&byDate[dst.date])||s.rows[i];if(!row||!dst||(row.date&&dst.date&&row.date!==dst.date))return;copyRemovedKeys(dst,row);['eduSplit','payout','dsplit','wd','contrib'].forEach(k=>{if(Object.prototype.hasOwnProperty.call(row,k))dst[k]=cloneJson(row[k]);});if(Array.isArray(row.needs))dst.needs=mergeNeedList(dst.needs,row.needs);});
+  }
+  const ss=s.gt&&s.gt.snaps,ds=d.gt&&d.gt.snaps;
+  if(Array.isArray(ss)&&Array.isArray(ds))ss.forEach((sn,i)=>{const dst=ds[i];if(!sn||!dst||(sn.date&&dst.date&&sn.date!==dst.date))return;['edu','stage','estate'].forEach(k=>{if(Object.prototype.hasOwnProperty.call(sn,k))dst[k]=cloneJson(sn[k]);});if(Array.isArray(sn.needs))dst.needs=mergeNeedList(dst.needs,sn.needs);});
+  if(src.UIX&&src.UIX.more&&out.UIX){out.UIX.more=out.UIX.more||{};REMOVED_NEEDS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(src.UIX.more,k))out.UIX.more[k]=cloneJson(src.UIX.more[k]);});}
+  return out;
+}
 function ftExportState(){
   const o=JSON.parse(undoSnap());
   if(o.S)delete o.S.mode;
   o.BASE={date:BASE.date||'',netWorth:Number(BASE.netWorth)||0};
   o.FSTD=JSON.parse(JSON.stringify(FSTD));
   o.UIX={more:JSON.parse(JSON.stringify(UIX.more||{})),adv:!!UIX.adv,npAll:!!UIX.npAll};
-  return o;
+  return mergeRemovedNeeds(o);
 }
 function ftImportState(raw){
   const o=raw&&raw.S?raw:(raw&&raw.snap&&raw.snap.S?raw.snap:null);
   if(!o)return false;
+  try{removedKeep=JSON.parse(JSON.stringify(o));}catch(err){removedKeep=null;}
   const prevH=window.__ftHydrating;window.__ftHydrating=true;UNDO.busy=true;
   try{
     const incoming=JSON.parse(JSON.stringify(o.S||{}));delete incoming.mode;
