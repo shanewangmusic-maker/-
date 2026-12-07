@@ -323,6 +323,77 @@ html.embed .stage{padding-bottom:12px}
 .cost4{margin:10px 0 0;background:#F6E1E1;border:1.5px solid #E3B4B4;border-radius:12px;padding:8px 12px;font-size:13.5px;line-height:1.5;color:#3A1418;text-align:center}
 .cost4 em{color:var(--red);font-size:17px;font-weight:800;font-style:normal}
 .cost4 small{display:block;font-size:10.5px;color:#6b5050;font-weight:500;margin-top:3px;line-height:1.4}
+/* ================= v7 desktop 16:9 (html.wide only; phone untouched) ================= */
+.wideintro,.widestale{display:none}
+html.wide,html.wide body{height:100%;min-height:0;overflow:hidden;background:#d4d4d8}
+html.wide.embed,html.wide.embed body{background:#E6E6E8}
+html.wide body{display:block}
+html.wide #app{position:absolute;left:0;top:0;width:1280px;height:720px;max-width:none;min-height:0;transform-origin:0 0;overflow:hidden;
+  display:grid;grid-template-columns:400px 1fr;grid-template-rows:auto minmax(0,1fr) auto auto auto;
+  grid-template-areas:"form tabs" "form stage" "form nav" "form save" "form disc";background:#EFEFF1;box-shadow:0 0 40px rgba(0,0,0,.12)}
+html.wide #s0{grid-area:form;display:block;overflow-y:auto;overflow-x:hidden;padding:26px 22px 18px;background:#DADADF;z-index:3;box-shadow:inset -1px 0 0 rgba(31,46,90,.08)}
+html.wide #s0 .h1{font-size:32px;margin:0 0 4px}
+html.wide #s0 .intro{font-size:13px;margin:0 0 12px;line-height:1.55}
+html.wide #s0 .card{padding:14px 14px 16px;border-radius:16px}
+html.wide #s0 .fgrid{gap:12px 14px}
+html.wide #s0 .fld input{font-size:22px}
+html.wide #s0 .go{margin-top:14px;padding:12px;font-size:17px}
+html.wide #app.stale .widestale{display:block;position:sticky;bottom:-16px;z-index:2;margin:10px -4px -6px;padding:8px 10px;border-radius:10px;background:#F7EDCF;font-size:12.5px;color:var(--maroon);font-weight:700;box-shadow:0 -4px 12px rgba(31,46,90,.08)}
+html.wide .tabs{grid-area:tabs;padding:14px 26px 4px}
+html.wide .stage{grid-area:stage;overflow:hidden;padding:8px 30px 4px}
+html.wide .nav{grid-area:nav;padding:4px 26px 2px}
+html.wide .nbtn.next{max-width:300px}
+html.wide .nbtn.prev{min-width:130px}
+html.wide .savebar{grid-area:save;justify-content:flex-start;padding:2px 30px 0}
+html.wide .disc{grid-area:disc;padding:2px 80px 8px 30px}
+html.wide #app.form .tabs,html.wide #app.form .nav,html.wide #app.form .stage{display:none}
+html.wide #app.form .wideintro{display:flex;grid-area:stage;grid-row:1/4;flex-direction:column;justify-content:center;padding:0 70px;position:relative;z-index:2}
+.wideintro .wt{font-size:40px;line-height:1.35;color:var(--navy);margin:8px 0 14px}
+.wideintro .wt em{color:var(--red);font-style:normal}
+.wideintro .ws{font-size:16px;color:#44444c;font-weight:500;line-height:1.6;max-width:560px}
+.wideintro .wbag{width:84px;height:84px;margin-top:26px}
+.wideintro .wbag svg{width:100%;height:100%}
+html.wide .d-left{left:auto;right:4px;top:44%}
+html.wide .d-tr{width:250px}
+/* p1 規劃前: label | bar | tag on one row */
+html.wide #p1 .q{font-size:28px;margin:2px 0 2px}
+html.wide #p1 .mrow{display:grid;grid-template-columns:190px minmax(0,1fr) 250px;align-items:center;column-gap:16px;margin:14px 0 0}
+html.wide #p1 .mlab{flex-direction:column;align-items:flex-start;gap:0;margin:0}
+html.wide #p1 .tagl{margin:0}
+html.wide #p1 .endpill{margin:22px auto 0;max-width:620px}
+/* p2 規劃後: timeline left, summary right */
+html.wide #p2{grid-template-columns:auto minmax(0,1fr);column-gap:40px;align-items:center}
+html.wide #p2.show{display:grid}
+html.wide #p2>.eyebrow,html.wide #p2>.ttl{grid-column:1/-1}
+html.wide #p2 .tlwrap{grid-column:1;grid-row:3/span 2;margin:0}
+html.wide #p2 .sum{grid-column:2;grid-row:3;align-self:end}
+html.wide #p2 .note{grid-column:2;grid-row:4;align-self:start;text-align:left}
+/* p3 試算圖表: sliders left, bars right */
+html.wide #p3{grid-template-columns:360px minmax(0,1fr);column-gap:28px;align-items:start}
+html.wide #p3.show{display:grid}
+html.wide #p3>.eyebrow,html.wide #p3>.racet{grid-column:1/-1}
+html.wide #p3 .tuner.wi{grid-column:1}
+html.wide #p3 #race{grid-column:2}
+html.wide #p3 .bars{margin-top:0}
+/* p4 規劃統整: timeline + sources + buttons left, branches + cost right (like the PPT) */
+html.wide #p4{position:relative;grid-template-columns:250px minmax(0,1fr);column-gap:30px;align-items:start}
+html.wide #p4.show{display:grid}
+html.wide #p4 .life4{display:contents}
+html.wide #p4 .life4>.eyebrow{grid-column:1/-1;grid-row:1}
+html.wide #p4 .dmode{top:-2px}
+html.wide #p4 .n30{grid-column:1;grid-row:2}
+html.wide #p4 .tline{grid-column:1;grid-row:3}
+html.wide #p4 .n37{grid-column:1;grid-row:4}
+html.wide #p4 .cap4{grid-column:1;grid-row:5}
+html.wide #p4 .srcs{grid-column:1;grid-row:6;grid-template-columns:1fr}
+html.wide #p4 .warnbox{grid-column:2;grid-row:2/span 5}
+html.wide #p4 .yfork{grid-column:2;grid-row:2;align-self:end}
+html.wide #p4 .brs{grid-column:2;grid-row:3/span 4;align-self:start}
+html.wide #p4 .life,html.wide #p4 .cost4{grid-column:2;grid-row:7}
+html.wide #p4 .endpill{grid-column:2;grid-row:8}
+html.wide #p4 .life4>.note{grid-column:2;grid-row:9;margin-top:4px}
+html.wide #p4 .kitbtns{grid-column:1;grid-row:7/span 2;flex-direction:column;margin:10px 0 0;align-self:start}
+html.wide #p4 .kitmsg{grid-column:1;grid-row:9;font-size:11px}
 </style>
 </head>
 <body>
@@ -354,9 +425,17 @@ html.embed .stage{padding-bottom:12px}
       <div class="fgrid" id="fgrid"></div>
       <button class="go" id="goBtn">試算 →</button>
       <div class="gohint" id="goHint"></div>
+      <div class="widestale" id="wideStale">數字改了，按「試算」更新右邊畫面。</div>
     </div>
   </section>
 
+  <!-- desktop placeholder (html.wide, before the first 試算) -->
+  <div class="wideintro" id="wideIntro">
+    <div class="eyebrow">信用活化 · 公版試算</div>
+    <div class="wt">填好左邊的數字，<br>按「<em>試算</em>」開始播放</div>
+    <div class="ws">會依序播放 規劃前 → 規劃後 → 規劃統整 → 試算圖表，最後可下載成 PPT。</div>
+    <div class="wbag"><svg><use href="#bagicon"/></svg></div>
+  </div>
   <!-- steps -->
   <div class="tabs" id="tabs">
     <button class="tab" data-go="1">規劃前</button>
@@ -855,6 +934,8 @@ function render4(c){
 function fitTL(){
   const w=document.getElementById('tlwrap'),t=document.getElementById('tl');
   if(!w||!t)return;
+  if(typeof KIT_WIDE!=='undefined'&&KIT_WIDE){const sc=Math.min(1.12,Math.max(.6,(document.getElementById('stage').clientHeight-100)/420));t.style.transform=`scale(${sc})`;w.style.height=(420*sc)+'px';w.style.width=(360*sc)+'px';t.style.left='0px';return}
+  w.style.width='';
   const avail=document.getElementById('stage').clientWidth-32;
   if(avail<=0)return;
   const sc=Math.min(1.2,avail/360);
@@ -1005,6 +1086,7 @@ function refresh(){
   updateGo();
   markDirty();
   if(!formReady())return;
+  if(KIT_WIDE&&document.getElementById('app').classList.contains('steps')&&!kitForce){document.getElementById('app').classList.add('stale');return}   // desktop: keep the result on screen until 試算
   const c=calc();
   render1(c);render2(c);render3(c);render4(c);
   document.getElementById('assume').textContent=c.T.ASSUME;
@@ -1053,6 +1135,7 @@ function play(){
   }
 }
 function go(n,dir){
+  if(n<=0&&KIT_WIDE&&document.getElementById('app').classList.contains('steps')){const i=document.querySelector('#fgrid input');if(i)i.focus();return}   // desktop: the form is always on the left
   if(n<0)n=0;if(n>4)n=4;
   const prev=cur;cur=n;
   stopAnims();
@@ -1078,7 +1161,8 @@ function prev(){const i=ORDER.indexOf(cur);go(i>0?ORDER[i-1]:0,-1)}
 function start(){
   if(!formReady()){updateGo(true);return}
   document.querySelectorAll('#fgrid input[data-k]').forEach(i=>{if(i.value===''||!Number.isFinite(+i.value)){i.value=S[i.dataset.k]}});
-  refresh();go(1,1);autoSave();
+  document.getElementById('app').classList.remove('stale');
+  kitForce=true;refresh();kitForce=false;go(1,1);autoSave();
 }
 
 /* swipe + keys */
@@ -1213,8 +1297,27 @@ if(KIT_EMBED){
   if(window.ResizeObserver)new ResizeObserver(sched).observe(document.getElementById('app'));
   window.addEventListener('load',sched);setInterval(postHeight,1000);
 }
+/* ---- v7 desktop 16:9: html.wide when ≥ 900px wide and landscape (embed: width only, the CRM frame follows our height) ---- */
+var KIT_WIDE=false, kitForce=false;
+function wideCheck(){
+  const W=window.innerWidth, H=window.innerHeight, a=document.getElementById('app');
+  const on=W>=900&&(KIT_EMBED||W>H);
+  if(on!==KIT_WIDE){
+    KIT_WIDE=on;document.documentElement.classList.toggle('wide',on);
+    if(!on){a.style.transform='';a.style.left='';a.style.top='';if(a.classList.contains('stale')){a.classList.remove('stale');kitForce=true;refresh();kitForce=false}}
+  }
+  if(on){
+    const s=KIT_EMBED?W/1280:Math.min(W/1280,H/720);
+    a.style.transform=`scale(${s})`;
+    a.style.left=KIT_EMBED?'0px':Math.max(0,(W-1280*s)/2)+'px';a.style.top=KIT_EMBED?'0px':Math.max(0,(H-720*s)/2)+'px';
+  }
+  fitTL();
+  if(typeof postHeight==='function')postHeight();
+}
+window.addEventListener('resize',wideCheck);
+wideCheck();
 decor();applyBlank();buildInputs();refresh();applyHash();kitInit=true;
-window.__kitEmbed=KIT_EMBED;window.__kitBlank=()=>KIT_BLANK;window.__kitDirty=()=>kitDirty;window.__S=S;window.__calc=calc;window.__kitRecord=kitRecord;window.__kitInputs=kitInputs;
+window.__kitEmbed=KIT_EMBED;window.__kitBlank=()=>KIT_BLANK;window.__kitDirty=()=>kitDirty;window.__kitWide=()=>KIT_WIDE;window.__S=S;window.__calc=calc;window.__kitRecord=kitRecord;window.__kitInputs=kitInputs;
 })();
 </script>
 </body>
