@@ -65,6 +65,11 @@
         .row-actions .fintrack-dates { white-space: normal; text-align: center; }
         /* 小螢幕清單改卡片。桌面（>=1024）維持原本表格，.m-cards 不佔版面。 */
         .m-cards { display: none; }
+        /* 核心業績桌面列表：姓名與階段縮成內容寬，階段徽章貼在姓名右側。 */
+        .pipe-list th.col-fit,
+        .pipe-list td.col-fit { width: max-content; white-space: nowrap; }
+        .pipe-list th.col-stage,
+        .pipe-list td.col-stage { padding-left: 0.25rem; }
         #zlk_fab.zlk-fab-hold { display: none !important; }
         /* 視窗蓋過自來客按鈕（z-index 9998）。載入遮罩仍在最上層。關閉時 display:none，不改變桌面像素。 */
         body .fixed.inset-0:not(#loadingOverlay):not(#toast) { z-index: 10050 !important; }
@@ -5299,6 +5304,15 @@
                     c.id
                 );
             };
+            // 規劃保費＝成交登錄存下的首期保費（欄位 premium）。空白或 0 與編輯表單一樣視為未填。
+            const formatDealPremium = (c) => {
+                const raw = c ? c.premium : '';
+                if (raw == null || String(raw).trim() === '') return '—';
+                const n = Number(String(raw).replace(/,/g, ''));
+                if (!isFinite(n) || n === 0) return '—';
+                return '$' + n.toLocaleString();
+            };
+
             const pipelineMobileCard = (c) => {
                 const fycWan = (() => { const v = Number(c.category==='WON'?c.fyc:c.plannedFyc||0)/10000; return v%1===0 ? v : v.toFixed(2); })();
                 const comm = Number(c.category==='WON'?c.commission:c.plannedCommission||0).toLocaleString();
@@ -5493,14 +5507,14 @@
             if (viewMode === 'list') {
                 grid.innerHTML = `
                     <div class="desk-table w-full overflow-x-auto bg-white rounded-xl shadow-sm border border-slate-200">
-                        <table class="w-full text-left text-sm whitespace-nowrap">
+                        <table class="pipe-list w-full text-left text-sm whitespace-nowrap">
                             <thead class="bg-slate-50 text-slate-500 border-b">
-                                <tr><th class="p-3">姓名/公司</th><th class="p-3">聯絡資訊</th><th class="p-3">階段狀態</th><th class="p-3">商品/企劃</th><th class="p-3 text-right">預估/實領 FYC</th><th class="p-3 text-right">預估/實領佣金</th><th class="p-3 text-center">操作</th></tr>
+                                <tr><th class="p-3 col-fit">姓名/公司</th><th class="p-3 col-fit col-stage">階段狀態</th><th class="p-3">商品/企劃</th><th class="p-3 text-right">規劃保費</th><th class="p-3 text-right">預估/實領 FYC</th><th class="p-3 text-right">預估/實領佣金</th><th class="p-3 text-center">操作</th></tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100">
                                 ${safeMap(filtered, c => `
                                     <tr class="hover:bg-slate-50 transition">
-                                        <td class="p-3">
+                                        <td class="p-3 col-fit">
                                             <div class="flex items-center gap-1.5">
                                                 <p class="font-bold text-slate-800">${esc(c.name)}</p>
                                                 ${getAgentBadge(c.agentName)}
@@ -5508,15 +5522,13 @@
                                             <p class="text-[10px] text-slate-400 mt-1">${esc(c.company || '-')}</p>
                                             ${getTagsHtml(c.tags)}
                                         </td>
-                                        <td class="p-3">
-                                            <span onclick="copyToClipboard('${c.phone}', '電話')" class="text-xs font-medium text-slate-500 hover:text-blue-600 cursor-pointer flex items-center gap-1 w-max" title="點擊複製電話"><i class="fa-solid fa-copy text-[10px] text-slate-300"></i> ${esc(c.phone || '-')}</span>
-                                        </td>
-                                        <td class="p-3">
+                                        <td class="p-3 col-fit col-stage">
                                             ${isVerifyingCustomer(c) ? `<span class="bg-amber-50 text-amber-800 px-2 py-1 rounded text-xs font-bold border border-amber-200">核實中</span>` : (c.category==='WON' ? `<span class="bg-emerald-50 text-emerald-700 px-2 py-1 rounded text-xs font-bold border border-emerald-200">已成交</span>` : `<span class="bg-slate-100 px-2 py-1 rounded text-xs font-bold border border-slate-200 text-slate-600">${stageConfig[c.progress]?.label || ''}</span>`)}
                                         </td>
                                         <td class="p-3 text-xs">
                                             ${c.category==='WON' ? `<p class="font-bold text-slate-700">${esc(c.policyName)}</p><p class="text-slate-400">${c.productType}</p>` : `<p class="text-slate-500 max-w-[150px] truncate">${esc(c.plannedPolicyName || c.notes || '-')}</p>`}
                                         </td>
+                                        <td class="p-3 text-right font-bold text-slate-600">${formatDealPremium(c)}</td>
                                         <td class="p-3 text-right font-bold text-slate-600">
                                             ${(() => { const v = Number(c.category==='WON'?c.fyc:c.plannedFyc||0)/10000; return v%1===0 ? v : v.toFixed(2); })()} <span class="text-[10px] font-normal text-slate-400">C</span>
                                         </td>
