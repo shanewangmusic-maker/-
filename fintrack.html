@@ -530,7 +530,6 @@ body.printing .stk *,body.printing .stk{animation:none!important}body.printing .
 .goals > .plan-panel{grid-column:1/-1}
 body:not(.np-all) .np-grid.np-plan .np-btn:not(.on){display:flex}
 body.present .np-grid.np-plan .np-btn:not(.on){display:flex}
-.np-btn .np-sub2{display:block;font-size:11px;color:#8c929b;font-weight:500;letter-spacing:0;line-height:1.35;text-align:center}
 .plan-panel .btn[disabled]{opacity:.55;cursor:default}
 .plan-panel a.btn{text-decoration:none;display:inline-flex;align-items:center}
 /* 簡化 */
@@ -1472,7 +1471,7 @@ const REMOVED_NEEDS=['edu','retire','dream','tax'];
 const PLAN_DEFS=[
   {key:'creditActivation',label:'信用活化',sub:'',icon:'card'},
   {key:'propertyActivation',label:'房產活化',sub:'',icon:'home'},
-  {key:'coreAllocation',label:'核心配置規劃',sub:'利率變動型、分紅保單等',icon:'layers'}
+  {key:'coreAllocation',label:'核心配置規劃',icon:'layers'}
 ];
 const CREDIT_ACTIVATION_TEMPLATE_URL='';
 const PLAN_STATUS=['提案中','考慮中','已成交','暫不做'];
@@ -3588,7 +3587,7 @@ function renderPicker(){
   const prot=SHOW_NEEDS.slice().sort((a,b)=>{const ia=S.selected.indexOf(a),ib=S.selected.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib);}).map(k=>{const g=GOALS[k],on=S.selected.indexOf(k)>=0,rank=sel.indexOf(k);
     return `<button class="np-btn ${on?'on':''}" data-np="${k}" style="--c:${g.c};--t:${g.t}" aria-pressed="${on}">${on?`<span class="np-badge">第${rank+1}</span>`:''}<span class="ic">${icon(g.icon,24)}</span><span class="nm">${g.label}</span><span class="sub">${on?(g.configured?pct(gv(k,S.rows.length-1).comp)+' 完成':'待設定目標'):'未選・點選加入'}</span>
       ${on&&n>1?`<span class="np-mv edit-only"><span data-npmv="-1" title="提高優先">‹</span><span data-npmv="1" title="降低優先">›</span></span>`:''}</button>`;}).join('');
-  const plans=PLAN_DEFS.map(d=>{const rec=S.planRecords[d.key],on=!!planOpen[d.key];const sub=d.sub?'<span class="np-sub2">'+esc(d.sub)+'</span>':'<span class="sub">'+esc(rec.status||'')+'</span>';
+  const plans=PLAN_DEFS.map(d=>{const rec=S.planRecords[d.key],on=!!planOpen[d.key];const sub='<span class="sub">'+esc(rec.status||'')+'</span>';
     return `<button class="np-btn np-plan-btn ${on?'on':''}" data-plan="${d.key}" style="--c:${PLAN_MUTED.c};--t:${PLAN_MUTED.t}" aria-pressed="${on}"><span class="ic">${icon(d.icon,24)}</span><span class="nm">${d.label}</span>${sub}</button>`;}).join('');
   const hint=!n?'<b style="color:var(--gold-ink)">點選個人保障或家庭保障</b>（可複選，點選順序＝優先順序）':!S.rows.length?'選好後可在下方卡片檢視保障規劃。':(()=>{const chips=needChips(needDiff((S.rows[S.rows.length-1]||{}).needs,S.selected));return chips?'本次調整將記錄於下一期檢視：'+chips:'與上一期檢視的保障需求相同。';})();
   $('needPicker').innerHTML=`<div class="card np"><div class="np-head"><h3 class="serif">客戶規劃紀錄</h3><span class="lbl edit-only">個人保障、家庭保障可點選加入／取消；點選順序＝優先順序，可用 ‹ › 調整</span><span class="cnt"><b>5</b> 項</span></div>
