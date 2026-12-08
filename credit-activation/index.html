@@ -776,10 +776,8 @@ async function buildPptx(JSZip, master, inp, opts) {
     for (const nm of drop) x = removeShape(x, nm);
     zip.file(`ppt/slides/slide${n}.xml`, x);
   }
-  let s5 = fill(await rd('ppt/slides/slide5.xml'));
-  s5 = setX(s5, 'kit-sbar', 1.2, L.sw);
-  if (c.sSelf > 0) s5 = setX(s5, 'kit-sself', 1.2 + L.sw, 4.95 - L.sw); else s5 = removeShape(s5, 'kit-sself');
-  zip.file('ppt/slides/slide5.xml', s5);
+  // v12d (Shane 2026-12-08:「市場如果不如預期 那頁刪掉」): the 壓力測試 backup slide (master slide 5) is no longer in the deck
+  await dropSlide(zip, 5);
   // drop the unused 規劃統整 variant: slide3 = with policy, slide4 = without
   // slide3 = 有保單・配息累積 (v8: no longer used, kept in the master only as a design reference), slide4 = 無保單, slide6 = 有保單・配息先用
   const keep = c.hasPol ? 6 : 4;
@@ -1291,7 +1289,13 @@ window.addEventListener('resize',fitTL);
 
 /* ================= kit: PPT download, JSON copy, #data= prefill ================= */
 function kitMsg(t,err){const m=document.getElementById('kitmsg');if(m){m.textContent=t;m.classList.toggle('err',!!err)}}
-function ymd(){const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
+let KIT_CLIENT_NAME='';   // v12d: from CRM postMessage {type:'client', name}; memory only (not in save payload, not in localStorage)
+function cleanName(v){
+  if(typeof v!=='string')return '';
+  return v.replace(/[\u0000-\u001f\u007f\\/:*?"<>|]/g,'').replace(/\s+/g,' ').trim().replace(/^[.\s]+|[.\s]+$/g,'').slice(0,40);
+}
+function pptName(){const n=cleanName(KIT_CLIENT_NAME);return (n?n+'_':'')+'信用活化規劃_'+ymd()+'.pptx'}
+function ymd(){const d=new Date(Date.now()+8*3600e3);return d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,'0')+String(d.getUTCDate()).padStart(2,'0')}   // 台北日期
 async function downloadPptx(){
   const c=calc();
   if(c.warn){kitMsg('預估退休年齡要晚於還款結束年齡，請先調整。',true);return}
@@ -1299,7 +1303,7 @@ async function downloadPptx(){
   try{
     const {zip}=await KitCore.buildPptx(JSZip,KIT_MASTER_B64,kitInputs(),{base64:true,hero:S.hero===1?1:2});
     const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.presentationml.presentation'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='信用活化試算_'+ymd()+'.pptx';
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=pptName();
     document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
     kitMsg('已下載：'+a.download);
   }catch(err){console.error(err);kitMsg('PPT 產生失敗，請重新整理後再試。',true)}
@@ -1378,6 +1382,8 @@ window.addEventListener('message',e=>{
   if(e.source!==window.parent||window.parent===window)return;
   if(KIT_TO!=='*'&&e.origin!==location.origin)return;
   const d=e.data||{};
+  // v12d: CRM sends the client's name for the PPT file name only: {type:'client', name}. Kept in memory; never saved / stored.
+  if(d.type==='client'){KIT_CLIENT_NAME=cleanName(d.name);return}
   if(!savePending)return;   // a late reply after the numbers changed is ignored
   if(d.action==='saved'){clearTimeout(autoSave.t);savePending=false;saveMsg('已存 ✓','ok')}
   else if(d.action==='save-error'){clearTimeout(autoSave.t);savePending=false;saveMsg(d.message?String(d.message):'沒有存到','err',true)}

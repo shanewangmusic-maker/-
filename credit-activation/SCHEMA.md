@@ -153,6 +153,22 @@ Tested headless (see VERIFY.md): a link built with this encoder opens on 規劃�
 
 kit 只接受 `e.source === window.parent` 且同源的訊息。
 
+#### 客戶姓名（v12d，只用在下載 PPT 的檔名）
+
+父頁 → kit：
+
+```js
+frame.contentWindow.postMessage({ type: 'client', name: '王小明' }, location.origin);
+```
+
+- 欄位：`type` 必填，固定字串 `'client'`；`name` 字串（客戶姓名）。**不需要** `source`、`action` 欄位（有也會被忽略）。
+- 驗證跟 `saved`／`save-error` 一樣：只收 `e.source === window.parent` 且同源（`e.origin === location.origin`）的訊息；kit 自己或其他視窗送的會被忽略。
+- 什麼時候送：iframe 每次 `load` 之後送一次（kit 換 `src` 重開、`#data=`／空白模式都要重送）。可以重送，最後一次為準；`name: ''` 或非字串 = 清掉姓名。
+- kit 只把姓名放在記憶體（重新載入就沒了）：**不放進 `save` payload、不寫 localStorage／sessionStorage、不放網址**，schema v3 不變。
+- 檔名：有姓名 → `王小明_信用活化規劃_YYYYMMDD.pptx`；沒有姓名 → `信用活化規劃_YYYYMMDD.pptx`（不會有開頭的底線）。YYYYMMDD = 下載當天台北日期。
+- 姓名會先清理：拿掉 `\ / : * ? " < > |` 和控制字元、連續空白縮成一個、去頭尾空白與句點、最多 40 字。
+- 舊 CRM 不送這個訊息也沒關係，檔名就是沒有姓名的版本。
+
 ### 四、父頁範例程式（完整可跑的版本見 `embed-demo.html`）
 
 ```html
@@ -171,6 +187,11 @@ function openCreditKit(saved){            // saved = 這位客戶上次存的 pa
     ? 'credit-activation/index.html?embed=1#data=' + b64url({ type: saved.type, version: saved.version, inputs: saved.inputs })
     : 'credit-activation/index.html?embed=1&blank=1';
 }
+// v12d：每次 iframe 載入後把客戶姓名傳進去（只用在 PPT 檔名，kit 不存）
+frame.addEventListener('load', () => {
+  if (frame.src && frame.src !== 'about:blank')
+    frame.contentWindow.postMessage({ type: 'client', name: currentClientName || '' }, location.origin);
+});
 window.addEventListener('message', e => {
   if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
   const m = e.data || {};
