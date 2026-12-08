@@ -534,6 +534,11 @@ body.present .np-grid.np-plan .np-btn:not(.on){display:flex}
 .plan-panel a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .plan-sum{display:none}
 body.printing .plan-sum,body.pdfm .plan-sum{display:block;margin:8px 0 4px;font-size:13px;color:var(--ink)}
+.plan-kit-slot{min-width:0}
+.plan-kit{display:block;width:100%;aspect-ratio:16/9;border:0;background:transparent}
+@media (max-width:1023px){.plan-kit{max-width:none;width:100%}}
+body.printing .plan-kit,body.pdfm .plan-kit,body.printing .plan-kit-slot,body.pdfm .plan-kit-slot{display:none!important}
+@media print{.plan-kit,.plan-kit-slot{display:none!important}}
 /* 簡化 */
 .goal{position:relative}.help-q{position:absolute;top:10px;right:12px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:12px;line-height:20px;padding:0;cursor:pointer;z-index:3}.help-q:hover{color:var(--navy);border-color:var(--navy)}
 .goal .g-head p{display:none}.goal.help-open .g-head p{display:block}
@@ -1420,6 +1425,7 @@ function normRoc(s){s=String(s||'').trim();if(!/^\d{2,3}\.\d{1,2}(\.\d{1,2})?$/.
 function rocToISO(s){const n=normRoc(s);if(!n)return '';const p=parseRoc(n);return String(p.y+1911)+'-'+String(p.m).padStart(2,'0')+'-'+String(p.d).padStart(2,'0');}
 function absM(s){const p=parseRoc(s);return p.y*12+(p.m-1);}
 function todayRoc(){const d=new Date();return (d.getFullYear()-1911)+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');}
+function todayRocTaipei(){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const pick=t=>parts.find(p=>p.type===t).value;return (Number(pick('year'))-1911)+'.'+pick('month')+'.'+pick('day');}
 function mIdx(s){return absM(s)-absM(BASE.date||todayRoc());}
 function addMonths(s,k){const p=parseRoc(s);let t=p.y*12+(p.m-1)+k;const y=Math.floor(t/12),m=t%12+1;return y+'.'+String(m).padStart(2,'0')+'.'+String(p.d).padStart(2,'0');}
 function computeFV(principal,contrib,freq,accRatePct,years){principal=Number(principal)||0;contrib=Number(contrib)||0;years=Math.max(0,Number(years)||0);const n=freq==='yearly'?1:12,periods=years*n,r=((Number(accRatePct)||0)/100)/n;if(periods<=0)return principal;if(r===0)return principal+contrib*periods;return principal*Math.pow(1+r,periods)+contrib*((Math.pow(1+r,periods)-1)/r);}
@@ -1476,7 +1482,7 @@ const PLAN_DEFS=[
   {key:'coreAllocation',label:'核心配置規劃',icon:'layers',c:'#2f7a63',t:'#d9ece6',note:'長期核心資產配置，記錄規劃狀態與設計方案。'}
 ];
 const PICK_ORDER=['personal','family','creditActivation','propertyActivation','coreAllocation'];
-const CREDIT_ACTIVATION_TEMPLATE_URL='';
+const CREDIT_ACTIVATION_TEMPLATE_URL='credit-activation/index.html';
 const PLAN_STATUS=['提案中','考慮中','已成交','暫不做'];
 let removedKeep=null;
 function shownNeed(k){return SHOW_NEEDS.indexOf(k)>=0;}
@@ -1489,8 +1495,23 @@ function visibleSelected(){return (S.selected||[]).filter(isPickable);}
 function moveShown(k,dir){const vis=visibleSelected();const i=vis.indexOf(k),j=i+dir;if(i<0||j<0||j>=vis.length)return;const a=vis[i],b=vis[j];const ia=S.selected.indexOf(a),ib=S.selected.indexOf(b);if(ia<0||ib<0)return;S.selected[ia]=b;S.selected[ib]=a;}
 function ensurePlanRecords(){if(!S.planRecords||typeof S.planRecords!=='object'||Array.isArray(S.planRecords))S.planRecords={};PLAN_DEFS.forEach(d=>{let r=S.planRecords[d.key];if(!r||typeof r!=='object'||Array.isArray(r)){S.planRecords[d.key]={date:'',status:'提案中',note:'',link:'',inputs:{}};return;}if(typeof r.date!=='string')r.date=r.date==null?'':String(r.date);if(!r.status)r.status='提案中';if(typeof r.note!=='string')r.note=r.note==null?'':String(r.note);if(typeof r.link!=='string')r.link=r.link==null?'':String(r.link);if(!r.inputs||typeof r.inputs!=='object'||Array.isArray(r.inputs))r.inputs={};});return S.planRecords;}
 function planOpenHref(def,rec){const link=String(rec&&rec.link||'').trim();if(link)return link;if(def.key==='creditActivation')return String(CREDIT_ACTIVATION_TEMPLATE_URL||'').trim();return '';}
-function planCardHTML(k,rank){ensurePlanRecords();const d=planDef(k);if(!d)return '';const rec=S.planRecords[k];const href=planOpenHref(d,rec);const creditEmpty=k==='creditActivation'&&!href;const statuses=PLAN_STATUS.slice();if(rec.status&&statuses.indexOf(rec.status)<0)statuses.unshift(rec.status);const btn=creditEmpty?'<button type="button" class="btn" disabled>公版製作中</button>':(href?'<a class="btn" href="'+esc(href)+'" target="_blank" rel="noopener">開啟設計方案</a>':'<button type="button" class="btn" disabled>開啟設計方案</button>');return '<article class="card goal plan-panel solo" style="--c:'+d.c+';--t:'+d.t+'" data-k="'+k+'" data-plan-panel="'+k+'"><div class="goal-top"></div><div class="goal-in"><div class="g-head"><div class="g-icon">'+icon(d.icon)+'<span class="g-rank">'+(rank+1)+'</span></div><div class="g-title"><h3>'+d.label+'</h3><div class="lbl">'+esc(d.note)+'</div></div><div class="g-deltas"><span class="cap">狀態</span><b>'+esc(rec.status||'—')+'</b><div class="g-move edit-only"><button data-mv="-1" title="優先順序上移">▲</button><button data-mv="1" title="優先順序下移">▼</button></div></div></div><div class="plan-sum">狀態 '+esc(rec.status||'—')+'　・　備註 '+(String(rec.note||'').trim()?esc(rec.note):'—')+'</div><div class="fgrid"><label>規劃日期<input data-prf="date" value="'+esc(rec.date)+'" placeholder="例 115.12.07"></label><label>狀態<select data-prf="status">'+statuses.map(s=>'<option'+(rec.status===s?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label><label>一句備註<input data-prf="note" value="'+esc(rec.note)+'" placeholder="一句話"></label><label>開啟設計方案<input data-prf="link" value="'+esc(rec.link)+'" placeholder="https://"></label></div><div class="setup-f">'+btn+'</div></div></article>';}
-function wirePlanPanels(){document.querySelectorAll('[data-plan-panel]').forEach(root=>{const key=root.dataset.planPanel;const rec=S.planRecords&&S.planRecords[key];if(!rec)return;root.querySelectorAll('[data-prf]').forEach(el=>{const write=()=>{rec[el.dataset.prf]=el.value;};el.addEventListener('input',write);el.addEventListener('change',()=>{write();if(el.dataset.prf==='link'||el.dataset.prf==='status')renderAll();});});});}
+function planCardHTML(k,rank){ensurePlanRecords();const d=planDef(k);if(!d)return '';const rec=S.planRecords[k];const href=planOpenHref(d,rec);const statuses=PLAN_STATUS.slice();if(rec.status&&statuses.indexOf(rec.status)<0)statuses.unshift(rec.status);let btn,slot='';if(k==='creditActivation'){const open=creditKitOpen&&creditKitFor===creditClientKey();btn='<button type="button" class="btn" data-credit-toggle aria-expanded="'+(open?'true':'false')+'">'+(open?'收起試算':'開啟試算')+'</button>';if(open)slot='<div class="plan-kit-slot" data-credit-slot></div>';}else btn=href?'<a class="btn" href="'+esc(href)+'" target="_blank" rel="noopener">開啟設計方案</a>':'<button type="button" class="btn" disabled>開啟設計方案</button>';return '<article class="card goal plan-panel solo" style="--c:'+d.c+';--t:'+d.t+'" data-k="'+k+'" data-plan-panel="'+k+'"><div class="goal-top"></div><div class="goal-in"><div class="g-head"><div class="g-icon">'+icon(d.icon)+'<span class="g-rank">'+(rank+1)+'</span></div><div class="g-title"><h3>'+d.label+'</h3><div class="lbl">'+esc(d.note)+'</div></div><div class="g-deltas"><span class="cap">狀態</span><b>'+esc(rec.status||'—')+'</b><div class="g-move edit-only"><button data-mv="-1" title="優先順序上移">▲</button><button data-mv="1" title="優先順序下移">▼</button></div></div></div><div class="plan-sum">狀態 '+esc(rec.status||'—')+'　・　備註 '+(String(rec.note||'').trim()?esc(rec.note):'—')+'</div><div class="fgrid"><label>規劃日期<input data-prf="date" value="'+esc(rec.date)+'" placeholder="例 115.12.07"></label><label>狀態<select data-prf="status">'+statuses.map(s=>'<option'+(rec.status===s?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label><label>一句備註<input data-prf="note" value="'+esc(rec.note)+'" placeholder="一句話"></label><label>開啟設計方案<input data-prf="link" value="'+esc(rec.link)+'" placeholder="https://"></label></div><div class="setup-f">'+btn+'</div></div>'+slot+'</article>';}
+function wirePlanPanels(){document.querySelectorAll('[data-plan-panel]').forEach(root=>{const key=root.dataset.planPanel;const rec=S.planRecords&&S.planRecords[key];if(!rec)return;root.querySelectorAll('[data-prf]').forEach(el=>{const write=()=>{rec[el.dataset.prf]=el.value;};el.addEventListener('input',write);el.addEventListener('change',()=>{write();if(el.dataset.prf==='link'||el.dataset.prf==='status')renderAll();});});const tgl=root.querySelector('[data-credit-toggle]');if(tgl)tgl.addEventListener('click',()=>{const keyNow=creditClientKey();if(creditKitOpen&&creditKitFor===keyNow){creditKitOpen=false;dropCreditFrame();}else{creditKitFor=keyNow;creditKitOpen=true;dropCreditFrame();}renderAll();});});mountCreditKit();}
+let creditKitOpen=false,creditKitFor='',creditFrame=null,creditFrameLive=false;
+function creditClientKey(){return String(window.__ftActiveClient||'');}
+function dropCreditFrame(){creditFrameLive=false;if(!creditFrame)return;const f=creditFrame;creditFrame=null;try{f.src='about:blank';}catch(e){}if(f.parentNode)f.parentNode.removeChild(f);}
+function detachCreditKit(){if(creditFrame&&creditFrame.parentNode)creditFrame.parentNode.removeChild(creditFrame);}
+function syncCreditClient(){if(creditKitOpen&&creditKitFor!==creditClientKey()){creditKitOpen=false;dropCreditFrame();}}
+window.__ftSyncCreditClient=syncCreditClient;
+function creditB64url(obj){const bytes=new TextEncoder().encode(JSON.stringify(obj));let bin='';for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function creditKitVersionOk(ver){return ver===1||ver===2||ver===3;}
+function creditSavedRecord(rec){const kit=rec&&rec.kit;if(!kit||typeof kit!=='object'||Array.isArray(kit))return null;const ver=kit.version;if(!creditKitVersionOk(ver))return null;if(kit.type&&kit.type!=='credit-activation')return null;const inputs=kit.inputs;if(!inputs||typeof inputs!=='object'||Array.isArray(inputs))return null;const need=['loan','own','age','rate','years','divRate','retireAge'];for(let i=0;i<need.length;i++){const v=inputs[need[i]];if(v===''||v==null||!Number.isFinite(+v))return null;}if(!(+inputs.loan>0)||!(+inputs.years>=1))return null;if(inputs.policies!=null&&!Array.isArray(inputs.policies))return null;return {type:'credit-activation',version:ver,inputs:inputs};}
+function creditKitURL(rec){const base=String(CREDIT_ACTIVATION_TEMPLATE_URL||'credit-activation/index.html').split(/[?#]/)[0];const saved=creditSavedRecord(rec);if(!saved)return base+'?embed=1&blank=1';return base+'?embed=1#data='+creditB64url({type:'credit-activation',version:saved.version,inputs:saved.inputs});}
+function mountCreditKit(){if(!creditKitOpen||creditKitFor!==creditClientKey())return;const slot=document.querySelector('[data-plan-panel="creditActivation"] [data-credit-slot]');if(!slot)return;const src=creditKitURL(S.planRecords&&S.planRecords.creditActivation);if(creditFrame&&creditFrameLive){slot.appendChild(creditFrame);return;}dropCreditFrame();const frame=document.createElement('iframe');frame.className='plan-kit';frame.title='信用活化試算';frame.setAttribute('scrolling','no');frame.setAttribute('allow','clipboard-write');frame.setAttribute('referrerpolicy','no-referrer');frame.style.border='0';frame.style.height='600px';creditFrame=frame;creditFrameLive=true;slot.appendChild(frame);frame.src=src;}
+function creditFailMessage(raw){const s=raw?String(raw):'存檔失敗';return s.indexOf('存檔失敗：')===0?s:('存檔失敗：'+s);}
+function replyCredit(frame,msg){if(!frame||frame!==creditFrame||!frame.contentWindow)return;try{frame.contentWindow.postMessage(msg,location.origin);}catch(e){}}
+async function applyCreditSave(frame,payload){if(creditClientKey()!==creditKitFor||frame!==creditFrame){syncCreditClient();return;}if(!payload||payload.type!=='credit-activation'||!creditKitVersionOk(payload.version)||!payload.inputs||typeof payload.inputs!=='object'||Array.isArray(payload.inputs)){replyCredit(frame,{action:'save-error',message:'存檔失敗：試算資料不完整'});return;}ensurePlanRecords();const rec=S.planRecords.creditActivation;const status=rec.status,note=rec.note,link=rec.link;let inputs,kit;try{inputs=JSON.parse(JSON.stringify(payload.inputs));kit=JSON.parse(JSON.stringify(payload));}catch(err){replyCredit(frame,{action:'save-error',message:'存檔失敗：試算資料不完整'});return;}rec.inputs=inputs;rec.kit=kit;rec.date=todayRocTaipei();rec.status=status;rec.note=note;rec.link=link;const dateEl=document.querySelector('[data-plan-panel="creditActivation"] [data-prf="date"]');if(dateEl)dateEl.value=rec.date;let res=null;try{if(typeof window.__ftPersist!=='function')throw new Error('尚未就緒');res=await window.__ftPersist();}catch(err){replyCredit(frame,{action:'save-error',message:creditFailMessage(err&&err.message)});return;}if(frame!==creditFrame||!frame.isConnected)return;if(res&&res.ok)replyCredit(frame,{action:'saved'});else replyCredit(frame,{action:'save-error',message:creditFailMessage(res&&res.message)});}
+window.addEventListener('message',e=>{const frame=creditFrame;if(!frame||!frame.contentWindow)return;if(e.origin!==location.origin||e.source!==frame.contentWindow)return;const m=e.data||{};if(m.source!=='credit-activation-kit')return;if(m.action==='resize'){const h=Number(m.height);if(Number.isFinite(h)&&h>=2)frame.style.height=Math.ceil(h)+'px';return;}if(m.action==='page'){const r=frame.getBoundingClientRect();if(r.top<0)window.scrollBy({top:r.top-8,behavior:'smooth'});return;}if(m.action==='save')applyCreditSave(frame,m.payload).catch(err=>replyCredit(frame,{action:'save-error',message:creditFailMessage(err&&err.message)}));});
 function copyRemovedKeys(dst,src){if(!dst||!src)return;REMOVED_NEEDS.forEach(k=>{if(src.alloc&&Object.prototype.hasOwnProperty.call(src.alloc,k)){dst.alloc=dst.alloc||{};dst.alloc[k]=src.alloc[k];}if(src.tool&&Object.prototype.hasOwnProperty.call(src.tool,k)){dst.tool=dst.tool||{};dst.tool[k]=src.tool[k];}});}
 function toolExp(g,m){return g.kind==='protect'?g.toolPlan(m):computeFV(0,g.toolMonthly,'monthly',g.rate,m/12);}
 function toolActInit(g,m){return g.kind==='protect'?g.toolAct(m):Math.round(toolExp(g,m)*g.actF(m)/100)*100;}
@@ -3642,6 +3663,7 @@ function setupForm(k){
    <div class="setup-f"><span class="lbl" id="suMsg-${k}">自己累積＝自己已累積（期初）＋各期檢視分配到此需求的儲蓄。核心／衛星的每月金額只計入「儲蓄」，不計入已累積。</span><button class="btn primary" data-sugo="${k}">${g.configured?'更新':'開始追蹤'}</button>${g.configured?`<button class="btn" data-sucancel="${k}">取消</button>`:''}</div></div>`;
 }
 function renderGoals(P){
+  syncCreditClient();detachCreditKit();
   renderPicker();renderOther();
   const L=P[P.length-1],Pv=P[P.length-2];const li=L?L.last.i:-1,pi=Pv?Pv.last.i:-1;
   const lastDate=refDate();
@@ -4432,29 +4454,30 @@ setTab(TAB,false);renderAll();
     return !!(globalThis.CrmAccess && globalThis.CrmAccess.mayWritePlan(accessGrant, clientId, email));
   }
   async function saveNow() {
-    if (!booted || hydrating || !store || !crmClient) return;
-    if (pauseAuto && !keepMine) return;
+    if (!booted || hydrating || !store || !crmClient) return { ok: false, message: '尚未就緒' };
+    if (pauseAuto && !keepMine) return { ok: false, message: '這份資料有衝突，先沒有寫入' };
     if (!mayWriteCurrent()) {
       setStatus('err', '儲存失敗', '沒有這份規劃的寫入權限');
-      return;
+      return { ok: false, message: '沒有這份規劃的寫入權限' };
     }
-    if (saving) { pending = true; return; }
+    if (saving) { pending = true; return { ok: false, message: '存檔進行中' }; }
     const snap = exportSnap();
     const json = JSON.stringify(snap);
     if (json === lastJson && !keepMine) {
       setStatus(lastSavedAt ? 'saved' : '', lastSavedAt ? ('已儲存 ' + clock(lastSavedAt)) : '尚未儲存');
       hideOffline();
-      return;
+      return { ok: true };
     }
     if (browserOffline()) {
       writeLocal(snap);
       showOffline('offline');
       setStatus('err', '儲存失敗', 'offline');
       scheduleRetry();
-      return;
+      return { ok: false, message: '沒有網路' };
     }
     saving = true;
     setStatus('saving', '儲存中');
+    let outcome = { ok: false, message: '存檔失敗' };
     try {
       const prev = await store.loadDoc(teamId, clientId);
       if (accessGrant && accessGrant.role !== 'owner' && prev && globalThis.CrmAccess) {
@@ -4473,14 +4496,16 @@ setTab(TAB,false);renderAll();
         });
         if (!again.ok || again.planId !== clientId) {
           setStatus('err', '儲存失敗', '沒有這份規劃的寫入權限');
-          return;
+          outcome = { ok: false, message: '沒有這份規劃的寫入權限' };
+          return outcome;
         }
       }
       if (prev && (prev.rev || 0) > loadedRev && !keepMine && !(prev.sessionId && prev.sessionId === mySession)) {
         showConflict(prev);
         writeLocal(snap);
         setStatus('err', '儲存失敗', 'conflict');
-        return;
+        outcome = { ok: false, message: '另一位使用者剛剛更新了這份資料' };
+        return outcome;
       }
       const now = Date.now();
       const dates = reviewFields();
@@ -4512,6 +4537,7 @@ setTab(TAB,false);renderAll();
       hideOffline();
       hideConflict();
       setStatus('saved', '已儲存 ' + clock(now));
+      outcome = { ok: true };
     } catch (e) {
       console.error(e);
       writeLocal(snap);
@@ -4521,11 +4547,28 @@ setTab(TAB,false);renderAll();
       showOffline(detail);
       setStatus('err', '儲存失敗', detail);
       scheduleRetry();
+      outcome = { ok: false, message: msg || detail || '未知錯誤' };
     } finally {
       saving = false;
       if (pending) { pending = false; if (!(pauseAuto && !keepMine)) scheduleSave(30); }
     }
+    return outcome;
   }
+  async function persistClientNow() {
+    let spins = 0;
+    while (saving && spins < 40) {
+      pending = true;
+      await new Promise(function (r) { setTimeout(r, 50); });
+      spins++;
+    }
+    let res = await saveNow();
+    if (res && res.message === '存檔進行中') {
+      await new Promise(function (r) { setTimeout(r, 80); });
+      res = await saveNow();
+    }
+    return res || { ok: false, message: '存檔失敗' };
+  }
+  window.__ftPersist = persistClientNow;
 
   function scheduleSave(ms) {
     if (!booted || hydrating || window.__ftHydrating) return;
@@ -4843,6 +4886,12 @@ setTab(TAB,false);renderAll();
         }
       }
       clientId = decision.planId;
+      if (window.__ftActiveClient && window.__ftActiveClient !== clientId && window.__ftSyncCreditClient) {
+        window.__ftActiveClient = clientId;
+        window.__ftSyncCreditClient();
+      } else {
+        window.__ftActiveClient = clientId;
+      }
       existing = decision.existing || null;
       if (!existing) existing = await store.loadDoc(teamId, clientId);
       accessGrant = {
